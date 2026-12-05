@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "module": "INST-01",
+  "status": "planning-only",
+  "requiredDocuments": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "ARCHITECTURE.md",
+    "docs/governance/PRODUCT_CONSTITUTION.md",
+    "docs/governance/REUSE_AND_RESEARCH.md",
+    "docs/governance/QUALITY_GATES.md",
+    "docs/governance/CONTEXT_AND_DELIVERY.md",
+    "docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md",
+    "docs/architecture/CONTRACTS_AND_BOUNDARIES.md",
+    "docs/state/COMPONENT_REGISTRY.md",
+    "docs/state/TEST_BASELINE.md",
+    "docs/master/MASTER_MODULE_REGISTER.md",
+    "docs/master/product_v3.1/08_Educator_Tools_and_Content_Authoring.md",
+    "docs/master/product_v3.1/03_Business_and_Access_Plan.md",
+    "docs/master/product_v3.1/11_Privacy_Security_Accessibility_and_Quality.md",
+    "docs/modules/INST-01/MODULE_PLAN.md",
+    "docs/modules/INST-01/WORK_UNIT_ROADMAP.md",
+    "docs/modules/INST-01/IMPLEMENTATION_REFERENCES.md",
+    "docs/modules/INST-01/MODULE_STATE.md"
+  ],
+  "upstreamModules": [
+    "CORE-05",
+    "CORE-08"
+  ],
+  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "slots": [
+    {
+      "slot": "R01",
+      "deliverable": "School administration and roster",
+      "logicalSourceAndTestSelectors": [
+        "role matrix",
+        "student identity",
+        "onboarding"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R02",
+      "deliverable": "Licensing and entitlement policy",
+      "logicalSourceAndTestSelectors": [
+        "product/pack access",
+        "offline cache policy",
+        "subsidy options"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R03",
+      "deliverable": "Diocesan administration",
+      "logicalSourceAndTestSelectors": [
+        "tenant hierarchy",
+        "authorized aggregates"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R04",
+      "deliverable": "Integration and portability",
+      "logicalSourceAndTestSelectors": [
+        "CSV",
+        "OneRoster/LTI/QTI/CASE candidates",
+        "SSO"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R05",
+      "deliverable": "Operational billing and support",
+      "logicalSourceAndTestSelectors": [
+        "business terms",
+        "provider security",
+        "cost controls"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R06",
+      "deliverable": "Pilot/scale review",
+      "logicalSourceAndTestSelectors": [
+        "privacy/legal",
+        "recovery",
+        "audit",
+        "support readiness"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    }
+  ],
+  "resolvedSourcePaths": [],
+  "actualBaselineCommit": null,
+  "exclude": [
+    "node_modules",
+    "builds",
+    "secrets",
+    "real student data",
+    "unrelated assets"
+  ],
+  "requiredClosure": [
+    "workspace manifests and lockfile",
+    "build config",
+    "transitive dependencies",
+    "dynamic imports",
+    "assets/fixtures",
+    "affected consumer tests"
+  ],
+  "validationScope": "planning"
+}

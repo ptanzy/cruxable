@@ -1,0 +1,22 @@
+# Architectural fitness checks (planned)
+Begin with enforceable import rules and deterministic domain tests in foundation. Evaluate dependency-cruiser or simpler tooling; add as code grows. Track each check's real status in test baseline.
+
+| ID | Rule | Verification | First relevant gate |
+|---|---|---|---|
+| FIT-01 | Pure domain imports no UI/HTTP/storage | import rule + unit tests | foundation/math |
+| FIT-02 | Shared logic imports no product shell | package graph | foundation |
+| FIT-03 | No circular/private cross-package imports | dependency analysis | foundation |
+| FIT-04 | Activity never writes wallet/grade directly | boundary checks + integration | math/rewards |
+| FIT-05 | Alternate valid configs work | schema and generation property tests | math |
+| FIT-06 | Installed activities work offline | network disabled browser flow | POC |
+| FIT-07 | Reward replay safe, atomic spend, profile isolation | integration/reload tests | progression |
+| FIT-08 | Academic evidence independent of XP | integration tests | learning/progression |
+| FIT-09 | Shell excludes optional heavy chunks | build manifest/budget check | foundation onward |
+| FIT-10 | Saved schema updates preserve records | migration fixtures | persistence |
+| FIT-11 | No mandatory external runtime requests | network intercept + dependency audit | POC |
+| FIT-12 | Teacher data bounded/validated | malformed config tests | content |
+| FIT-13 | Accessible interaction alternatives | keyboard/touch tests and manual review | first activity |
+| FIT-14 | Selective context is honest and complete | exporter/manifest fixtures, scratch build | foundation |
+| FIT-15 | Future connected tenant/profile isolation | authorization integration tests | before pilot |
+
+Rules should be as narrow as needed and exceptions documented with rationale/expiry. Tests validate architecture, not replace human review or performance measurement.

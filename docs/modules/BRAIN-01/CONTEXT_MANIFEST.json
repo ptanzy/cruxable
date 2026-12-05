@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "module": "BRAIN-01",
+  "status": "planning-only",
+  "requiredDocuments": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "ARCHITECTURE.md",
+    "docs/governance/PRODUCT_CONSTITUTION.md",
+    "docs/governance/REUSE_AND_RESEARCH.md",
+    "docs/governance/QUALITY_GATES.md",
+    "docs/governance/CONTEXT_AND_DELIVERY.md",
+    "docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md",
+    "docs/architecture/CONTRACTS_AND_BOUNDARIES.md",
+    "docs/state/COMPONENT_REGISTRY.md",
+    "docs/state/TEST_BASELINE.md",
+    "docs/master/MASTER_MODULE_REGISTER.md",
+    "docs/master/product_v3.1/06_Brain_Gymnasium_and_Discovery_Workshop.md",
+    "docs/modules/BRAIN-01/MODULE_PLAN.md",
+    "docs/modules/BRAIN-01/WORK_UNIT_ROADMAP.md",
+    "docs/modules/BRAIN-01/IMPLEMENTATION_REFERENCES.md",
+    "docs/modules/BRAIN-01/MODULE_STATE.md"
+  ],
+  "upstreamModules": [
+    "CORE-03",
+    "CORE-04",
+    "CORE-05"
+  ],
+  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "slots": [
+    {
+      "slot": "R01",
+      "deliverable": "Recreational shell and registration",
+      "logicalSourceAndTestSelectors": [
+        "activity runtime",
+        "private completion"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R02",
+      "deliverable": "Memory Island and matching",
+      "logicalSourceAndTestSelectors": [
+        "matching engine",
+        "local state"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R03",
+      "deliverable": "Master Code and deduction",
+      "logicalSourceAndTestSelectors": [
+        "constraint generators",
+        "solvability fixtures"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R04",
+      "deliverable": "Shape Shifter and spatial puzzles",
+      "logicalSourceAndTestSelectors": [
+        "geometry",
+        "accessible manipulation"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R05",
+      "deliverable": "Crate Escape and strategy grids",
+      "logicalSourceAndTestSelectors": [
+        "grid movement",
+        "deterministic solvability"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R06",
+      "deliverable": "Pipe Panic/Fantastic Factory",
+      "logicalSourceAndTestSelectors": [
+        "network and automation models"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R07",
+      "deliverable": "Difficulty and progression",
+      "logicalSourceAndTestSelectors": [
+        "private rewards contract",
+        "no academic inference"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R08",
+      "deliverable": "Module review and expansion",
+      "logicalSourceAndTestSelectors": [
+        "all game tests",
+        "device performance",
+        "optional additional games"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    }
+  ],
+  "resolvedSourcePaths": [],
+  "actualBaselineCommit": null,
+  "exclude": [
+    "node_modules",
+    "builds",
+    "secrets",
+    "real student data",
+    "unrelated assets"
+  ],
+  "requiredClosure": [
+    "workspace manifests and lockfile",
+    "build config",
+    "transitive dependencies",
+    "dynamic imports",
+    "assets/fixtures",
+    "affected consumer tests"
+  ],
+  "validationScope": "planning"
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "module": "PROG-01",
+  "status": "planning-only",
+  "requiredDocuments": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "ARCHITECTURE.md",
+    "docs/governance/PRODUCT_CONSTITUTION.md",
+    "docs/governance/REUSE_AND_RESEARCH.md",
+    "docs/governance/QUALITY_GATES.md",
+    "docs/governance/CONTEXT_AND_DELIVERY.md",
+    "docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md",
+    "docs/architecture/CONTRACTS_AND_BOUNDARIES.md",
+    "docs/state/COMPONENT_REGISTRY.md",
+    "docs/state/TEST_BASELINE.md",
+    "docs/master/MASTER_MODULE_REGISTER.md",
+    "docs/master/product_v3.1/07_Personal_Adventures_and_Virtual_Economy.md",
+    "docs/modules/PROG-01/MODULE_PLAN.md",
+    "docs/modules/PROG-01/WORK_UNIT_ROADMAP.md",
+    "docs/modules/PROG-01/IMPLEMENTATION_REFERENCES.md",
+    "docs/modules/PROG-01/MODULE_STATE.md"
+  ],
+  "upstreamModules": [
+    "CORE-03",
+    "CORE-05"
+  ],
+  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "slots": [
+    {
+      "slot": "R01",
+      "deliverable": "XP and completion rules",
+      "logicalSourceAndTestSelectors": [
+        "event contracts",
+        "replay fixtures"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R02",
+      "deliverable": "Coins and atomic ledger",
+      "logicalSourceAndTestSelectors": [
+        "storage transactions",
+        "idempotency and balance tests"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R03",
+      "deliverable": "Achievements and milestones",
+      "logicalSourceAndTestSelectors": [
+        "event rules",
+        "skill evidence",
+        "config"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R04",
+      "deliverable": "Shop and inventory",
+      "logicalSourceAndTestSelectors": [
+        "catalog validation",
+        "atomic purchase",
+        "ownership"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R05",
+      "deliverable": "Layered character customization",
+      "logicalSourceAndTestSelectors": [
+        "asset anchors",
+        "owned selections",
+        "UI"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R06",
+      "deliverable": "Static dioramas and companions",
+      "logicalSourceAndTestSelectors": [
+        "slots",
+        "asset packs",
+        "no background simulation"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R07",
+      "deliverable": "Missions and goals",
+      "logicalSourceAndTestSelectors": [
+        "activity configs",
+        "reward policy",
+        "savings"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R08",
+      "deliverable": "Age themes and integration",
+      "logicalSourceAndTestSelectors": [
+        "private profile state",
+        "accessibility",
+        "device benchmarks"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    }
+  ],
+  "resolvedSourcePaths": [],
+  "actualBaselineCommit": null,
+  "exclude": [
+    "node_modules",
+    "builds",
+    "secrets",
+    "real student data",
+    "unrelated assets"
+  ],
+  "requiredClosure": [
+    "workspace manifests and lockfile",
+    "build config",
+    "transitive dependencies",
+    "dynamic imports",
+    "assets/fixtures",
+    "affected consumer tests"
+  ],
+  "validationScope": "planning"
+}

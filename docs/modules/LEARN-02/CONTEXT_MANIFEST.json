@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "module": "LEARN-02",
+  "status": "planning-only",
+  "requiredDocuments": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "ARCHITECTURE.md",
+    "docs/governance/PRODUCT_CONSTITUTION.md",
+    "docs/governance/REUSE_AND_RESEARCH.md",
+    "docs/governance/QUALITY_GATES.md",
+    "docs/governance/CONTEXT_AND_DELIVERY.md",
+    "docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md",
+    "docs/architecture/CONTRACTS_AND_BOUNDARIES.md",
+    "docs/state/COMPONENT_REGISTRY.md",
+    "docs/state/TEST_BASELINE.md",
+    "docs/master/MASTER_MODULE_REGISTER.md",
+    "docs/master/product_v3.1/04_Curriculum_and_Learning_Framework.md",
+    "docs/modules/LEARN-02/MODULE_PLAN.md",
+    "docs/modules/LEARN-02/WORK_UNIT_ROADMAP.md",
+    "docs/modules/LEARN-02/IMPLEMENTATION_REFERENCES.md",
+    "docs/modules/LEARN-02/MODULE_STATE.md"
+  ],
+  "upstreamModules": [
+    "CORE-03",
+    "CORE-04",
+    "CORE-05",
+    "LEARN-01"
+  ],
+  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "slots": [
+    {
+      "slot": "R01",
+      "deliverable": "Evidence contract and scoring",
+      "logicalSourceAndTestSelectors": [
+        "activity attempts",
+        "assistance",
+        "skill IDs",
+        "typed observation variants"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R02",
+      "deliverable": "Skill graph and initial mastery",
+      "logicalSourceAndTestSelectors": [
+        "prerequisite graph",
+        "local storage",
+        "math evidence"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R03",
+      "deliverable": "Adaptive practice and misconception hypotheses",
+      "logicalSourceAndTestSelectors": [
+        "generators",
+        "evidence histories",
+        "confidence rules"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R04",
+      "deliverable": "Retention and transfer",
+      "logicalSourceAndTestSelectors": [
+        "review schedules",
+        "alternate tasks",
+        "independent evidence"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R05",
+      "deliverable": "Analytics and interventions",
+      "logicalSourceAndTestSelectors": [
+        "parent/teacher report contracts",
+        "aggregates",
+        "uncertainty"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R06",
+      "deliverable": "Validation and assessment policy",
+      "logicalSourceAndTestSelectors": [
+        "exam/assignment policy",
+        "scoring fixtures",
+        "educator review"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    }
+  ],
+  "resolvedSourcePaths": [],
+  "actualBaselineCommit": null,
+  "exclude": [
+    "node_modules",
+    "builds",
+    "secrets",
+    "real student data",
+    "unrelated assets"
+  ],
+  "requiredClosure": [
+    "workspace manifests and lockfile",
+    "build config",
+    "transitive dependencies",
+    "dynamic imports",
+    "assets/fixtures",
+    "affected consumer tests"
+  ],
+  "validationScope": "planning"
+}

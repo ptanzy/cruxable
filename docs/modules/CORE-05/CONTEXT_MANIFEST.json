@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "module": "CORE-05",
+  "status": "planning-only",
+  "requiredDocuments": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "ARCHITECTURE.md",
+    "docs/governance/PRODUCT_CONSTITUTION.md",
+    "docs/governance/REUSE_AND_RESEARCH.md",
+    "docs/governance/QUALITY_GATES.md",
+    "docs/governance/CONTEXT_AND_DELIVERY.md",
+    "docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md",
+    "docs/architecture/CONTRACTS_AND_BOUNDARIES.md",
+    "docs/state/COMPONENT_REGISTRY.md",
+    "docs/state/TEST_BASELINE.md",
+    "docs/master/MASTER_MODULE_REGISTER.md",
+    "docs/master/product_v3.1/09_Software_Architecture.md",
+    "docs/modules/CORE-05/MODULE_PLAN.md",
+    "docs/modules/CORE-05/WORK_UNIT_ROADMAP.md",
+    "docs/modules/CORE-05/IMPLEMENTATION_REFERENCES.md",
+    "docs/modules/CORE-05/MODULE_STATE.md"
+  ],
+  "upstreamModules": [
+    "CORE-01"
+  ],
+  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "slots": [
+    {
+      "slot": "R01",
+      "deliverable": "Local profiles and storage",
+      "logicalSourceAndTestSelectors": [
+        "scoped storage port",
+        "schema",
+        "synthetic records"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R02",
+      "deliverable": "Durable events and migrations",
+      "logicalSourceAndTestSelectors": [
+        "activity/evidence/ledger consumers",
+        "migration fixtures"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R03",
+      "deliverable": "Offline cache and recovery",
+      "logicalSourceAndTestSelectors": [
+        "service worker",
+        "pack manifests",
+        "update tests"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R04",
+      "deliverable": "Connected sync design and conflict resolution",
+      "logicalSourceAndTestSelectors": [
+        "auth boundary",
+        "idempotent IDs",
+        "storage history",
+        "affected consumers"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R05",
+      "deliverable": "Connected sync validation",
+      "logicalSourceAndTestSelectors": [
+        "tenant authorization",
+        "retry and conflict fixtures"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    }
+  ],
+  "resolvedSourcePaths": [],
+  "actualBaselineCommit": null,
+  "exclude": [
+    "node_modules",
+    "builds",
+    "secrets",
+    "real student data",
+    "unrelated assets"
+  ],
+  "requiredClosure": [
+    "workspace manifests and lockfile",
+    "build config",
+    "transitive dependencies",
+    "dynamic imports",
+    "assets/fixtures",
+    "affected consumer tests"
+  ],
+  "validationScope": "planning"
+}

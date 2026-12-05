@@ -1,0 +1,25 @@
+# CRX-POC — first-grade mathematics vertical slice
+Status: proposed scope and sequence for owner review; no code. See original product doc 13 for scope details and doc 05 for math concepts. This roadmap supersedes earlier nine-WU numbering, not product goals. WU00 documentation only; WU01–11 are placeholders, not authorized detailed work requests. Select fewest coherent packages with internal gates; do not generate future detailed WUs until needed.
+
+## Scope
+Local Elementary shell; six distinct games (Number Builder, Factory, Make Ten, Jump, Balance It, Explorer); deterministic validated content; accessible controls and feedback; local profiles/evidence, initial skill graph/adaptation and parent summary; XP/earned coins/achievements/shop/inventory/simple layered avatar; developer configuration preview/validation; offline and educational/device QA. Small savings goal/room optional; no large world, companions, missions, full teacher studio, cloud accounts, billing, school integration, other grade/curriculum tracks or multiplayer. First math vertical slice before broad expansion. Number ranges, mastery and economy values need review/playtesting.
+
+| Canonical WU | Broad outcome | Prerequisite WUs | Modules / slots | Required source and docs (logical until built) | Gate objective |
+|---|---|---|---|---|---|
+| WU00 | Engineering governance and atlas | — | All (planning) | v3.1 product pack, later decisions | Complete coherent docs; owner review |
+| WU01 | Repository, shell, tests, small ZIP tooling | WU00 | CORE-01 R01–03; CORE-09 R01/03 | Toolchain docs, workspace/test configs, shell, archive fixtures, governance | Build/test/typecheck; safe export/apply, no future empty packages |
+| WU02 | Math domain, content and activity foundations | WU01 | ACAD-01 R01; CORE-03 R01–02; CORE-04 R01–02; LEARN-01 R01 | Quantity domain, registry/config, seeded problem fixtures, skill IDs, input primitives | Valid problems, conservation, typed interfaces and invalid config tests |
+| WU03 | Number Builder first working game | WU02 | ACAD-01 R02; CORE-03 R02–03 | Math domain, activity shell, quantity renderer, accessible move controls, evidence/completion contracts, tests | Running total and regrouping correct; alternative valid move orders; touch/keyboard |
+| WU04 | Number Factory and Make Ten | WU03 | ACAD-01 R03 | Builder primitives, base-ten exchange, frame model, feedback, seed fixtures | Distinct teaching methods; valid exchanges/complements |
+| WU05 | Number Jump, Balance It, Number Explorer | WU03 | ACAD-01 R04 | Number line, equality, comparison, generators, runtime and regression fixtures | Distinct experiences, valid solutions, accessibility and reset |
+| WU06 | Local profiles, persistence and learning evidence | WU03 | CORE-05 R01–02; LEARN-02 R01; CORE-03 R03 | Event contract, storage adapter, all available game emitters, migrations, synthetic records | Reload/isolation, independent vs guided evidence, event replay |
+| WU07 | Skill graph, adaptive practice and parent summary | WU06, WU04, WU05 | LEARN-02 R02–03; EDU-01 R01; ACAD-01 R05 | Evidence, skills, generators, parent UI, reviewed mapping | Explainable progression, no unsupported diagnosis, correct summary |
+| WU08 | XP, coins, achievements and ledger | WU06 | PROG-01 R01–03 | Completion event, transaction store, reward catalog/config, profile isolation tests | Idempotent rewards, earned-only coins, independent mastery |
+| WU09 | Shop, inventory and avatar | WU08 | PROG-01 R04–05 | Ledger, catalog, assets, private profile UI, purchase and rendering tests | Atomic spend, ownership, reload, no public comparison or paid items |
+| WU10 | Developer content configuration tools | WU04, WU05 | CORE-04 R03; EDU-03 R01 partial | Registry, schemas, generators, sample configs, runtime preview | Valid config runs without engine edits; invalid rejected |
+| WU11 | Offline, performance, accessibility and integrated release | WU07, WU09, WU10 | CORE-05 R03; CORE-09 R01/03; ACAD-01 R05 | All POC sources/tests, cache, asset manifests, release checklist, educator/device evidence | Offline full flow, full local gate, reviewed scope, documented gaps |
+
+WU identifiers are `CRX-POC-WU00` through `CRX-POC-WU11`. Accessibility, privacy, testing and offline-compatible design begin WU01; WU11 integrates and verifies, not first introduction. WU06 may begin after first slice but all game consumers must be tested before acceptance of integrated evidence. WU08 may follow WU06 independently; final regression covers all. POC WUs select *parts* of modules, not complete module acceptance.
+
+## POC exit
+First-grade educational expert review and supervised learner observation; valid and accessible six activities; evidence and reward independence; local profiles/ledger persistence and privacy; no network requirement after download; performance measured on target devices; original or cleared content; full typecheck/test/build and documented manual acceptance. No claim of efficacy/compliance or pilot readiness from code alone. Next milestone deliberately tests puzzle, branching narrative and bounded robot activity to validate architectural extension points.

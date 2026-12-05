@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "exampleOnly": true,
+  "archiveType": "work-unit-context",
+  "workUnit": "<authorized-id>",
+  "baselineCommit": null,
+  "dirtyPaths": [],
+  "validationScope": "planning|interface|focused|integration|full",
+  "requiredDocuments": [],
+  "sourceSelectors": [],
+  "resolvedFiles": [],
+  "missingRequired": [],
+  "toolchain": {},
+  "fileHashes": {},
+  "excludedCategories": [
+    "secrets",
+    "real student data",
+    "node_modules",
+    "generated output"
+  ]
+}

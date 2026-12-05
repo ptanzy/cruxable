@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "module": "ACAD-04",
+  "status": "planning-only",
+  "requiredDocuments": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "ARCHITECTURE.md",
+    "docs/governance/PRODUCT_CONSTITUTION.md",
+    "docs/governance/REUSE_AND_RESEARCH.md",
+    "docs/governance/QUALITY_GATES.md",
+    "docs/governance/CONTEXT_AND_DELIVERY.md",
+    "docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md",
+    "docs/architecture/CONTRACTS_AND_BOUNDARIES.md",
+    "docs/state/COMPONENT_REGISTRY.md",
+    "docs/state/TEST_BASELINE.md",
+    "docs/master/MASTER_MODULE_REGISTER.md",
+    "docs/master/product_v3.1/04_Curriculum_and_Learning_Framework.md",
+    "docs/modules/ACAD-04/MODULE_PLAN.md",
+    "docs/modules/ACAD-04/WORK_UNIT_ROADMAP.md",
+    "docs/modules/ACAD-04/IMPLEMENTATION_REFERENCES.md",
+    "docs/modules/ACAD-04/MODULE_STATE.md"
+  ],
+  "upstreamModules": [
+    "CORE-03",
+    "CORE-04",
+    "LEARN-01"
+  ],
+  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "slots": [
+    {
+      "slot": "R01",
+      "deliverable": "Community/civics foundations",
+      "logicalSourceAndTestSelectors": [
+        "sequencing",
+        "role scenarios",
+        "sources"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R02",
+      "deliverable": "Timeline and cause/effect tools",
+      "logicalSourceAndTestSelectors": [
+        "event models",
+        "maps",
+        "evidence"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R03",
+      "deliverable": "Historical exploration",
+      "logicalSourceAndTestSelectors": [
+        "branching narratives",
+        "primary-source rights"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R04",
+      "deliverable": "Comparative civilizations and US/world history",
+      "logicalSourceAndTestSelectors": [
+        "reviewed content",
+        "source literacy"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R05",
+      "deliverable": "Civics and historical argument",
+      "logicalSourceAndTestSelectors": [
+        "rubrics",
+        "multiple perspectives",
+        "teacher activities"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    }
+  ],
+  "resolvedSourcePaths": [],
+  "actualBaselineCommit": null,
+  "exclude": [
+    "node_modules",
+    "builds",
+    "secrets",
+    "real student data",
+    "unrelated assets"
+  ],
+  "requiredClosure": [
+    "workspace manifests and lockfile",
+    "build config",
+    "transitive dependencies",
+    "dynamic imports",
+    "assets/fixtures",
+    "affected consumer tests"
+  ],
+  "validationScope": "planning"
+}

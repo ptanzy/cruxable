@@ -1,0 +1,2 @@
+# <Module ID> — <name>
+Status, applicability, purpose, scope and exclusions, learning objectives, future extension paths, upstream capabilities/downstream consumers, reuse references, tentative WU count/ranges, broad acceptance. Maintain companion roadmap, reference assignments, context manifest and state. Do not write implementation requests until selected. Each roadmap slot: outcome, required upstream state and exact logical source/docs/tests to inspect, research questions and acceptance objectives. Resolve real paths when source exists.

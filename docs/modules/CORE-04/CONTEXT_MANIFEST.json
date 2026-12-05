@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "module": "CORE-04",
+  "status": "planning-only",
+  "requiredDocuments": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "ARCHITECTURE.md",
+    "docs/governance/PRODUCT_CONSTITUTION.md",
+    "docs/governance/REUSE_AND_RESEARCH.md",
+    "docs/governance/QUALITY_GATES.md",
+    "docs/governance/CONTEXT_AND_DELIVERY.md",
+    "docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md",
+    "docs/architecture/CONTRACTS_AND_BOUNDARIES.md",
+    "docs/state/COMPONENT_REGISTRY.md",
+    "docs/state/TEST_BASELINE.md",
+    "docs/master/MASTER_MODULE_REGISTER.md",
+    "docs/master/product_v3.1/09_Software_Architecture.md",
+    "docs/modules/CORE-04/MODULE_PLAN.md",
+    "docs/modules/CORE-04/WORK_UNIT_ROADMAP.md",
+    "docs/modules/CORE-04/IMPLEMENTATION_REFERENCES.md",
+    "docs/modules/CORE-04/MODULE_STATE.md"
+  ],
+  "upstreamModules": [
+    "CORE-01",
+    "CORE-03"
+  ],
+  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "slots": [
+    {
+      "slot": "R01",
+      "deliverable": "Validated declarative schema",
+      "logicalSourceAndTestSelectors": [
+        "activity registry",
+        "config types",
+        "fixtures"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R02",
+      "deliverable": "Deterministic content generation and pack versioning",
+      "logicalSourceAndTestSelectors": [
+        "seeded generators",
+        "schema tests",
+        "content metadata"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R03",
+      "deliverable": "Developer preview/validation",
+      "logicalSourceAndTestSelectors": [
+        "runtime",
+        "samples",
+        "validation CLI/form"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R04",
+      "deliverable": "Publishing and migration",
+      "logicalSourceAndTestSelectors": [
+        "pack manifests",
+        "asset hashing",
+        "authoring consumers",
+        "compatibility"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    }
+  ],
+  "resolvedSourcePaths": [],
+  "actualBaselineCommit": null,
+  "exclude": [
+    "node_modules",
+    "builds",
+    "secrets",
+    "real student data",
+    "unrelated assets"
+  ],
+  "requiredClosure": [
+    "workspace manifests and lockfile",
+    "build config",
+    "transitive dependencies",
+    "dynamic imports",
+    "assets/fixtures",
+    "affected consumer tests"
+  ],
+  "validationScope": "planning"
+}

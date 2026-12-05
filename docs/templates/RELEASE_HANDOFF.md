@@ -1,0 +1,2 @@
+# Delivery handoff — <WU ID / revision>
+Baseline commit and hash manifest; added/changed/deleted files; authorized scope and deviations; accepted/proposed ADRs; implementation summary; actual test commands, environment and outcomes; missing checks and reason; privacy/license/performance changes; known limitations; safe preview/apply/rollback; owner local commands and manual acceptance steps; documentation changes and proposed next WU. User acceptance and commit hash remain pending until confirmed. No unverified claims.

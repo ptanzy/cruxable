@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "exampleOnly": true,
+  "workUnit": "<authorized-id>",
+  "revision": 1,
+  "baselineCommit": null,
+  "files": [
+    {
+      "path": "<repo-relative>",
+      "operation": "add|modify|delete",
+      "expectedOldSha256": null,
+      "replacementSha256": null
+    }
+  ],
+  "testReport": "reports/TEST_RESULTS.md",
+  "acceptanceReport": "reports/ACCEPTANCE_MATRIX.md",
+  "manualAcceptancePending": true,
+  "commitPerformed": false
+}

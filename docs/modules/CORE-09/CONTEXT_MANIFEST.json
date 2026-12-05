@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "module": "CORE-09",
+  "status": "planning-only",
+  "requiredDocuments": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "ARCHITECTURE.md",
+    "docs/governance/PRODUCT_CONSTITUTION.md",
+    "docs/governance/REUSE_AND_RESEARCH.md",
+    "docs/governance/QUALITY_GATES.md",
+    "docs/governance/CONTEXT_AND_DELIVERY.md",
+    "docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md",
+    "docs/architecture/CONTRACTS_AND_BOUNDARIES.md",
+    "docs/state/COMPONENT_REGISTRY.md",
+    "docs/state/TEST_BASELINE.md",
+    "docs/master/MASTER_MODULE_REGISTER.md",
+    "docs/master/product_v3.1/09_Software_Architecture.md",
+    "docs/modules/CORE-09/MODULE_PLAN.md",
+    "docs/modules/CORE-09/WORK_UNIT_ROADMAP.md",
+    "docs/modules/CORE-09/IMPLEMENTATION_REFERENCES.md",
+    "docs/modules/CORE-09/MODULE_STATE.md"
+  ],
+  "upstreamModules": [
+    "CORE-01"
+  ],
+  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "slots": [
+    {
+      "slot": "R01",
+      "deliverable": "Accessibility patterns and tests",
+      "logicalSourceAndTestSelectors": [
+        "design system",
+        "activity controls",
+        "screen-reader/keyboard fixtures"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R02",
+      "deliverable": "Localization and media",
+      "logicalSourceAndTestSelectors": [
+        "content schemas",
+        "strings",
+        "layout",
+        "optional audio"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R03",
+      "deliverable": "Performance budgets and instrumentation",
+      "logicalSourceAndTestSelectors": [
+        "build chunks",
+        "asset manifest",
+        "representative devices"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R04",
+      "deliverable": "Release and low-cost operations",
+      "logicalSourceAndTestSelectors": [
+        "offline tests",
+        "deployment config",
+        "cost model",
+        "support/backup"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    }
+  ],
+  "resolvedSourcePaths": [],
+  "actualBaselineCommit": null,
+  "exclude": [
+    "node_modules",
+    "builds",
+    "secrets",
+    "real student data",
+    "unrelated assets"
+  ],
+  "requiredClosure": [
+    "workspace manifests and lockfile",
+    "build config",
+    "transitive dependencies",
+    "dynamic imports",
+    "assets/fixtures",
+    "affected consumer tests"
+  ],
+  "validationScope": "planning"
+}

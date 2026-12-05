@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "module": "EDU-04",
+  "status": "planning-only",
+  "requiredDocuments": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "ARCHITECTURE.md",
+    "docs/governance/PRODUCT_CONSTITUTION.md",
+    "docs/governance/REUSE_AND_RESEARCH.md",
+    "docs/governance/QUALITY_GATES.md",
+    "docs/governance/CONTEXT_AND_DELIVERY.md",
+    "docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md",
+    "docs/architecture/CONTRACTS_AND_BOUNDARIES.md",
+    "docs/state/COMPONENT_REGISTRY.md",
+    "docs/state/TEST_BASELINE.md",
+    "docs/master/MASTER_MODULE_REGISTER.md",
+    "docs/master/product_v3.1/08_Educator_Tools_and_Content_Authoring.md",
+    "docs/modules/EDU-04/MODULE_PLAN.md",
+    "docs/modules/EDU-04/WORK_UNIT_ROADMAP.md",
+    "docs/modules/EDU-04/IMPLEMENTATION_REFERENCES.md",
+    "docs/modules/EDU-04/MODULE_STATE.md"
+  ],
+  "upstreamModules": [
+    "CORE-04",
+    "LEARN-01"
+  ],
+  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "slots": [
+    {
+      "slot": "R01",
+      "deliverable": "Content editing and skill mapping",
+      "logicalSourceAndTestSelectors": [
+        "schema",
+        "registry",
+        "review metadata"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R02",
+      "deliverable": "Review and approval workflow",
+      "logicalSourceAndTestSelectors": [
+        "roles",
+        "provenance",
+        "versioning"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R03",
+      "deliverable": "Pack publishing and rollback",
+      "logicalSourceAndTestSelectors": [
+        "asset hashes",
+        "validation",
+        "compatibility"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R04",
+      "deliverable": "Localization and asset catalog",
+      "logicalSourceAndTestSelectors": [
+        "locale content",
+        "license records",
+        "reward catalogs"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    },
+    {
+      "slot": "R05",
+      "deliverable": "Editorial QA and release",
+      "logicalSourceAndTestSelectors": [
+        "educator review",
+        "content fixtures",
+        "distribution"
+      ],
+      "requiredValidation": "focused tests plus affected consumer integration when applicable"
+    }
+  ],
+  "resolvedSourcePaths": [],
+  "actualBaselineCommit": null,
+  "exclude": [
+    "node_modules",
+    "builds",
+    "secrets",
+    "real student data",
+    "unrelated assets"
+  ],
+  "requiredClosure": [
+    "workspace manifests and lockfile",
+    "build config",
+    "transitive dependencies",
+    "dynamic imports",
+    "assets/fixtures",
+    "affected consumer tests"
+  ],
+  "validationScope": "planning"
+}

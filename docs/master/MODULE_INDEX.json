@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "id": "CORE-01",
+      "name": "Platform Foundation and Shared UI",
+      "path": "docs/modules/CORE-01",
+      "dependencies": [],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "CORE-03",
+      "name": "Activity and Interaction Runtime",
+      "path": "docs/modules/CORE-03",
+      "dependencies": [
+        "CORE-01"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "CORE-04",
+      "name": "Content Packages and Configuration",
+      "path": "docs/modules/CORE-04",
+      "dependencies": [
+        "CORE-01",
+        "CORE-03"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "CORE-05",
+      "name": "Profiles, Persistence and Offline Sync",
+      "path": "docs/modules/CORE-05",
+      "dependencies": [
+        "CORE-01"
+      ],
+      "planningSlots": 5,
+      "status": "planned"
+    },
+    {
+      "id": "CORE-08",
+      "name": "Security, Identity and Authorization",
+      "path": "docs/modules/CORE-08",
+      "dependencies": [
+        "CORE-01",
+        "CORE-05"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "CORE-09",
+      "name": "Accessibility, Localization, Performance and Operations",
+      "path": "docs/modules/CORE-09",
+      "dependencies": [
+        "CORE-01"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "LEARN-01",
+      "name": "Curriculum and Standards Framework",
+      "path": "docs/modules/LEARN-01",
+      "dependencies": [
+        "CORE-04"
+      ],
+      "planningSlots": 3,
+      "status": "planned"
+    },
+    {
+      "id": "LEARN-02",
+      "name": "Learning Intelligence and Analytics",
+      "path": "docs/modules/LEARN-02",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "CORE-05",
+        "LEARN-01"
+      ],
+      "planningSlots": 6,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-01",
+      "name": "Mathematics",
+      "path": "docs/modules/ACAD-01",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 7,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-02",
+      "name": "English and Literacy",
+      "path": "docs/modules/ACAD-02",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 6,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-03",
+      "name": "Science",
+      "path": "docs/modules/ACAD-03",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 6,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-04",
+      "name": "History and Social Studies",
+      "path": "docs/modules/ACAD-04",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 5,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-05",
+      "name": "Geography",
+      "path": "docs/modules/ACAD-05",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-06",
+      "name": "Critical Thinking and Logic",
+      "path": "docs/modules/ACAD-06",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 5,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-07",
+      "name": "Computer Science",
+      "path": "docs/modules/ACAD-07",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 6,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-08",
+      "name": "Financial Literacy",
+      "path": "docs/modules/ACAD-08",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 5,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-09",
+      "name": "Interpersonal Skills",
+      "path": "docs/modules/ACAD-09",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 5,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-10",
+      "name": "Catholic Education",
+      "path": "docs/modules/ACAD-10",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-11",
+      "name": "Digital and Media Literacy",
+      "path": "docs/modules/ACAD-11",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-12",
+      "name": "Engineering and Design",
+      "path": "docs/modules/ACAD-12",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-13",
+      "name": "Philosophy and Ethics",
+      "path": "docs/modules/ACAD-13",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-14",
+      "name": "Practical Life Skills",
+      "path": "docs/modules/ACAD-14",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "ACAD-15",
+      "name": "Career Readiness",
+      "path": "docs/modules/ACAD-15",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "BRAIN-01",
+      "name": "Brain Gymnasium",
+      "path": "docs/modules/BRAIN-01",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "CORE-05"
+      ],
+      "planningSlots": 8,
+      "status": "planned"
+    },
+    {
+      "id": "DISC-01",
+      "name": "Discovery Workshop",
+      "path": "docs/modules/DISC-01",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 6,
+      "status": "planned"
+    },
+    {
+      "id": "EXAM-01",
+      "name": "Exam Academy",
+      "path": "docs/modules/EXAM-01",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "LEARN-02"
+      ],
+      "planningSlots": 6,
+      "status": "planned"
+    },
+    {
+      "id": "PROG-01",
+      "name": "Personal Adventures and Virtual Economy",
+      "path": "docs/modules/PROG-01",
+      "dependencies": [
+        "CORE-03",
+        "CORE-05"
+      ],
+      "planningSlots": 8,
+      "status": "planned"
+    },
+    {
+      "id": "EDU-01",
+      "name": "Parent Center",
+      "path": "docs/modules/EDU-01",
+      "dependencies": [
+        "CORE-05",
+        "LEARN-02"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "EDU-02",
+      "name": "Educator Center",
+      "path": "docs/modules/EDU-02",
+      "dependencies": [
+        "CORE-05",
+        "CORE-08",
+        "LEARN-02"
+      ],
+      "planningSlots": 6,
+      "status": "planned"
+    },
+    {
+      "id": "EDU-03",
+      "name": "Teacher Builder",
+      "path": "docs/modules/EDU-03",
+      "dependencies": [
+        "CORE-03",
+        "CORE-04",
+        "CORE-08"
+      ],
+      "planningSlots": 7,
+      "status": "planned"
+    },
+    {
+      "id": "EDU-04",
+      "name": "Curriculum Studio",
+      "path": "docs/modules/EDU-04",
+      "dependencies": [
+        "CORE-04",
+        "LEARN-01"
+      ],
+      "planningSlots": 5,
+      "status": "planned"
+    },
+    {
+      "id": "EDU-05",
+      "name": "Educator Library",
+      "path": "docs/modules/EDU-05",
+      "dependencies": [
+        "EDU-03",
+        "CORE-08"
+      ],
+      "planningSlots": 4,
+      "status": "planned"
+    },
+    {
+      "id": "INST-01",
+      "name": "Institutional Services, Licensing and Interoperability",
+      "path": "docs/modules/INST-01",
+      "dependencies": [
+        "CORE-05",
+        "CORE-08"
+      ],
+      "planningSlots": 6,
+      "status": "planned"
+    }
+  ]
+}
