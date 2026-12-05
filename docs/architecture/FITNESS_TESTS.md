@@ -20,3 +20,6 @@ Begin with enforceable import rules and deterministic domain tests in foundation
 | FIT-15 | Future connected tenant/profile isolation | authorization integration tests | before pilot |
 
 Rules should be as narrow as needed and exceptions documented with rationale/expiry. Tests validate architecture, not replace human review or performance measurement.
+
+## WU01 evidence (verified candidate)
+FIT-01/02/03: actual graph and six fixtures pass; actual domain absent. FIT-09: real bundle budget passes, 63,468 gzip bytes. FIT-11: production shell network test passes on both Chromium projects; no offline-installed claim. FIT-14: actual ZIP, Git and manifest fixtures pass; full export scratch/hash check and fresh Windows npm restore/build/verify passed. FIT-13: shell keyboard/touch and manual functional checklist pass; actual activity accessibility remains future gate. All other future fitness checks retain original deferred gates.

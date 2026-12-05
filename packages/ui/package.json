@@ -1,0 +1,1 @@
+{"name":"@cruxable/ui","version":"0.0.1","private":true,"type":"module","exports":{".":"./src/index.tsx","./tokens.css":"./src/tokens.css"},"peerDependencies":{"react":"19.2.7"}}

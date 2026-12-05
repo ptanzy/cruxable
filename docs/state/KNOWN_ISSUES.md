@@ -1,7 +1,9 @@
 # Known issues and open decisions
-- No repository commit, runnable app, actual dependency graph, exporter/applicator or approved library yet.
-- Confirm WU01 package manager and toolchain after review, including availability of dependency restoration in development environment.
-- Exact first-grade math scope, number ranges and educational reviewer remain open; review before activity freeze.
-- Art assets, XP/coin economy balancing, device performance thresholds and user acceptance pending.
-- No license/trademark clearance or connected school compliance review; defer public launch and real student data.
-- Selective export paths in module manifests are logical selectors; resolve real paths only when implementation exists.
+- Closeout: Windows clean full export/restore/verify and wrapper checks passed, toolchain recorded, git diff --check passed. Final status review, standalone interactive preview confirmation (if not already checked), notice review and explicit owner acceptance remain.
+- Historical Windows symlink skips resolved: both fixtures passed on latest Windows test:tools rerun (69/69, 0 skips), and isolated Linux (69/69). No test exception necessary. Comprehensive reparse-tag/junction coverage and crash/power-loss durability not claimed. Best-effort rollback; not filesystem-wide atomicity.
+- Secret scan heuristic; no generic DLP, signing or hostile concurrent process protection. No real student records. Conservative ASCII paths, text-only, media excluded; revisit through ADR for future art assets.
+- Focused export includes whole workspace source; manifest/lock validation cannot prove dynamic imports or restore; continue build/test checks. Generated exchange ZIPs disposable. Full local scratch restore passed.
+- Current branding, colors, typography and shell styling provisional. Owner prefers original sandbox-game-inspired Elementary experience (Roblox/Minecraft feeling, not imitation); separate design work before substantial child-facing UI. No social comparison, monetized rewards or new game mechanics authorized by visual direction.
+- Actual low-end Chromebook/tablet performance, broader assistive technology and educator/learner reviews remain later gates; no PWA installed-offline, legal/compliance or efficacy claim.
+- npm install-scripts warning: esbuild 0.28.2 postinstall not explicitly covered by allowScripts; both clean restores/builds succeeded. Review policy separately; do not blindly authorize scripts. Git 2.19.1.windows.1 tested but upgrade recommended separately.
+- Original open questions retained: first-grade math scope/ranges and reviewer; art/economy balancing; trademark and school compliance; exact future module selectors.

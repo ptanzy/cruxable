@@ -7,7 +7,7 @@
       "path": "docs/modules/CORE-01",
       "dependencies": [],
       "planningSlots": 4,
-      "status": "planned"
+      "status": "verified-candidate-closeout-pending"
     },
     {
       "id": "CORE-03",
@@ -59,7 +59,7 @@
         "CORE-01"
       ],
       "planningSlots": 4,
-      "status": "planned"
+      "status": "verified-candidate-closeout-pending"
     },
     {
       "id": "LEARN-01",

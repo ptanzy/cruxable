@@ -1,0 +1,44 @@
+{
+  "name": "cruxable",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.16.0 <23 || >=24 <25",
+    "npm": ">=10 <12"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "dev": "npm run dev -w @cruxable/elementary",
+    "preview": "npm run preview -w @cruxable/elementary",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run test:unit && npm run test:tools && npm run test:architecture",
+    "test:unit": "vitest run",
+    "test:tools": "node --test tests/tools/*.test.mjs",
+    "test:architecture": "node scripts/check-architecture.mjs",
+    "test:e2e": "playwright test",
+    "build": "npm run build -w @cruxable/elementary",
+    "check:budget": "node scripts/check-budget.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "check:audit": "npm audit --audit-level=high",
+    "verify": "npm run typecheck && npm test && npm run build && npm run check:budget && npm run check:licenses && npm run test:e2e && npm run check:audit",
+    "context:export": "node tools/context/cli.mjs export",
+    "context:apply": "node tools/context/cli.mjs apply"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "22.15.3",
+    "@types/react": "19.2.3",
+    "@types/react-dom": "19.2.3",
+    "dependency-cruiser": "17.4.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "5.1.2",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1"
+  }
+}

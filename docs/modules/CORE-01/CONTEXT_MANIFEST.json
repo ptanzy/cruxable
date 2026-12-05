@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "module": "CORE-01",
-  "status": "planning-only",
+  "status": "implementation-pending-verification",
   "requiredDocuments": [
     "AGENTS.md",
     "PROJECT_STATE.md",
@@ -22,7 +22,7 @@
     "docs/modules/CORE-01/MODULE_STATE.md"
   ],
   "upstreamModules": [],
-  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "sourceResolution": "Candidate paths known; dependency closure and owner acceptance pending; actualBaselineCommit remains null until accepted.",
   "slots": [
     {
       "slot": "R01",
@@ -67,7 +67,16 @@
       "requiredValidation": "focused tests plus affected consumer integration when applicable"
     }
   ],
-  "resolvedSourcePaths": [],
+  "resolvedSourcePaths": [
+    "apps/elementary/",
+    "packages/ui/",
+    "tools/context/",
+    "scripts/",
+    "tests/tools/",
+    "tests/unit/",
+    "package.json",
+    "tsconfig.json"
+  ],
   "actualBaselineCommit": null,
   "exclude": [
     "node_modules",

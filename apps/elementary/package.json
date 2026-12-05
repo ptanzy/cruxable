@@ -1,0 +1,1 @@
+{"name":"@cruxable/elementary","version":"0.0.1","private":true,"type":"module","scripts":{"dev":"vite","preview":"vite preview --strictPort","build":"vite build"},"dependencies":{"@cruxable/ui":"0.0.1","react":"19.2.7","react-dom":"19.2.7"}}

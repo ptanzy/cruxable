@@ -1,0 +1,51 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const dir = path.join(root, 'node_modules', 'dependency-cruiser');
+const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+const executable = path.join(dir, typeof pkg.bin === 'string' ? pkg.bin : pkg.bin['dependency-cruise'] || pkg.bin.depcruise);
+const config = path.join(root, 'scripts', 'architecture.config.cjs');
+function run(cwd, paths, extra = []) { const result = spawnSync(process.execPath, [executable, '--config', config, '--output-type', 'json', ...extra, ...paths], { cwd, encoding: 'utf8' }); if (result.error)
+    throw result.error; let graph; try {
+    graph = JSON.parse(result.stdout);
+}
+catch {
+    throw new Error(`Architecture analyzer did not return JSON: ${result.stderr}`);
+} return { status: result.status, violations: graph.summary.violations }; }
+// JSON reporting returns zero on a successful analysis, even when rules are violated.
+// The structured rule severity, not the process status, determines policy violations.
+const actual = run(root, ['apps/elementary/src', 'packages/ui/src'], ['--ts-config', 'tsconfig.json']);
+if (actual.status !== 0 || actual.violations.some(v => v.rule.severity === 'error'))
+    throw new Error(JSON.stringify(actual));
+const fixtures = [
+    { name: 'positive', files: { 'packages/ui/src/index.tsx': 'export const ok=1;', 'apps/a/src/a.ts': "import {ok} from '../../../packages/ui/src/index.tsx'; export {ok};" } },
+    { name: 'no-cycles', files: { 'apps/a/src/a.js': "import './b.js';", 'apps/a/src/b.js': "import './a.js';" } },
+    { name: 'no-private-ui', files: { 'apps/a/src/a.js': "import '../../../packages/ui/src/private.js';", 'packages/ui/src/private.js': 'export {};' } },
+    { name: 'shared-no-app', files: { 'packages/ui/src/a.js': "import '../../../apps/a/src/a.js';", 'apps/a/src/a.js': 'export {};' } },
+    { name: 'domain-pure', files: { 'packages/math-domain/src/a.js': "import '../../ui/src/index.js';", 'packages/ui/src/index.js': 'export {};' } },
+    { name: 'no-tools-in-client', files: { 'apps/a/src/a.js': "import '../../../tools/context/a.js';", 'tools/context/a.js': 'export {};' } }
+];
+for (const f of fixtures) {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'crx-arch-'));
+    try {
+        for (const [p, text] of Object.entries(f.files)) {
+            const dest = path.join(tmp, p);
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
+            fs.writeFileSync(dest, text);
+        }
+        const result = run(tmp, Object.keys(f.files));
+        if (f.name === 'positive') {
+            if (result.status !== 0 || result.violations.some(v => v.rule.severity === 'error'))
+                throw new Error(JSON.stringify(result));
+        }
+        else if (!result.violations.some(v => v.rule.name === f.name && v.rule.severity === 'error') || result.status !== 0)
+            throw new Error(`Negative fixture failed: ${f.name} ${JSON.stringify(result)}`);
+    }
+    finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+    }
+}
+console.log(`Architecture: actual graph + ${fixtures.length} fixtures passed`);

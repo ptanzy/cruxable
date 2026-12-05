@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "module": "CORE-09",
-  "status": "planning-only",
+  "status": "implementation-pending-verification",
   "requiredDocuments": [
     "AGENTS.md",
     "PROJECT_STATE.md",
@@ -24,7 +24,7 @@
   "upstreamModules": [
     "CORE-01"
   ],
-  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "sourceResolution": "Candidate paths known; dependency closure and owner acceptance pending; actualBaselineCommit remains null until accepted.",
   "slots": [
     {
       "slot": "R01",
@@ -69,7 +69,13 @@
       "requiredValidation": "focused tests plus affected consumer integration when applicable"
     }
   ],
-  "resolvedSourcePaths": [],
+  "resolvedSourcePaths": [
+    "packages/ui/src/tokens.css",
+    "apps/elementary/src/skin.css",
+    "tests/e2e/",
+    "scripts/check-budget.mjs",
+    "scripts/check-licenses.mjs"
+  ],
   "actualBaselineCommit": null,
   "exclude": [
     "node_modules",

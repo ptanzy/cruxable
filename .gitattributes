@@ -1,0 +1,10 @@
+# New source uses canonical LF; existing documentation is not renormalized here.
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+/*.json text eol=lf
+apps/**/*.json text eol=lf
+packages/**/*.json text eol=lf
+*.ps1 text eol=lf

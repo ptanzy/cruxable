@@ -15,3 +15,6 @@ Review/accept WU00 as a planning baseline. Then open `docs/milestones/POC/NEXT_W
 
 ## Status conventions
 **Required** = user-directed or explicit governing constraint; **proposed** = design to evaluate/approve; **deferred** = not in current scope; **accepted** = user-confirmed after verification; **not run** = no evidence. Roadmap slots are planning estimates, not durations or release promises. See `docs/master/FRAMEWORK_DECISIONS.md` for reconciliation and `docs/release/WU00_HANDOFF.md` for verification limits.
+
+## WU01 status update (2026-12-05)
+The text above records the WU00 framework history. WU01 is now an owner-verified implementation candidate, with scratch restore and zero-skip infrastructure verification complete; explicit acceptance pending. Read current `README.md`, `PROJECT_STATE.md` and the WU01 implementation/handoff reports. `PACKAGE_MANIFEST.json` is the historical WU00 package inventory, not a checksum list of the live repository after WU01 changes; the new exchange formats use per-package manifests. Preserve historical master product documents unchanged.

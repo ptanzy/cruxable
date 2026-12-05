@@ -1,12 +1,11 @@
-# Project state — WU00
-As of 2026-12-05: documentation prepared for owner review; no implementation accepted. Repository commit: none established in this pack. Active milestone: first-grade local math POC. Active planning item: CRX-POC-WU00. Next candidate: CRX-POC-WU01 foundation. No application, dependency installation, scripts, tests, hosted services, school data, license agreement or trademark clearance exists by virtue of this pack.
+# Project state — CRX-POC-WU01
+2026-12-05: Platform foundation implementation and owner Windows automated verification complete; functional browser checklist completed by owner. **Acceptance and commit pending final review and explicit owner approval.** Active milestone: first-grade local math POC. Archived HEAD ref: `131fd54328ea28726887b067761cc271762a3012` (matches original baseline; current candidate is uncommitted). Last accepted implementation commit: none recorded.
 
-## State of evidence
-- Source baseline: original 15-document product ZIP, copied unchanged into this framework.
-- Accepted code components: none; `docs/state/COMPONENT_REGISTRY.md` is empty by design.
-- Automated code baseline: not run / no code; `docs/state/TEST_BASELINE.md`.
-- Open issues: `docs/state/KNOWN_ISSUES.md`.
-- Module statuses: `docs/master/MASTER_MODULE_REGISTER.md` and per-module state files.
+## Evidence
+- WU00 historical framework and master product v3.1 preserved; WU01 exact local candidate inspected from `cruxable.7z`.
+- Owner final `npm run verify`: all gates passed; 8 Vitest, 69 Node tests (latest standalone rerun; earlier full verify had 2 privilege skips, now resolved), actual architecture graph + 6 fixtures, 6 Chromium tests, 0 audit vulnerabilities. 63,468 bytes gzip / 200,840 bytes raw. Separate Linux closeout: 69/69 Node tool tests passed, using supplied pure-JS ZIP dependencies.
+- Authentic npm v3 lock, SHA-256 `1291297bb32ac86f72c3cc615110d6f0356aea3c21d53c7a2293b907ed7ac09b`. Vitest 5.1.2, dependency-cruiser 17.4.3. Dependency inventory and notices retained as verification evidence, not blanket approval.
+- CORE-01 R01–03 candidate verified; CORE-09 R01/R03 partial. Other modules planned. Visual styling explicitly provisional: original game-inspired Elementary identity deferred. No learning activities, student records or accepted new product functionality.
 
-## After each accepted delivery
-Record accepted work ID and commit (actual hash from user), scope, current architecture and component changes, exact test results, open issues, module state, current specs and next eligible work. Archive the delivery report and superseded work request. If user has not provided commit hash or acceptance, keep status pending. No inferred progress from elapsed time or generated ZIP.
+## Next gate
+Windows full export/restore/verify and wrapper checks passed, and both previously skipped tests passed on rerun. Node v24.19.0, npm 11.21.3, Git 2.19.1.windows.1; git diff --check produced no output. Review final Git status, confirm standalone preview at 5175 if not already checked, and approve license evidence. No symlink exception needed. Owner explicitly accepts then commits. See WU01 `ACCEPTANCE_REPORT.md` and `HANDOFF.md`. Do not invent acceptance commit; Git history is authoritative. WU02 math domain foundations remains next candidate after acceptance, not yet authorized. Plan the separate visual identity/design-system effort before substantial child-facing UI work; see `VISUAL_DIRECTION_BACKLOG.md`.

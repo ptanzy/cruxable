@@ -1,7 +1,2 @@
 # Approved dependency register
-Empty: no approved or installed dependencies at WU00. A candidate is not approval. Add rows after documented evaluation and review.
-
-| Package/version | Integrity/lockfile | Source and licenses incl. assets/transitives | Use/module | Notice obligations | Measured performance | Approval/ADR | Review date |
-|---|---|---|---|---|---|---|---|
-
-Release: generate and verify SBOM, notices and applicable attribution; evaluate vulnerabilities, security updates and replacement plans. See reuse policy.
+WU01 candidate has an authentic lock, passing license gate and audit; explicit owner acceptance remains pending. The current evaluated list, exact versions, provenance and evidence are in `docs/state/DEPENDENCY_REGISTER.md` and `docs/state/dependency-evidence/`. No dependency approved solely by automated scanning. Owner accepts the locked WU01 set when approving the unit; future additions require documented reuse/license/security review. Release: review SBOM, notices, redistribution obligations and vulnerabilities for actual target platforms. See reuse policy.
