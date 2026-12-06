@@ -1,0 +1,55 @@
+import { keys, record } from '../result';
+import { advance, createHistory, emptyPiles, equalsTarget, total, undo } from '../domain/index';
+import type { History, QuantityAction } from '../domain/index';
+import { generateComposition, validateCompositionConfig } from '../domain/composition';
+import type { CompositionConfig, CompositionProblem } from '../domain/composition';
+import { createSkillCatalog, skills, validateEnvelope } from '../content/index';
+import type { Envelope } from '../content/index';
+import { createActivity, createRegistry, fail, ok } from '../runtime/index';
+import type { ActivityDescriptor, KindDescriptor, Registry, Result } from '../runtime/index';
+export type { CompositionConfig, CompositionProblem } from '../domain/composition';
+export const compositionKind: KindDescriptor<CompositionConfig> = Object.freeze({ kind: 'math.quantity-composition', schemaVersion: 1, validate: validateCompositionConfig });
+export const syntheticEnvelope = Object.freeze({ schemaVersion: 1, contentId: 'crx.math.composition.fixture', contentVersion: 1, activityId: 'crx.math.composition', kind: compositionKind.kind, generatorVersion: 1, locale: 'en-US', skillIds: Object.freeze(['math.number.compose']), provenance: Object.freeze({ origin: 'original-cruxable', reviewStatus: 'synthetic-only' }), instructionKey: 'math.compose.target', feedbackKey: 'math.compose.feedback', config: Object.freeze({ minTarget: 0, maxTarget: 20, denominations: Object.freeze([1,5,10]), maxTotal: 120 }) });
+export function validateComposition(input: unknown): Result<Envelope<CompositionConfig>> {
+    const registry = createRegistry([compositionKind]); if (!registry.ok) return registry;
+    const catalog = createSkillCatalog(skills); if (!catalog.ok) return catalog;
+    return validateEnvelope(input, registry.value, compositionKind, { generatorVersion: 1, locales: ['en-US'], instructionKeys: ['math.compose.target'], feedbackKeys: ['math.compose.feedback'], skillCatalog: catalog.value });
+}
+export function generateProblem(envelope: Envelope<CompositionConfig>, seed: unknown): Result<CompositionProblem> {
+    if (envelope.generatorVersion !== 1) return fail('UNSUPPORTED_VERSION', 'generatorVersion');
+    return generateComposition(envelope.config, { contentId: envelope.contentId, contentVersion: envelope.contentVersion, generatorVersion: 1 }, seed);
+}
+export type CompositionState = Readonly<{ definition: Envelope<CompositionConfig>; problem: CompositionProblem; history: History }>;
+export type CompositionAction = QuantityAction | Readonly<{ type: 'undo' }>;
+export type CompositionOutcome = Readonly<{ problemId: string; target: number; observedTotal: number }>;
+export function observe(state: CompositionState) {
+    const q = state.history.current.left;
+    return Object.freeze({ quantity: q, total: total(q), target: state.problem.target, matchesTarget: equalsTarget(q, state.problem.target) });
+}
+/** Synthetic proof adapter. No public game, score, event pipeline or persistence. */
+export function createComposition(input: unknown, seed: unknown) {
+    const content = validateComposition(input); if (!content.ok) return content;
+    const generated = generateProblem(content.value, seed); if (!generated.ok) return generated;
+    const problem = generated.value, definition = content.value;
+    const descriptor: ActivityDescriptor<CompositionConfig, CompositionState, CompositionAction, CompositionOutcome> = Object.freeze({
+        ...compositionKind,
+        initial() {
+            const h = createHistory(emptyPiles(), problem.constraints);
+            return h.ok ? ok(Object.freeze({ definition, problem, history: h.value })) : h;
+        },
+        step(state: CompositionState, action: CompositionAction) {
+            // Composition uses one open pile. Transfers belong to independent kernel proof.
+            if (!record(action)) return fail('INVALID_TYPE', 'action');
+            if (action.type === 'undo') { const shape = keys(action, ['type'], 'action'); if (!shape.ok) return shape; }
+            if (action.type !== 'undo' && (action.type === 'transfer' || action.pile !== 'left')) return fail('UNSUPPORTED_ACTION', 'action');
+            const h = action.type === 'undo' ? undo(state.history) : advance(state.history, action, problem.constraints);
+            return h.ok ? ok(Object.freeze({ definition, problem, history: h.value })) : h;
+        },
+        complete(state: CompositionState) {
+            const observation = observe(state);
+            return observation.matchesTarget ? ok(Object.freeze({ problemId: problem.id, target: observation.target, observedTotal: observation.total })) : fail('OBJECTIVE_NOT_MET', 'state');
+        }
+    });
+    const registry: Result<Registry> = createRegistry([descriptor]); if (!registry.ok) return registry;
+    return createActivity(registry.value, descriptor, content.value.config);
+}

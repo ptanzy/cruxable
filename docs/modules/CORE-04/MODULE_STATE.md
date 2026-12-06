@@ -1,2 +1,4 @@
 # CORE-04 — module state
-Planning only, 2026-12-05. Accepted source baseline: none. Implemented slots: 0 of 4 proposed. Active detailed WU: none. Approved dependencies: none. Tests: not run/no source. Next: select a milestone slice and refine its roadmap slot(s); inspect actual dependencies and reference findings. Known gap: logical selectors not resolved; no source, exact schema, measured performance or educational review yet. After each accepted WU record actual commit, completed slot scope, specs/contracts, component registry, tests, unresolved issues and next eligible slot.
+WU02 revision 1 accepted engineering foundation, 2026-12-06. R01–02 initial synthetic fixture subset: strict validated v1 envelope and seeded generator, content identity/provenance, alternate configs. No authoring/asset loading/publishing/migration.
+
+Source: `packages/learning-foundations` public subpaths; see WU02 FUNCTIONAL_SPEC, TEST_RESULTS and ACCEPTANCE_MATRIX. No external dependency added. Owner Windows full verify passed; WU02 scope only accepted, not the entire module. Owner commit pending; consult actual Git history. Educator release review remains deferred.

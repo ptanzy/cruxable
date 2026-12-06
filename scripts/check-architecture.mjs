@@ -17,7 +17,7 @@ catch {
 } return { status: result.status, violations: graph.summary.violations }; }
 // JSON reporting returns zero on a successful analysis, even when rules are violated.
 // The structured rule severity, not the process status, determines policy violations.
-const actual = run(root, ['apps/elementary/src', 'packages/ui/src'], ['--ts-config', 'tsconfig.json']);
+const actual = run(root, ['apps/elementary/src', 'packages/ui/src', 'packages/learning-foundations/src', 'tests/harness/main.tsx'], ['--ts-config', 'tsconfig.json']);
 if (actual.status !== 0 || actual.violations.some(v => v.rule.severity === 'error'))
     throw new Error(JSON.stringify(actual));
 const fixtures = [
@@ -26,6 +26,14 @@ const fixtures = [
     { name: 'no-private-ui', files: { 'apps/a/src/a.js': "import '../../../packages/ui/src/private.js';", 'packages/ui/src/private.js': 'export {};' } },
     { name: 'shared-no-app', files: { 'packages/ui/src/a.js': "import '../../../apps/a/src/a.js';", 'apps/a/src/a.js': 'export {};' } },
     { name: 'domain-pure', files: { 'packages/math-domain/src/a.js': "import '../../ui/src/index.js';", 'packages/ui/src/index.js': 'export {};' } },
+    { name: 'foundation-pure', files: { 'packages/learning-foundations/src/domain/a.js': "import 'node:http';" } },
+    { name: 'foundation-pure', files: { 'packages/learning-foundations/src/storage/a.js': 'export {};', 'packages/learning-foundations/src/domain/a.js': "import '../storage/a.js';" } },
+    { name: 'foundation-pure', files: { 'packages/learning-foundations/src/adapter/a.js': "import '../../wallet/a.js';", 'packages/learning-foundations/wallet/a.js': 'export {};' } },
+    { name: 'domain-no-adapter', files: { 'packages/learning-foundations/src/domain/a.js': "import '../adapter/a.js';", 'packages/learning-foundations/src/adapter/a.js': 'export {};' } },
+    { name: 'runtime-generic', files: { 'packages/learning-foundations/src/runtime/a.js': "import '../domain/a.js';", 'packages/learning-foundations/src/domain/a.js': 'export {};' } },
+    { name: 'content-no-math', files: { 'packages/learning-foundations/src/content/a.js': "import '../domain/a.js';", 'packages/learning-foundations/src/domain/a.js': 'export {};' } },
+    { name: 'foundation-public', files: { 'packages/other/a.js': "import '../learning-foundations/src/domain/private.js';", 'packages/learning-foundations/src/domain/private.js': 'export {};' } },
+    { name: 'no-eager-wu02-shell', files: { 'apps/a/a.js': "import '../../packages/learning-foundations/src/domain/index.js';", 'packages/learning-foundations/src/domain/index.js': 'export {};' } },
     { name: 'no-tools-in-client', files: { 'apps/a/src/a.js': "import '../../../tools/context/a.js';", 'tools/context/a.js': 'export {};' } }
 ];
 for (const f of fixtures) {

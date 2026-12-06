@@ -1,4 +1,4 @@
-# Component registry — WU01 verified candidate (acceptance pending)
+# Component registry — WU01 and WU02 accepted foundations
 | Owner | Path / public interface | Responsibility | Tests / limitations |
 |---|---|---|---|
 | CORE-01 | `apps/elementary/src/App.tsx`, `App` | semantic shell, navigation, focus | 6 owner Chromium tests pass |
@@ -7,7 +7,13 @@
 | CORE-01 / CORE-09 | `packages/ui/src/index.tsx`, `Panel`, `ActionLink`; `tokens.css` | used shared primitives and design tokens | browser and graph pass |
 | CORE-01 | `tools/context/core.mjs` | path, Git, SHA-256, manifest, preflight, rollback | Windows and Linux fixtures pass; privilege exceptions recorded |
 | CORE-01 | `tools/context/archive.mjs` | bounded ZIP adapter | real ZIP fixtures pass |
-| CORE-01 | `tools/context/export.mjs`, `buildContext`, `verifyContext`, `scratchVerify` | source selection, dependency inventory, manifest and extraction | actual ZIP and scratch manifest checks pass; fresh restore pending |
-| CORE-01 | `tools/context/cli.mjs`, `bootstrap.mjs`, `scripts/*Delivery.ps1`, `scripts/Export-*.ps1` | user CLI and explicit first-delivery bootstrap | CLI/extracted fixture verified; Windows wrapper and full restore pending |
+| CORE-01 | `tools/context/export.mjs`, `buildContext`, `verifyContext`, `scratchVerify` | source selection, dependency inventory, manifest and extraction | actual ZIP and scratch manifest checks pass; fresh restore confirmed by owner |
+| CORE-01 | `tools/context/cli.mjs`, `bootstrap.mjs`, `scripts/*Delivery.ps1`, `scripts/Export-*.ps1` | user CLI and explicit first-delivery bootstrap | CLI/extracted fixture verified; Windows wrapper and full restore confirmed by owner |
 | CORE-09 | `scripts/check-{architecture,budget,licenses}.mjs` | quality gates | actual budget, license and graph pass |
-No game, learner profile, database, curriculum engine, wallet, backend or other product shell implemented. No accepted components until owner approval.
+| ACAD-01 | `packages/learning-foundations/src/domain/index.ts`, `./quantity` | Checked quantities, constraints, exchanges, transfer, history | owner Vitest exhaustive and seeded tests passed |
+| ACAD-01 | `src/domain/composition.ts` (internal), `./composition` generator via adapter | Seeded feasible target, witness, canonical identity | owner Vitest 847 fixed-target combinations passed |
+| CORE-04 / LEARN-01 | `packages/learning-foundations/src/content/index.ts`, `./content` | Strict JSON fixture envelope, registry/skill resolution, provisional skills | owner Vitest invalid cases and deterministic tests passed |
+| CORE-03 | `packages/learning-foundations/src/runtime/index.ts`, `./runtime` | Explicit descriptor registry and generic lifecycle | owner Vitest phase table and nonnumeric adapter passed |
+| ACAD-01 / CORE-03 | `packages/learning-foundations/src/adapter/index.ts`, `./composition` | Synthetic composition definition, problem, observation, completion | test-only; no game route |
+| CORE-03 | `tests/harness/main.tsx`, native controls | Test-only interaction proof using existing Panel/tokens | 12 Chromium executions passed (6 WU02); owner-reported manual smoke |
+WU01 and WU02 applicable foundation scopes accepted by owner; WU02 commit pending. No learner-facing game, profile, database, mastery engine, wallet, backend or other product shell implemented.

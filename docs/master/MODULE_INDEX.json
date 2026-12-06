@@ -7,7 +7,7 @@
       "path": "docs/modules/CORE-01",
       "dependencies": [],
       "planningSlots": 4,
-      "status": "verified-candidate-closeout-pending"
+      "status": "wu01-accepted-applicable-slots"
     },
     {
       "id": "CORE-03",
@@ -17,7 +17,7 @@
         "CORE-01"
       ],
       "planningSlots": 4,
-      "status": "planned"
+      "status": "wu02-accepted-applicable-slots"
     },
     {
       "id": "CORE-04",
@@ -28,7 +28,7 @@
         "CORE-03"
       ],
       "planningSlots": 4,
-      "status": "planned"
+      "status": "wu02-accepted-applicable-slots"
     },
     {
       "id": "CORE-05",
@@ -59,7 +59,7 @@
         "CORE-01"
       ],
       "planningSlots": 4,
-      "status": "verified-candidate-closeout-pending"
+      "status": "wu01-accepted-applicable-slots"
     },
     {
       "id": "LEARN-01",
@@ -69,7 +69,7 @@
         "CORE-04"
       ],
       "planningSlots": 3,
-      "status": "planned"
+      "status": "wu02-accepted-applicable-slots"
     },
     {
       "id": "LEARN-02",
@@ -94,7 +94,7 @@
         "LEARN-01"
       ],
       "planningSlots": 7,
-      "status": "planned"
+      "status": "wu02-accepted-applicable-slots"
     },
     {
       "id": "ACAD-02",

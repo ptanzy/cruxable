@@ -1,4 +1,5 @@
-# Content, skill and deterministic fixture specification — proposed v1
+# Content, skill and deterministic fixture specification — authorized v1
+Owner explicitly approved synthetic-only fixtures and cap 120; hundreds deferred, not removed. Educator review before learner-facing release. See FUNCTIONAL_SPEC.md for actual contract.
 ## Educational intent
 First-grade whole-number composition foundation only. ACAD-01 specifies tens/fives/ones, five as grouping; six games teach distinct strategies. Use concrete quantity representations before symbols, label tens and ones accurately, accept varied strategies; never infer mastery from equality or speed. First-grade full range and scope await educator/owner review. Proposed technical domain cap 120; initial synthetic default target 0–20, alternate 21–99 and boundary 100–120 only as math/QA fixtures, not assigned student progression. No hundred token unless omitted product v3.1 documentation requires it; see owner gate. 0 is a valid empty quantity. No time, reward, or forced minimum moves. No final student instructions or graphics; fixture copy original.
 

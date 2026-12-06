@@ -1,2 +1,4 @@
 # LEARN-01 — module state
-Planning only, 2026-12-05. Accepted source baseline: none. Implemented slots: 0 of 3 proposed. Active detailed WU: none. Approved dependencies: none. Tests: not run/no source. Next: select a milestone slice and refine its roadmap slot(s); inspect actual dependencies and reference findings. Known gap: logical selectors not resolved; no source, exact schema, measured performance or educational review yet. After each accepted WU record actual commit, completed slot scope, specs/contracts, component registry, tests, unresolved issues and next eligible slot.
+WU02 revision 1 accepted engineering foundation, 2026-12-06. R01 initial three stable grade-1 skill IDs and provisional Georgia mapping. No grade gating, prerequisites, mastery or verified current standards alignment; educator review deferred until learner release.
+
+Source: `packages/learning-foundations` public subpaths; see WU02 FUNCTIONAL_SPEC, TEST_RESULTS and ACCEPTANCE_MATRIX. No external dependency added. Owner Windows full verify passed; WU02 scope only accepted, not the entire module. Owner commit pending; consult actual Git history. Educator release review remains deferred.

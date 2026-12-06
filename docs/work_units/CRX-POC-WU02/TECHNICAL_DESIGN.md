@@ -1,4 +1,5 @@
-# Technical design — CRX-POC-WU02 (proposed v1)
+# Technical design — CRX-POC-WU02 (authorized revision 1 planning design)
+Implementation choices and actual public interfaces are recorded in FUNCTIONAL_SPEC.md and ADR-005. Planning-time descriptions below are preserved for traceability.
 ## Current vs target
 Source: ARCHITECTURE, ADR-001–004, COMPONENT_REGISTRY, CONTRACTS_AND_BOUNDARIES, FITNESS_TESTS. Current browser-only Elementary React/TS/Vite, `packages/ui/src/index.tsx` Panel and ActionLink, app-specific tokens/strings/skin, hash routes, 127.0.0.1:5175. No existing domain or runtime. Source unavailable in planning; inspect actual public exports and workspace layout. Do not assume proposed folder names exist.
 

@@ -1,17 +1,17 @@
 # Master module register
-33 organizational modules, 167 provisional roadmap slots. Counts describe initial functional planning, not total grade/content coverage, estimates of time, or independent commitments. A single cross-module WU may advance several slots; do not sum counts as a project estimate. CORE-01 and CORE-09 have WU01 candidate source; all other modules remain planned. No implementation accepted yet. Grouped capability aliases and numbering are in `FRAMEWORK_DECISIONS.md`.
+33 organizational modules, 167 provisional roadmap slots. Counts describe initial functional planning, not total grade/content coverage, estimates of time, or independent commitments. A single cross-module WU may advance several slots; do not sum counts as a project estimate. WU01 accepted: CORE-01 R01–03 and partial CORE-09 R01/03. WU02 accepted applicable foundation scope of ACAD-01, CORE-03, CORE-04 and LEARN-01; CORE-09 quality evidence advanced. Owner commit pending. Other modules remain planned. Grouped capability aliases and numbering are in `FRAMEWORK_DECISIONS.md`.
 
 | ID | Module | Slots | Est. delivery packages | Upstream capabilities | Status |
 |---|---|---:|---:|---|---|
-| CORE-01 | [Platform Foundation and Shared UI](../modules/CORE-01/MODULE_PLAN.md) | 4 | 3–6 | — | Verified candidate; closeout/approval pending |
-| CORE-03 | [Activity and Interaction Runtime](../modules/CORE-03/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | Planned |
-| CORE-04 | [Content Packages and Configuration](../modules/CORE-04/MODULE_PLAN.md) | 4 | 3–6 | CORE-01, CORE-03 | Planned |
+| CORE-01 | [Platform Foundation and Shared UI](../modules/CORE-01/MODULE_PLAN.md) | 4 | 3–6 | — | WU01 accepted (applicable slots) |
+| CORE-03 | [Activity and Interaction Runtime](../modules/CORE-03/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | WU02 accepted (partial scope) |
+| CORE-04 | [Content Packages and Configuration](../modules/CORE-04/MODULE_PLAN.md) | 4 | 3–6 | CORE-01, CORE-03 | WU02 accepted (partial scope) |
 | CORE-05 | [Profiles, Persistence and Offline Sync](../modules/CORE-05/MODULE_PLAN.md) | 5 | 4–7 | CORE-01 | Planned |
 | CORE-08 | [Security, Identity and Authorization](../modules/CORE-08/MODULE_PLAN.md) | 4 | 3–6 | CORE-01, CORE-05 | Planned |
-| CORE-09 | [Accessibility, Localization, Performance and Operations](../modules/CORE-09/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | Verified candidate; closeout/approval pending |
-| LEARN-01 | [Curriculum and Standards Framework](../modules/LEARN-01/MODULE_PLAN.md) | 3 | 2–5 | CORE-04 | Planned |
+| CORE-09 | [Accessibility, Localization, Performance and Operations](../modules/CORE-09/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | WU01 accepted (applicable slots) |
+| LEARN-01 | [Curriculum and Standards Framework](../modules/LEARN-01/MODULE_PLAN.md) | 3 | 2–5 | CORE-04 | WU02 accepted (partial scope) |
 | LEARN-02 | [Learning Intelligence and Analytics](../modules/LEARN-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, CORE-05, LEARN-01 | Planned |
-| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | Planned |
+| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU02 accepted (partial scope) |
 | ACAD-02 | [English and Literacy](../modules/ACAD-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-03 | [Science](../modules/ACAD-03/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-04 | [History and Social Studies](../modules/ACAD-04/MODULE_PLAN.md) | 5 | 4–7 | CORE-03, CORE-04, LEARN-01 | Planned |

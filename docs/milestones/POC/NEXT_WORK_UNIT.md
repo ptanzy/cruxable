@@ -1,7 +1,5 @@
-# Next gate — CRX-POC-WU01 closeout
-Owner final `npm run verify` and functional checklist passed. Windows wrapper checks and isolated full archive restore passed; both historical Windows privilege skips resolved. Review closeout reports, final Git status, standalone preview if unconfirmed, and license evidence. Explicitly approve and commit only after resolving remaining gates. No future work authorized merely by delivery.
+# Next planning candidate — CRX-POC-WU03
+WU01 accepted and committed; WU02 revision 1 foundation scope accepted after local verification and owner direction to close out. Owner must review and commit WU02 before clean planning export. See WU02 ACCEPTANCE_REPORT, ACCEPTANCE_MATRIX and TEST_RESULTS.
 
-## Next candidate after acceptance: CRX-POC-WU02
-Math domain foundations; create detailed request only after WU01 acceptance. Inspect actual source, contracts, CORE-01/03/04 and ACAD-01 plans, curriculum and first-grade math scope. No premature game engine, real learner data, profile or rewards. Export `--work-unit CRX-POC-WU02 --mode planning` with additional relevant docs when required.
-
-Separate original Elementary visual identity/design-system effort is requested before substantial child-facing educational UI. See `docs/work_units/CRX-POC-WU01/VISUAL_DIRECTION_BACKLOG.md`. Decide exact sequencing and work-unit identifier with owner later; do not renumber or expand the math POC automatically. WU02 remains a candidate, not authorized implementation.
+## WU03 — Number Builder
+First working Number Builder game (ACAD-01 R02; CORE-03 R02 continuation and applicable R03 boundary). Preserve running total, quantity conservation, alternate valid move orders, accessibility and separate evidence. Original Elementary visual identity remains separate planned effort; confirm sequencing with owner before substantial child-facing UI. Hundred-unit tokens deferred, not removed. Educator review required before learner-facing instructional release. This is a planning candidate, not authorization to implement. Export fresh context after WU02 commit.

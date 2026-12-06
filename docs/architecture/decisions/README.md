@@ -1,4 +1,5 @@
 # Architecture decisions
-No implementation ADR accepted yet. Use `docs/templates/ADR.md` for consequential choices. ADR status: proposed, accepted, rejected, superseded. Capture context, alternatives, tradeoffs, future fit, dependency/license, migration, verification and reconsideration trigger. Owner confirms consequential changes; preserve superseded records. User-directed constraints are recorded in product decision register and constitution, not inferred technical approvals.
+Use `docs/templates/ADR.md` for consequential choices. ADR status: proposed, accepted, rejected, superseded. Preserve historical evidence and record owner approval. ADRs cannot override product requirements.
 
-WU01 candidate ADRs: ADR-001 workspace, ADR-002 shell, ADR-003 exchange, ADR-004 quality. All proposed, explicit owner acceptance pending; owner dependency-backed verification passed.
+- ADR-001 workspace, ADR-002 shell, ADR-003 exchange, ADR-004 quality: accepted as part of WU01 (owner confirmation 2026-12-05/06; actual Git history authoritative).
+- ADR-005 learning foundations: accepted WU02 revision 1 foundation following owner local verification; owner commit pending.
