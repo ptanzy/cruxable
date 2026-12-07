@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   build: {
     manifest: true,
+    assetsInlineLimit: 0,
     sourcemap: false
   },
   server: {

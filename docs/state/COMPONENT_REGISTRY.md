@@ -1,4 +1,4 @@
-# Component registry — WU01 and WU02 accepted foundations
+# Component registry — accepted foundations and WU03 engineering POC
 | Owner | Path / public interface | Responsibility | Tests / limitations |
 |---|---|---|---|
 | CORE-01 | `apps/elementary/src/App.tsx`, `App` | semantic shell, navigation, focus | 6 owner Chromium tests pass |
@@ -16,10 +16,25 @@
 | CORE-03 | `packages/learning-foundations/src/runtime/index.ts`, `./runtime` | Explicit descriptor registry and generic lifecycle | owner Vitest phase table and nonnumeric adapter passed |
 | ACAD-01 / CORE-03 | `packages/learning-foundations/src/adapter/index.ts`, `./composition` | Synthetic composition definition, problem, observation, completion | test-only; no game route |
 | CORE-03 | `tests/harness/main.tsx`, native controls | Test-only interaction proof using existing Panel/tokens | 12 Chromium executions passed (6 WU02); owner-reported manual smoke |
-WU01 and WU02 applicable foundation scopes accepted by owner; WU02 commit confirmed (`9fda5e0961fbef6807acc07e0033707ebe507221`). No learner-facing game, profile, database, mastery engine, wallet, backend or other product shell implemented.
+WU01 and WU02 applicable foundation scopes accepted by owner; WU02 commit confirmed (`9fda5e0961fbef6807acc07e0033707ebe507221`). At the WU02 baseline no learner-facing game, profile, database, mastery engine, wallet, backend or other product shell was implemented.
 
-## WU03 A candidate (not accepted)
+## WU03 A accepted tooling
 | Owner | Path / public interface | Responsibility | Tests / limitations |
 |---|---|---|---|
-| CORE-01 / CORE-09 | `tools/context/webp.mjs`, `webp-decode.mjs` | narrow static WebP path and strict structural policy; bounded dev-only full browser decoding | structural/manifest and integration fixtures; pinned owner verification pending |
+| CORE-01 / CORE-09 | `tools/context/webp.mjs`, `webp-decode.mjs` | narrow static WebP path and strict structural policy; bounded dev-only full browser decoding | structural/manifest and integration fixtures; pinned owner verification passed |
 | CORE-01 | `tools/context/{core,archive,export,bootstrap}.mjs`, `.gitattributes` | exact raw binary bytes, scoped admission, early bounds and Git conversion guards | existing text regressions retained; new binary roundtrip/rollback tests |
+
+## WU03 B r02 accepted engineering POC
+A tooling accepted at `791573c8a82499b3d6e662501391ecb35943d938`; all prior evidence retained.
+| Owner | Path | Responsibility |
+|---|---|---|
+| CORE-01 | `apps/elementary/src/{App,HomeHub,MathHub}.tsx`, `skin.css` | lazy illustrated routes, planned destinations, accessible navigation |
+| ACAD-01 / CORE-03 | `packages/learning-foundations/src/adapter/index.ts`, `createNumberBuilderComposition` | compatible two-pile adapter, checked reset |
+| ACAD-01 / CORE-03 | `apps/elementary/src/number-builder/session.ts` | deterministic finite activity, explicit completion, in-memory attempt evidence |
+| CORE-01 / ACAD-01 | `apps/elementary/src/number-builder/NumberBuilder.tsx`, CSS and art map | native manipulatives and guide feedback |
+| CORE-09 | `scripts/check-budget.mjs`, architecture rules, `tests/unit/number-builder.test.ts`, `tests/e2e/number-builder.spec.ts` | candidate regression and lazy/art budgets |
+Exact WebPs and provenance in WU03 artwork manifest. Full local automated gate and owner visual POC review passed; manual device/AT and educator dispositions recorded separately.
+
+WU03 B delivery r02: NumberBuilder.tsx uses a single tray, transient pointer capture/preview, and collapsed Extra controls. session.ts restricts the basic activity to left-pile add/remove/undo/reset; the reusable two-pile adapter and quantity engine remain intact. Revised E2E tests cover actual pointer and emulated touch drags, cancellation, optional controls and exact totals.
+
+See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.

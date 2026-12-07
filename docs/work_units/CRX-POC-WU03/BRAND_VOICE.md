@@ -31,3 +31,6 @@ Scope: design exploration / WU03 planning input, not production implementation a
 
 ## WU03 acceptance recommendations
 Verify explicit completion triggers celebratory copy, incorrect solutions receive accurate corrective information, optional guide messages do not obscure quantities, and all controls retain clear accessible names. Check keyboard/touch and screen reader behavior, narrow viewports and reduced motion. Educational review of learner-facing language before instructional release remains pending.
+
+## Refinement — activity entry
+- LET’S GET INTO IT! — owner-approved activity-opening enthusiasm, paired with plain instructions. Used on session entry/replay, not as a compulsory continuation prompt. Existing signature expressions and safeguarding rules remain.

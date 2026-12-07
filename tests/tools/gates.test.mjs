@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { validateWorkspaceInputs } from '../../tools/context/export.mjs';
 const scripts = fileURLToPath(new URL('../../scripts/', import.meta.url));
@@ -13,3 +14,17 @@ const run = (root, script) => spawnSync(process.execPath, [path.join(scripts, sc
 test('budget passes small manifest and rejects oversized essential asset', t => { const root = temp(t); const dir = 'apps/elementary/dist/'; write(root, dir + '.vite/manifest.json', JSON.stringify({ 'index.html': { file: 'assets/main.js', isEntry: true, css: ['assets/main.css'] } })); write(root, dir + 'index.html', '<html>'); write(root, dir + 'assets/main.js', 'export {};'); write(root, dir + 'assets/main.css', 'body{}'); assert.equal(run(root, 'check-budget.mjs').status, 0); write(root, dir + 'assets/main.css', Buffer.alloc(1000000)); assert.notEqual(run(root, 'check-budget.mjs').status, 0); });
 test('license gate accepts permissive fixture and blocks unknown and missing notice', t => { const root = temp(t); const record = { version: '1.0.0', license: 'MIT' }; write(root, 'package-lock.json', JSON.stringify({ lockfileVersion: 3, packages: { 'node_modules/example': record } })); write(root, 'node_modules/example/package.json', JSON.stringify(record)); write(root, 'node_modules/example/LICENSE', 'Synthetic license notice, not actual library'); assert.equal(run(root, 'check-licenses.mjs').status, 0); fs.unlinkSync(path.join(root, 'node_modules/example/LICENSE')); assert.notEqual(run(root, 'check-licenses.mjs').status, 0); record.license = 'UNKNOWN'; write(root, 'package-lock.json', JSON.stringify({ lockfileVersion: 3, packages: { 'node_modules/example': record } })); assert.notEqual(run(root, 'check-licenses.mjs').status, 0); });
 test('workspace closure check rejects missing lock record and missing dependency', () => { const root = { name: 'cruxable', version: '1.0.0', devDependencies: { tool: '1.0.0' } }; const lock = { lockfileVersion: 3, packages: { '': root, 'node_modules/tool': { version: '1.0.0' } } }; const all = ['package.json', 'package-lock.json']; const bytes = p => Buffer.from(JSON.stringify(p === 'package.json' ? root : lock)); validateWorkspaceInputs(all, bytes); delete lock.packages['node_modules/tool']; assert.throws(() => validateWorkspaceInputs(all, bytes), /Missing locked dependency/); delete lock.packages['']; assert.throws(() => validateWorkspaceInputs(all, bytes), /Missing or stale/); });
+
+test('WU03 budget requires lazy entry and exact emitted artwork, rejects missing or altered assets', t => {
+    const root = temp(t), dist='apps/elementary/dist/', id='src/number-builder/NumberBuilder.tsx';
+    const names=['elementary-hub','mathematics-hub','duo-waving','workshop','number-builder-thumbnail',...['boy','girl'].flatMap(g=>['presenting','thinking','thumbs-up','celebrating'].map(p=>`${g}-${p}`))];
+    const b=Buffer.from('synthetic byte inventory fixture');
+    const files=names.map(n=>`assets/${n}-fixture.webp`);
+    const manifest={'index.html':{file:'assets/main.js',isEntry:true},[id]:{file:'assets/activity.js',isDynamicEntry:true,assets:files}};
+    write(root,'apps/elementary/src/number-builder/NumberBuilder.tsx','export {};');write(root,dist+'index.html','<html>');write(root,dist+'assets/main.js','export {};');write(root,dist+'assets/activity.js','export {};');
+    for(const f of files)write(root,dist+f,b);
+    write(root,'docs/work_units/CRX-POC-WU03/ARTWORK_INPUT_MANIFEST.json',JSON.stringify({total_bytes:b.length*names.length,assets:names.map(n=>({path:`Artwork_Input/${n}.webp`,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')}))}));
+    const put=()=>write(root,dist+'.vite/manifest.json',JSON.stringify(manifest));put();assert.equal(run(root,'check-budget.mjs').status,0);
+    write(root,dist+files[0],Buffer.alloc(b.length));assert.notEqual(run(root,'check-budget.mjs').status,0);write(root,dist+files[0],b);
+    manifest[id].isDynamicEntry=false;put();assert.notEqual(run(root,'check-budget.mjs').status,0);delete manifest[id];put();assert.notEqual(run(root,'check-budget.mjs').status,0);
+});

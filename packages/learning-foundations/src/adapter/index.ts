@@ -1,5 +1,5 @@
 import { keys, record } from '../result';
-import { advance, createHistory, emptyPiles, equalsTarget, total, undo } from '../domain/index';
+import { advance, createHistory, emptyPiles, equalsTarget, total, undo, reset } from '../domain/index';
 import type { History, QuantityAction } from '../domain/index';
 import { generateComposition, validateCompositionConfig } from '../domain/composition';
 import type { CompositionConfig, CompositionProblem } from '../domain/composition';
@@ -21,28 +21,32 @@ export function generateProblem(envelope: Envelope<CompositionConfig>, seed: unk
 }
 export type CompositionState = Readonly<{ definition: Envelope<CompositionConfig>; problem: CompositionProblem; history: History }>;
 export type CompositionAction = QuantityAction | Readonly<{ type: 'undo' }>;
+export type NumberBuilderAction = CompositionAction | Readonly<{ type: 'reset-piles' }>;
 export type CompositionOutcome = Readonly<{ problemId: string; target: number; observedTotal: number }>;
 export function observe(state: CompositionState) {
     const q = state.history.current.left;
     return Object.freeze({ quantity: q, total: total(q), target: state.problem.target, matchesTarget: equalsTarget(q, state.problem.target) });
 }
 /** Synthetic proof adapter. No public game, score, event pipeline or persistence. */
-export function createComposition(input: unknown, seed: unknown) {
+export function createComposition(input: unknown, seed: unknown) { return createAdapter<CompositionAction>(input, seed, false); }
+/** Production two-pile composition. The synthetic adapter remains one-pile. */
+export function createNumberBuilderComposition(input: unknown, seed: unknown) { return createAdapter<NumberBuilderAction>(input, seed, true); }
+function createAdapter<A extends NumberBuilderAction>(input: unknown, seed: unknown, twoPiles: boolean) {
     const content = validateComposition(input); if (!content.ok) return content;
     const generated = generateProblem(content.value, seed); if (!generated.ok) return generated;
     const problem = generated.value, definition = content.value;
-    const descriptor: ActivityDescriptor<CompositionConfig, CompositionState, CompositionAction, CompositionOutcome> = Object.freeze({
+    const descriptor: ActivityDescriptor<CompositionConfig, CompositionState, A, CompositionOutcome> = Object.freeze({
         ...compositionKind,
         initial() {
             const h = createHistory(emptyPiles(), problem.constraints);
             return h.ok ? ok(Object.freeze({ definition, problem, history: h.value })) : h;
         },
-        step(state: CompositionState, action: CompositionAction) {
+        step(state: CompositionState, action: A) {
             // Composition uses one open pile. Transfers belong to independent kernel proof.
             if (!record(action)) return fail('INVALID_TYPE', 'action');
-            if (action.type === 'undo') { const shape = keys(action, ['type'], 'action'); if (!shape.ok) return shape; }
-            if (action.type !== 'undo' && (action.type === 'transfer' || action.pile !== 'left')) return fail('UNSUPPORTED_ACTION', 'action');
-            const h = action.type === 'undo' ? undo(state.history) : advance(state.history, action, problem.constraints);
+            if (action.type === 'undo' || action.type === 'reset-piles') { const shape = keys(action, ['type'], 'action'); if (!shape.ok) return shape; }
+            if (!twoPiles && (action.type === 'reset-piles' || (action.type !== 'undo' && (action.type === 'transfer' || !('pile' in action) || action.pile !== 'left')))) return fail('UNSUPPORTED_ACTION', 'action');
+            const h = action.type === 'undo' ? undo(state.history) : action.type === 'reset-piles' ? ok(reset(state.history)) : advance(state.history, action, problem.constraints);
             return h.ok ? ok(Object.freeze({ definition, problem, history: h.value })) : h;
         },
         complete(state: CompositionState) {

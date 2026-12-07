@@ -11,6 +11,7 @@ module.exports = {
         { name: 'runtime-generic', severity: 'error', from: { path: '^packages/learning-foundations/src/runtime/' }, to: { path: '^packages/learning-foundations/src/(?:adapter|content|domain)/' } },
         { name: 'content-no-math', severity: 'error', from: { path: '^packages/learning-foundations/src/content/' }, to: { path: '^packages/learning-foundations/src/(?:adapter|domain)/' } },
         { name: 'foundation-public', severity: 'error', from: { path: '^(?:apps/|packages/(?!learning-foundations/)|tests/)' }, to: { path: '^packages/learning-foundations/src/(?!domain/index\\.ts$|content/index\\.ts$|runtime/index\\.ts$|adapter/index\\.ts$)' } },
-        { name: 'no-eager-wu02-shell', severity: 'error', from: { path: '^apps/' }, to: { path: '^packages/learning-foundations/' } }
+        { name: 'number-builder-lazy-boundary', severity: 'error', from: { path: '^apps/elementary/src/(?!number-builder/)' }, to: { path: '^apps/elementary/src/number-builder/', dynamic: false } },
+        { name: 'no-eager-wu02-shell', severity: 'error', from: { path: '^apps/(?!elementary/src/number-builder/)' }, to: { path: '^packages/learning-foundations/' } }
     ], options: { doNotFollow: { path: 'node_modules' }, tsPreCompilationDeps: true, enhancedResolveOptions: { exportsFields: ['exports'], conditionNames: ['import', 'default', 'node', 'browser'], extensions: ['.ts', '.tsx', '.js', '.mjs', '.json', '.css'] } }
 };

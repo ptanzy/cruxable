@@ -17,3 +17,8 @@ Local-first/offline after installation; no mandatory runtime AI, no ads, public 
 4. Authorized WU changes (explicit deltas only).
 5. Target architecture, module plans, research and historical brainstorming (proposals).
 If conflict, state it and seek resolution before making irreversible changes. Ordinary implementation choices may be made within constraints and documented. Changes to product scope, privacy, license obligations or cross-module contracts need explicit review. No automatic acceptance of an AI recommendation.
+
+## Owner-approved elementary interaction and learning design (WU03 refinement)
+- Favor more focused learning games over fewer overloaded games, especially for younger learners. Each game has one primary learning objective; introduce mechanics progressively, combine concepts only after practice, and adapt complexity by developmental stage.
+- Direct manipulation is primary when appropriate. Provide discoverable optional conventional controls for accessibility and when dragging is difficult; keep them out of the main play area, collapsed by default, fully keyboard/touch/screen-reader operable when opened, without shifting the main play tray. Essential activity actions remain visible.
+- Reuse mathematical foundations and tested capabilities without exposing every mechanic to children. Preserve grade-product boundaries. Future game names and scope remain roadmap proposals, not implementation authorization.

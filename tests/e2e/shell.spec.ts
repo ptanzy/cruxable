@@ -53,5 +53,7 @@ test('subject navigation by touch on tablet and pointer on desktop', async ({ pa
     else
         await link.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('First Grade Mathematics');
-    await expect(page.getByText('Learning activities are not available yet.', { exact: false })).toBeVisible();
+    // WU03 replaces the previously unavailable mathematics preview with a playable route.
+    await expect(page.getByRole('link', { name: 'Play Number Builder' })).toBeVisible();
+    await expect(page.getByText('More learning activities are planned but not available yet.')).toBeVisible();
 });

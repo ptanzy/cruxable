@@ -30,3 +30,16 @@ See WU02 TEST_RESULTS and ACCEPTANCE_REPORT for evidence, scope and limitations.
 
 ## WU03 preflight owner Windows baseline — 2026-12-07
 Owner provided fresh complete `npm run verify` output: typecheck, 26 Vitest, 69 tooling (zero failed/skipped), actual graph + 14 fixtures, 33-module Vite build 860 ms, 200,840 raw / 63,468 gzip (JS 61,818 gzip), 143 external package records, 12 Chromium executions 23.7s, audit zero vulnerabilities. Generation median 43.453 ms and transitions 77.917 ms for 10k operations. Owner clean status and ancestry exit 0, HEAD `17d4dad92d8d03808b7ee662cd75b5c852cc4a6c`; WU02 acceptance `9fda5e0961fbef6807acc07e0033707ebe507221`. This is pre-Checkpoint A evidence only; rerun all gates after applying A.
+
+## WU03 A accepted owner baseline
+Owner Windows verification: 26 unit, 124 tooling (no failures/cancellations/skips), graph + 14 fixtures, 12 E2E, build/budget, 143 dependency records, audit zero vulnerabilities. Actual 13 assets/1975188 bytes passed hashes/headers/full sandboxed decode. Clean accepted commit `791573c8a82499b3d6e662501391ecb35943d938`. B is separate candidate; see WU03 CHECKPOINT_B_TEST_RESULTS.
+
+## WU03 B r01 owner results (not accepted)
+Owner Windows npm run verify: 40 unit, 125 tooling, graph + 15 fixtures, build/budgets, licensing 143 external records, 21/22 E2E; desktop drag-to-tray failed (expected 5 = 5; actual 0 = 0). Audit not reached. Shell 203,698 raw / 64,798 gzip; JS 62,563 gzip; lazy activity 9,435 gzip; art 1,975,188 bytes. r02 changes UI/session and tests; rerun official gates, do not reuse r01 result as r02 acceptance.
+
+## WU03 B r02 owner Windows baseline — 2026-12-07
+Owner Windows full `npm run verify` for B delivery r02 on 2026-12-07 (11:37:40 local Vitest start): typecheck passed; Vitest 5.1.2 41/41 (3 files, 2.41 s); tooling 125/125 (65.143 s, zero failures/cancellations/skips); actual architecture graph and 15 fixtures passed; Vite 7.3.8 build (61 modules, 1.11 s); resource budgets passed; 143 locked external packages inventoried; Chromium 156.0.8078.4 E2E 22/22 (39.6 s; desktop and emulated tablet 11 each); npm audit reported zero vulnerabilities. Total 188 test executions plus 15 architecture fixtures = 203 passes; actual graph and other gates are separate. No additional external dependency. B r01 desktop drag failure resolved by the r02 pinned E2E run.
+
+Production measurements: shell 203,698 raw / 64,794 gzip bytes, JS 197,780 raw / 62,558 gzip; lazy Number Builder JS 9,619 gzip; approved artwork 1,975,188 bytes; route art home 583,450, math 513,744, activity boy 705,444, girl 749,732 bytes. Browser harness P50/P95 desktop 191.547/469.123 ms, tablet 182.474/294.375 ms; concurrent automation overhead, not controlled device latency. Generation and transition benchmark medians per 10k 38.938 and 70.663 ms. No hardware or WCAG certification inferred. Owner reviewed revised game and judged it good enough for POC, with further polish deferred. Historical sandbox limitations remain part of evidence, not current official test failures.
+
+See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.

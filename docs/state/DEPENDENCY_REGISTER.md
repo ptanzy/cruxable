@@ -21,5 +21,10 @@ Sources: https://nodejs.org/en/blog/release/v24.23.0 ; https://github.com/vitejs
 ## WU02 accepted foundation dependency delta
 New private workspace `@cruxable/learning-foundations@0.0.1` (original Cruxable code, no external dependency). Only workspace package and symlink records added to lock v3; every prior record byte-equivalent as JSON values, all 143 external records unchanged. New lock SHA-256 `372b7682f682b3d1026f1747d0ecacb163f89c9876dd6dcfd7d439fcedbaf6f2`. Actual `validateWorkspaceInputs` passed. No new asset/library or third-party obligations; WU01 retained owner-approved inventory/notices unchanged. Historical sandbox license/audit blocked by registry DNS; owner Windows full verify on 2026-12-06 inventoried 143 locked external packages (Windows esbuild notice from matching wrapper) and online npm audit reported zero vulnerabilities. No newly introduced external package or legal certification. Do not regenerate external lock resolutions.
 
-## WU03 A candidate dependency impact
-No package or lockfile changes (same SHA-256 `372b7682f682b3d1026f1747d0ecacb163f89c9876dd6dcfd7d439fcedbaf6f2`). Reuses already approved dev-only @playwright/test 1.64.1 and its installed Chromium for full pixel decode. No new runtime dependency, browser distribution or package approval. Local license/audit and installed browser test remain required; no fresh pinned sandbox inventory claimed.
+## WU03 A accepted dependency impact
+No package or lockfile changes (same SHA-256 `372b7682f682b3d1026f1747d0ecacb163f89c9876dd6dcfd7d439fcedbaf6f2`). Reuses already approved dev-only @playwright/test 1.64.1 and its installed Chromium for full pixel decode. No new runtime dependency, browser distribution or package approval. Local license/audit and installed browser tests passed; no fresh pinned sandbox inventory claimed.
+
+## WU03 B r02 accepted dependency impact
+Elementary declares already-existing `@cruxable/learning-foundations` 0.0.1 workspace link; matching single lock record edge. No external lock changes or new notices, no added package. Pinned local full verification including licensing/audit passed; no new external dependencies.
+
+See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.

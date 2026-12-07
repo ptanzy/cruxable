@@ -34,6 +34,7 @@ const fixtures = [
     { name: 'content-no-math', files: { 'packages/learning-foundations/src/content/a.js': "import '../domain/a.js';", 'packages/learning-foundations/src/domain/a.js': 'export {};' } },
     { name: 'foundation-public', files: { 'packages/other/a.js': "import '../learning-foundations/src/domain/private.js';", 'packages/learning-foundations/src/domain/private.js': 'export {};' } },
     { name: 'no-eager-wu02-shell', files: { 'apps/a/a.js': "import '../../packages/learning-foundations/src/domain/index.js';", 'packages/learning-foundations/src/domain/index.js': 'export {};' } },
+    { name: 'number-builder-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './number-builder/a.js';", 'apps/elementary/src/number-builder/a.js': 'export {};' } },
     { name: 'no-tools-in-client', files: { 'apps/a/src/a.js': "import '../../../tools/context/a.js';", 'tools/context/a.js': 'export {};' } }
 ];
 for (const f of fixtures) {

@@ -12,3 +12,8 @@ Three products share pure logic and separate skins; numeric quantity range/denom
 
 ## Dependency, performance and verification
 Only internal workspace link and record added; all external lock entries and notices unchanged. Source-only strict typecheck and 26 fallback assertion cases pass; local AST import review passes. Historical sandbox DNS block resolved for owner verification: Windows full verify passed; production size unchanged (63,468 gzip / 200,840 raw). Benchmark recorded in TEST_RESULTS; no low-end certification. Reconsider when second real domain, actual learner activity, larger quantities or teacher content demands new version. Owner directed closeout after local verification; no instructional release approval.
+
+## WU03 B accepted engineering delta
+`./composition` adds `createNumberBuilderComposition` and `NumberBuilderAction` without changing the original synthetic adapter API or generic runtime. Two piles; explicit reset-piles action resets history, not coordinator evidence. The Elementary app declares the existing internal workspace dependency. Graph exception applies only to `apps/elementary/src/number-builder/`; outside that subtree eager imports are prohibited (dynamic edge only). Public subpath, domain purity, cycles and other rules unchanged. React/native CSS, HTML and SVG retained; no new external dependencies. Per-session coordinator remains product-local until another real activity justifies shared abstraction. Pinned local gate passed for r02; engineering acceptance recorded separately.
+
+See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.

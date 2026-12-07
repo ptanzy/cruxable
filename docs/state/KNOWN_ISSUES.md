@@ -14,5 +14,14 @@
 - Registry descriptors and typed internal states are trusted code; external data must use bounded JSON boundary, not hostile executable Proxy objects. No authoring, pack migration, remote asset loader, events, persistence, assessment/reward coupling, public game or final branding.
 - Owner-reported manual smoke after Narrator and actual zoom instructions; exact AT version and item-by-item results not supplied. Broader AT, physical low-end device timing, detailed reduced-motion and offline-in-memory checks not independently established; installed-offline and educator review remain release gates. CSS zoom proxy is not a real zoom test.
 
-## WU03 A candidate
+## WU03 A historical candidate limitations
 Pinned npm restore unavailable in sandbox; pinned Windows full verification and browser sandbox capability must be checked before accepting A. Header validation is not decoding; missing browser or sandbox blocks artwork. No OS-level resource quota or full DLP/canonical bitstream guarantee. No artwork or learner UI in A. Actual art visual acceptance and educator/device checks remain B/release gates.
+
+## WU03 B historical candidate limitations
+A accepted; prior pinned local test and artwork decode limitations resolved by owner for A only. B sandbox pinned restore unavailable; localhost navigation blocked by managed Chromium policy; isolated offline visual/interaction smoke is not production E2E. Official local build, dependency graph, tests, route timing, actual 200% zoom, Narrator, physical tablet/low-end device and educator review remain required at appropriate gates. Narrow phone layout scrolls vertically; game intended for tablet/desktop, verify comfort on physical hardware. No installed-offline support, full WCAG certification or instructional release.
+
+## WU03 B r02 refinement
+Owner Windows B r01 verify passed through production build, budget and licensing; 21/22 E2E passed; desktop HTML drag failed to add five; audit not reached. r02 replaces native HTML drag with direct pointer capture, and reduces the basic game's scope at owner's direction. Local pinned r02 verification passed; actual manual device and AT dispositions recorded in acceptance report. Narrow or zoomed viewports may need scrolling to bring both drag targets into view; accessible tap and optional add/remove controls provide alternatives. Educator review remains a release gate.
+
+## Current WU03 closeout and deferred polish
+The r02 Windows full verification passed, including both desktop and tablet E2E. Owner approved the visual direction for POC and deferred additional polish. Preserve provisional branding, single-tray learning focus, direct interaction and accessible alternatives. Future cross-game refinement backlog: animation/visual effects, guide feedback, spacing/typography/panel consistency, interaction polish, optional sound/audio feedback (not implemented, separate scope and accessibility review). Actual known functional or accessibility failures are not polish and must be addressed. See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.

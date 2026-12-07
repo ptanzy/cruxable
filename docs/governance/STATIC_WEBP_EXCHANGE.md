@@ -1,5 +1,5 @@
-# Static WebP exchange policy — WU03 checkpoint A candidate
-Status: owner authorized design and checkpoint A implementation; local acceptance/commit pending. Applies to trusted tooling in the clean local checkout, not arbitrary browser uploads, learner content or general media. Effective only after the owner has verified and committed the text-only tooling checkpoint. No learner-facing asset is installed by A.
+# Static WebP exchange policy — accepted WU03 checkpoint A
+Status: owner verified and accepted checkpoint A at `791573c8a82499b3d6e662501391ecb35943d938`. Applies to trusted tooling in the clean local checkout, not arbitrary browser uploads, learner content or general media. Effective only after the owner has verified and committed the text-only tooling checkpoint. No learner-facing asset is installed by A.
 
 ## Admission
 - The only new binary path is a flat, lowercase kebab-case `.webp` leaf under `apps/elementary/src/assets/artwork/`. Existing path denylist, portability, case collision, regular-file and Git guards remain. Other binary/media types and WebP elsewhere remain prohibited. Future product directories require an explicit policy revision, not a wildcard.

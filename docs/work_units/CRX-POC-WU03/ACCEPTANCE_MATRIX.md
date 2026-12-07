@@ -16,3 +16,37 @@ All checks below are pending; no implementation test was run. Expand to individu
 | EDU | R02–07 | Educator reviews age appropriateness, representations, language, assistance and transfer before release | Educator gate; pending | Pending |
 
 Owner visual acceptance of actual integrated screens, physical tablet, low-end hardware and Narrator are not replaced by emulation. No school/educational release claim.
+
+## B implementation candidate evidence (not owner acceptance)
+Original draft matrix above preserved. A owner verification documented separately. MAT/ACT/GUIDE/EVD: strict pure source check and 40 total fallback unit assertions; isolated browser smoke (not official Playwright). NAV/ACC/PERF: actual integrated offline Chromium visual inspection and 320px reflow, plus added pinned browser tests and build budgets; local build, measured loading/timing, real zoom, Narrator, physical tablet and low-end review pending. SEC: accepted tooling unchanged; exact input art and candidate delivery validation; owner preview/apply and fresh official gate pending. REG: 110 native tooling tests and additional alternate integration as recorded in test report; full pinned verify blocked here. DOC: updated records and owner-approved inputs preserved. EDU: engineering-only synthetic; educator review deferred before release. No WU03 acceptance or commit.
+
+## Delivery revision 2 — refinement acceptance (pending owner verification)
+Owner-authorized simplification supersedes the previous learner-facing transfer/exchange UI expectations. Domain/adapter regressions still exercise transfers, all six exchanges on both piles and invalid actions. Existing 40 unit tests become 41 (opening voice added); 125 tooling, 15 architecture fixtures and 22 E2E executions expected. Reworked browser assertions test the changed scope, not a relaxation of drag-and-drop coverage.
+
+| ID | Required verification | Evidence |
+|---|---|---|
+| REF-01 | Single My number tray, no second tray or exchange controls; only allowed math actions; exact totals/representations and alternate composition | Unit and browser; owner visual review |
+| REF-02 | Real pointer mouse and emulated touch drag add and remove; shared ghost, valid target highlight; one action per drag; canceled and outside drops unchanged; tap/click/keyboard still operate | E2E desktop/tablet and manual device |
+| REF-03 | Extra controls hidden by default, focusable toggle and expanded controls, 48px target minimum, tray dimensions unchanged, close hides controls from focus | Browser, keyboard, Narrator, contrast |
+| REF-04 | Centered success and completion; appropriate opening phrase with concrete instruction; clear feedback; same guide | Browser and visual review |
+| REF-05 | Preserve accepted domain, two-pile adapter, all art hashes, budgets, dependency records, archive safeguards | Full owner verify, source/hash diff |
+| REF-06 | Real 200% zoom, physical tablet (both orientations), reduced motion and low-end hardware; no unsupported learning claims | Manual/educator review |
+
+All revised local acceptance checks remain pending. Prior B r01 official local verification stopped at one failed desktop drag test; no audit result for B r01. See updated test report.
+
+## Closeout evidence — r02, 2026-12-07
+Historical draft and candidate statuses above are preserved for traceability; the following supersedes them for the engineering POC.
+
+| Area | Current disposition |
+|---|---|
+| MAT, ACT, EVD | Official unit and integration/browser regressions passed |
+| NAV, GUIDE | Official browser tests passed; owner visual POC approval |
+| ACC / REF-02/03/06 | Official keyboard and emulated desktop/tablet browser checks passed; manual AT/device/zoom evidence and deferrals in acceptance report |
+| REF-01/04 | Official tests and owner general visual POC approval; not an item-by-item manual assertion |
+| PERF / REF-05 | Official resource budgets, artwork and architecture regression checks passed; representative hardware measurements remain separately scoped |
+| SEC | A accepted; official B r02 tooling regression 125/125 passed |
+| REG | Full local verify passed: 203 tests/fixtures; no reported failing gate |
+| DOC | Closeout documentation prepared; owner reviews before commit |
+| EDU | Deferred educator review; instructional release blocked |
+
+See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.

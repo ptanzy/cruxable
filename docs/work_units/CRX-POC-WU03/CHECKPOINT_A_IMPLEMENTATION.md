@@ -12,3 +12,6 @@ A implements R09/SEC and applicable R10/REG/DOC only. See `docs/governance/STATI
 - Validate the 13 approved external assets read-only with the pinned decoder; compare exact manifest SHA-256/size/dimensions/alpha. No private source photo or external archive stored in repo.
 - Review `git diff --check`, status and expected changes, unchanged package manifests/lock and no application/domain changes. If a gate fails, stop and report; do not bypass browser sandbox, change dependencies or mark accepted. Owner alone accepts and commits A, then exports fresh focused context (including WU02 history). Authorize B separately.
 - Actual integrated visuals, accessibility, gameplay, educational evidence, device/performance and educator approval remain B or release gates. A does not approve instructional release.
+
+## Subsequent owner acceptance
+Owner completed all local verification and accepted/committed A at `791573c8a82499b3d6e662501391ecb35943d938`. See CHECKPOINT_A_ACCEPTANCE.md for the actual evidence. Earlier pending statements are historical. B is now separately authorized; WU03 as a whole is not accepted.

@@ -12,3 +12,5 @@
 | M8 institutional scale | diocesan administration, access program, interoperability, support | sustainable measured costs and privacy/security operations |
 
 Order and scope provisional beyond POC. Select vertical slices across atlas modules; do not complete a full module's entire grade range before testing a product experience. No timelines or pricing approved. Current milestone plan: `../milestones/POC/MILESTONE_PLAN.md`.
+
+Owner direction (WU03 refinement): prioritize small, focused games, particularly for PK–5; prefer direct manipulation with accessible alternatives kept out of the way. Future number-sense game concepts: Break It Down (decompose), Build It Up (combine), Number Master (integrate practiced concepts). No change to authorized milestones or dates; reconcile detailed scope when those work units are planned.

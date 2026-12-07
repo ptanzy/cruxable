@@ -1,5 +1,5 @@
 # Master module register
-33 organizational modules, 167 provisional roadmap slots. Counts describe initial functional planning, not total grade/content coverage, estimates of time, or independent commitments. A single cross-module WU may advance several slots; do not sum counts as a project estimate. WU01 accepted: CORE-01 R01–03 and partial CORE-09 R01/03. WU02 accepted applicable foundation scope of ACAD-01, CORE-03, CORE-04 and LEARN-01; CORE-09 quality evidence advanced. Owner WU02 acceptance commit confirmed (`9fda5e0961fbef6807acc07e0033707ebe507221`). WU03 checkpoint A tooling candidate only; no additional module acceptance. Other modules remain planned. Grouped capability aliases and numbering are in `FRAMEWORK_DECISIONS.md`.
+33 organizational modules, 167 provisional roadmap slots. Counts describe initial functional planning, not total grade/content coverage, estimates of time, or independent commitments. A single cross-module WU may advance several slots; do not sum counts as a project estimate. WU01 accepted: CORE-01 R01–03 and partial CORE-09 R01/03. WU02 accepted applicable foundation scope of ACAD-01, CORE-03, CORE-04 and LEARN-01; CORE-09 quality evidence advanced. Owner WU02 acceptance commit confirmed (`9fda5e0961fbef6807acc07e0033707ebe507221`). WU03 A tooling accepted; B r02 accepted for applicable engineering POC scope of ACAD-01 R02, CORE-03 R02–03, CORE-01 and CORE-09; no whole-module acceptance. Other modules remain planned. Grouped capability aliases and numbering are in `FRAMEWORK_DECISIONS.md`.
 
 | ID | Module | Slots | Est. delivery packages | Upstream capabilities | Status |
 |---|---|---:|---:|---|---|
@@ -38,3 +38,8 @@
 | INST-01 | [Institutional Services, Licensing and Interoperability](../modules/INST-01/MODULE_PLAN.md) | 6 | 5–8 | CORE-05, CORE-08 | Planned |
 
 See `MASTER_DEPENDENCY_MAP.md` and `MASTER_ROADMAP.md`. No detailed future WUs have been created. Module directories contain plans, research, broad roadmap, context manifest and state only.
+
+## Number-sense activity direction (owner-approved names; future scope not authorized)
+Number Builder: construct a requested number from ones, fives and tens; one active tray, direct add/remove, explicit check and optional alternative composition. Break It Down: future focused decomposition game. Build It Up: future focused grouping/unitizing game. Number Master: future combined practice after foundational concepts. Preserve the existing checked exchange and two-pile engine for future activities. These are prospective additions/refinements to the math catalog, not commitments to new WU IDs or replacement of the other planned POC games.
+
+See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.

@@ -21,3 +21,6 @@ See `README.md` and `docs/work_units/CRX-POC-WU01/IMPLEMENTATION_REPORT.md`. `--
 
 ## WU03 A candidate — static artwork exception
 Only the reviewed static WebP exception in `STATIC_WEBP_EXCHANGE.md` extends the previous text-only policy. All other media/binary remain excluded. Manifest schema v1, independent owner scope, clean Git baseline, path and integrity rules, preview/apply and rollback are unchanged. Checkpoint A is text-only and uses the installed WU02 applicator; once locally accepted and committed, use the refreshed tooling for B. Do not manually overlay images or execute archive code. Mandatory browser decode uses the existing pinned Chromium; no browser required for text-only transactions.
+
+## WU03 checkpoint status
+Checkpoint A accepted and committed at `791573c8a82499b3d6e662501391ecb35943d938`; B delivery may contain exactly approved artwork under the accepted policy, using existing v1 format. Local preview and explicit apply are required; no attribute changes in B, no manual binary overlay, no acceptance or commit by applicator.
