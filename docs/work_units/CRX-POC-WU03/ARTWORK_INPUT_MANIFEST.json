@@ -1,0 +1,215 @@
+{
+  "scope": "external design input, not delivery manifest",
+  "source": "Cruxable_Art_WU03_Reference_Package_r03.zip",
+  "total_bytes": 1975188,
+  "assets": [
+    {
+      "path": "Artwork_Input/duo-waving.webp",
+      "source": "composition of matching individual poses",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 830,
+      "height": 840,
+      "bytes": 184806,
+      "sha256": "fd899d2cff3c3e8a77b64c12f413febf28644820a8feae52b4814a10441354d8",
+      "alpha": true,
+      "original_path": "Production_Assets/WU03/duo-waving.webp",
+      "webp_chunks": [
+        "VP8X",
+        "ALPH",
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/boy-thumbs-up.webp",
+      "source": "cruxable_boy_thumbs_up.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 700,
+      "height": 840,
+      "bytes": 101422,
+      "sha256": "a6e3d83756ab7a3503af0c4d0013a780c22e6cd876093d9a7469dee4396dd8cb",
+      "alpha": true,
+      "original_path": "Production_Assets/WU03/boy-thumbs-up.webp",
+      "webp_chunks": [
+        "VP8X",
+        "ALPH",
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/girl-thumbs-up.webp",
+      "source": "cruxable_girl_thumbs_up.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 700,
+      "height": 840,
+      "bytes": 115768,
+      "sha256": "b34e02de0fdc74a285db0f28ae0f78a5c1bf64b78b83c9fc3c0896d961f0a2db",
+      "alpha": true,
+      "original_path": "Production_Assets/WU03/girl-thumbs-up.webp",
+      "webp_chunks": [
+        "VP8X",
+        "ALPH",
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/boy-presenting.webp",
+      "source": "cruxable_boy_presenting.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 700,
+      "height": 840,
+      "bytes": 94468,
+      "sha256": "03953a341842a005d10ef6ab43cc3320815d568f36933c359df1f9bc2b12db92",
+      "alpha": true,
+      "original_path": "Production_Assets/WU03/boy-presenting.webp",
+      "webp_chunks": [
+        "VP8X",
+        "ALPH",
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/girl-presenting.webp",
+      "source": "cruxable_girl_presenting.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 700,
+      "height": 840,
+      "bytes": 109448,
+      "sha256": "16e461ebef6a16b01ac6434538c0b588f37d6e6085accf203077902f72a8a7bd",
+      "alpha": true,
+      "original_path": "Production_Assets/WU03/girl-presenting.webp",
+      "webp_chunks": [
+        "VP8X",
+        "ALPH",
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/boy-thinking.webp",
+      "source": "cruxable_boy_thinking.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 700,
+      "height": 840,
+      "bytes": 117178,
+      "sha256": "1627d4424e5a9ebc203c6a92b92c46b92ad401c57417f0e311dca48da773bd94",
+      "alpha": true,
+      "original_path": "Production_Assets/WU03/boy-thinking.webp",
+      "webp_chunks": [
+        "VP8X",
+        "ALPH",
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/girl-thinking.webp",
+      "source": "cruxable_girl_thinking.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 700,
+      "height": 840,
+      "bytes": 132140,
+      "sha256": "8ab1a92f67d4d7bd025fde459c9dd9f2769a67cb8e5686808ef1f70d54c0d0fc",
+      "alpha": true,
+      "original_path": "Production_Assets/WU03/girl-thinking.webp",
+      "webp_chunks": [
+        "VP8X",
+        "ALPH",
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/boy-celebrating.webp",
+      "source": "triumphant_adventure_guide_pose.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 700,
+      "height": 840,
+      "bytes": 100854,
+      "sha256": "a81f3bac630a34ae88125bb6343d67e6c92bf0055137e42f8f1ee94d73f3da0b",
+      "alpha": true,
+      "original_path": "Production_Assets/WU03/boy-celebrating.webp",
+      "webp_chunks": [
+        "VP8X",
+        "ALPH",
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/girl-celebrating.webp",
+      "source": "triumphant_adventure_girl_pose.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 700,
+      "height": 840,
+      "bytes": 112460,
+      "sha256": "069601e672a13b23a83448185424037f481f8e82d110e42a29e089df892d8289",
+      "alpha": true,
+      "original_path": "Production_Assets/WU03/girl-celebrating.webp",
+      "webp_chunks": [
+        "VP8X",
+        "ALPH",
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/elementary-hub.webp",
+      "source": "a_vibrant_high_detail_stylized_3d_fantasy_academ.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 1599,
+      "height": 900,
+      "bytes": 398644,
+      "sha256": "7e86007ab67159c5f40697cc303f82505ecdbab4ddfbeef54dc4f936e1874175",
+      "alpha": false,
+      "original_path": "Production_Assets/WU03/elementary-hub.webp",
+      "webp_chunks": [
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/workshop.webp",
+      "source": "workshop.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 1599,
+      "height": 900,
+      "bytes": 179062,
+      "sha256": "d0a8661516b0f1bca3adac0b6d54edcf0dfa7ad43d8e9d87eb2c7abc6be8645c",
+      "alpha": false,
+      "original_path": "Production_Assets/WU03/workshop.webp",
+      "webp_chunks": [
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/number-builder-thumbnail.webp",
+      "source": "cropped existing workshop, no embedded math",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "width": 480,
+      "height": 270,
+      "bytes": 35718,
+      "sha256": "98fc120c061fda4a2007db11cbb7095b131f83d69f9847a229c528c52ee8b5e2",
+      "alpha": false,
+      "original_path": "Production_Assets/WU03/number-builder-thumbnail.webp",
+      "webp_chunks": [
+        "VP8 "
+      ]
+    },
+    {
+      "path": "Artwork_Input/mathematics-hub.webp",
+      "source": "a_vibrant_highly_detailed_colorful_3d_cartoon_st.png",
+      "status": "selected integration candidate; owner visual acceptance pending",
+      "bytes": 293220,
+      "sha256": "8e5d731e844f834f958c2713096343745a7f82523280496a4fecd9102aed2803",
+      "width": 1599,
+      "height": 900,
+      "alpha": false,
+      "original_path": "Production_Assets/WU03/mathematics-hub.webp",
+      "webp_chunks": [
+        "VP8 "
+      ]
+    }
+  ],
+  "excluded_from_runtime": [
+    "boy-waving.webp",
+    "duo-celebrating.webp",
+    "duo-presenting.webp",
+    "duo-thumbs-up.webp",
+    "girl-waving.webp"
+  ],
+  "draft_brand_and_subject_icons": "not included; retain provisional text/semantic SVG icons until separately approved"
+}
