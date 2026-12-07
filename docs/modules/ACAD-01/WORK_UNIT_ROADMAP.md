@@ -5,7 +5,7 @@
 |---|---|---|---|
 | R01 | Quantity and generator foundation | number models, config validation, deterministic tests; related current specs, fixtures and tests | Accepted foundation / applicable upstream capability |
 | R02 | Number Builder | quantity groups, accessible controls, running total, evidence; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
-| R03 | Number Factory and Make Ten | base-ten exchange, frames, common feedback; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
+| R03 | The Factory: Build It Up, The Factory: Break It Down, Make Ten | bounded group assembly/separation, ten-frames, common feedback; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R04 | Number Jump, Balance It, Explorer | number lines, equality, magnitude, sequences; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R05 | Grade-1 review and remediation | skill graph, independent transfer, teacher review; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R06 | Time, money, shapes, measurement and data | math models, reusable visuals, skill packs; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |

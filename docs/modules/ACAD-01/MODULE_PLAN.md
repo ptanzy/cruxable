@@ -1,11 +1,11 @@
 # ACAD-01 — Mathematics
-Status: planned; no implementation. Applicability: Pre-K–12. Initial planning slots: 7; estimated delivery packages 6–9 (not time estimates, not full grade coverage).
+Status: WU02 foundation and WU03 Number Builder accepted engineering scope; WU04 R03 planning. Applicability: Pre-K–12. Initial planning slots: 7; estimated delivery packages 6–9 (not time estimates, not full grade coverage).
 
 ## Purpose and scope
-Six distinct first-grade experiences; tens/fives/ones, five is grouping not place value. Later all-grade math, no fixed numerical schema.
+Seven distinct first-grade experiences; Number Builder retains tens/fives/ones; Factory groups 1–10 with gradual introduction; five is grouping not place value. Later all-grade math, no fixed numerical schema.
 
 ## Dependencies and consumers
-Upstream capabilities: CORE-03, CORE-04, LEARN-01. These are planning prerequisites, not a requirement to finish entire modules first. Downstream atlas dependencies: No hard prerequisites registered; consumers may be added.. Read applicable public contracts and actual source; no source paths yet exist. Cross-cutting quality, privacy and performance policies apply to every module. For early vertical slices use minimal available upstream contracts; do not block foundation on deferred cloud features.
+Upstream capabilities: CORE-03, CORE-04, LEARN-01. These are planning prerequisites, not a requirement to finish entire modules first. Downstream atlas dependencies: No hard prerequisites registered; consumers may be added.. Read applicable public contracts and actual source; current source in packages/learning-foundations and apps/elementary; inspect focused context. Cross-cutting quality, privacy and performance policies apply to every module. For early vertical slices use minimal available upstream contracts; do not block foundation on deferred cloud features.
 
 ## Architecture and future compatibility
 Keep domain/config independent of age-band shell and runtime rendering, use the smallest applicable shared contract, load optional dependencies/assets only on demand. Review future capability matrix for this module’s specific scope; preserve extensibility without implementing deferred grades/features. Study the references before selecting libraries. For integration, confirm current evidence/reward/authoring/storage responsibilities where relevant; no arbitrary teacher code or direct grade/wallet mutations. Do not interpret a roadmap as permission to implement.

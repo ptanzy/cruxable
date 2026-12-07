@@ -1,5 +1,5 @@
 # Master module register
-33 organizational modules, 167 provisional roadmap slots. Counts describe initial functional planning, not total grade/content coverage, estimates of time, or independent commitments. A single cross-module WU may advance several slots; do not sum counts as a project estimate. WU01 accepted: CORE-01 R01–03 and partial CORE-09 R01/03. WU02 accepted applicable foundation scope of ACAD-01, CORE-03, CORE-04 and LEARN-01; CORE-09 quality evidence advanced. Owner WU02 acceptance commit confirmed (`9fda5e0961fbef6807acc07e0033707ebe507221`). WU03 A tooling accepted; B r02 accepted for applicable engineering POC scope of ACAD-01 R02, CORE-03 R02–03, CORE-01 and CORE-09; no whole-module acceptance. Other modules remain planned. Grouped capability aliases and numbering are in `FRAMEWORK_DECISIONS.md`.
+33 organizational modules, 167 provisional roadmap slots. Counts describe initial functional planning, not total grade/content coverage, estimates of time, or independent commitments. A single cross-module WU may advance several slots; do not sum counts as a project estimate. WU01 accepted: CORE-01 R01–03 and partial CORE-09 R01/03. WU02 accepted applicable foundation scope of ACAD-01, CORE-03, CORE-04 and LEARN-01; CORE-09 quality evidence advanced. Owner WU02 acceptance commit confirmed (`9fda5e0961fbef6807acc07e0033707ebe507221`). WU03 A tooling accepted; B r02 accepted and committed (`e1ed856a7e522e6f94cc0739eb7bc0f1627fd2f3`) for applicable engineering POC scope of ACAD-01 R02, CORE-03 R02–03, CORE-01 and CORE-09; no whole-module acceptance. Other modules remain planned. Grouped capability aliases and numbering are in `FRAMEWORK_DECISIONS.md`.
 
 | ID | Module | Slots | Est. delivery packages | Upstream capabilities | Status |
 |---|---|---:|---:|---|---|
@@ -11,7 +11,7 @@
 | CORE-09 | [Accessibility, Localization, Performance and Operations](../modules/CORE-09/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | WU01 accepted (applicable slots) |
 | LEARN-01 | [Curriculum and Standards Framework](../modules/LEARN-01/MODULE_PLAN.md) | 3 | 2–5 | CORE-04 | WU02 accepted (partial scope) |
 | LEARN-02 | [Learning Intelligence and Analytics](../modules/LEARN-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, CORE-05, LEARN-01 | Planned |
-| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU02 accepted (partial scope) |
+| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU03 accepted (R02 partial); WU04 planning R03 |
 | ACAD-02 | [English and Literacy](../modules/ACAD-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-03 | [Science](../modules/ACAD-03/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-04 | [History and Social Studies](../modules/ACAD-04/MODULE_PLAN.md) | 5 | 4–7 | CORE-03, CORE-04, LEARN-01 | Planned |
@@ -39,7 +39,7 @@
 
 See `MASTER_DEPENDENCY_MAP.md` and `MASTER_ROADMAP.md`. No detailed future WUs have been created. Module directories contain plans, research, broad roadmap, context manifest and state only.
 
-## Number-sense activity direction (owner-approved names; future scope not authorized)
-Number Builder: construct a requested number from ones, fives and tens; one active tray, direct add/remove, explicit check and optional alternative composition. Break It Down: future focused decomposition game. Build It Up: future focused grouping/unitizing game. Number Master: future combined practice after foundational concepts. Preserve the existing checked exchange and two-pile engine for future activities. These are prospective additions/refinements to the math catalog, not commitments to new WU IDs or replacement of the other planned POC games.
+## Number-sense activity direction (owner-approved WU04 planning; implementation not authorized)
+Number Builder: construct a requested number from ones, fives and tens; one active tray, direct add/remove, explicit check and optional alternative composition. The Factory: Break It Down: focused decomposition. The Factory: Build It Up: focused composition/grouping. Make Ten: ten-frame complements. Number Master: future combined practice after foundational concepts. Preserve the existing checked exchange and two-pile engine for future activities. WU04 replaces the original monolithic Factory slot with two games; seven-game POC. Number Builder and WU05 scope preserved.
 
 See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.

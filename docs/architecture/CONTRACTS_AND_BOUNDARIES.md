@@ -22,3 +22,6 @@ Rules: publish small public surface; no import from dependent app; no direct wri
 Compatible public composition adapter addition `createNumberBuilderComposition(unknown, seed)` and `NumberBuilderAction` (adds reset-piles). Generic runtime remains unchanged. App-local session config 1–20, immutable observations and separate explicit outcome; synthetic identities only, no cross-module event pipeline. No future schema or reward contract inferred.
 
 See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.
+
+## WU04 planned contract delta (not implemented)
+Separate bounded number-group (1–10) and ten-frame models, validated activity-specific configurations and stable identities; preserve Quantity v1 and composition adapter. New narrow lazy app boundaries, no eager shell imports, no new external dependencies. See WU04 TECHNICAL_SPEC; exact APIs pending focused review.

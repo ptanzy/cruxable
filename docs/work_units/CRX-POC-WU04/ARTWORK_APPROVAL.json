@@ -1,0 +1,122 @@
+{
+  "work_unit": "CRX-POC-WU04",
+  "scope": "Owner-approved external design input only; not an applicator delivery or secure admission approval",
+  "baseline": "e1ed856a7e522e6f94cc0739eb7bc0f1627fd2f3",
+  "total_bytes": 415050,
+  "assets": [
+    {
+      "id": "ART-01",
+      "path": "Artwork_Input/factory-environment.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/factory-environment.webp",
+      "source": "futuristic_factory_workshop_stage.png",
+      "source_sha256": "d4590997dc1d243c0a995177995150d53024dce95cf7eaeadad675f6c8b40b6e",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "crop": null,
+      "encoding_quality": 93,
+      "width": 1920,
+      "height": 1080,
+      "alpha": false,
+      "bytes": 263982,
+      "sha256": "bf2bb6a7f02c0fe370176f2869135049a959d68d6c2618dce0a5a387758d9681",
+      "webp_chunks": [
+        "VP8 "
+      ],
+      "maximum_bytes": 330000,
+      "status": "owner visual approved; pinned sandboxed decode and secure admission pending",
+      "notes": "Clean common factory backdrop; rear decorative conveyor, no foreground machines."
+    },
+    {
+      "id": "ART-02",
+      "path": "Artwork_Input/factory-build-thumbnail.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/factory-build-thumbnail.webp",
+      "source": "a_bright_colorful_highly_polished_3d_style_carto.png",
+      "source_sha256": "8fcfe9347ba19483adc55336df9e9f37507fab729090ddf0d80309459434208b",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "crop": [
+        400,
+        46,
+        1250,
+        524
+      ],
+      "encoding_quality": 94,
+      "width": 640,
+      "height": 360,
+      "alpha": false,
+      "bytes": 45418,
+      "sha256": "8058e713fa73e69c1fbcdab040a36248e062e4a8f02d829a86fce6ec0047a19e",
+      "webp_chunks": [
+        "VP8 "
+      ],
+      "maximum_bytes": 90000,
+      "status": "owner visual approved; pinned sandboxed decode and secure admission pending",
+      "notes": "Machine-only crop; intentionally excludes incorrectly colored groups. Owner-approved deviation."
+    },
+    {
+      "id": "ART-03",
+      "path": "Artwork_Input/factory-break-thumbnail.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/factory-break-thumbnail.webp",
+      "source": "a_vibrant_polished_2.5d_cartoon_16_9_scene_of_a_f.png",
+      "source_sha256": "b871050a2149f42549b44410e0e0e86f561e008e6a235ada2d52f9c3c72152d1",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "crop": [
+        435,
+        0,
+        1215,
+        439
+      ],
+      "encoding_quality": 94,
+      "width": 640,
+      "height": 360,
+      "alpha": false,
+      "bytes": 39840,
+      "sha256": "6c45b722ade7bfaa74102d5219ed7ef850b09818a49bda6b32c683c620dc1bc4",
+      "webp_chunks": [
+        "VP8 "
+      ],
+      "maximum_bytes": 90000,
+      "status": "owner visual approved; pinned sandboxed decode and secure admission pending",
+      "notes": "Machine-only crop; intentionally excludes incorrectly counted/colored groups. Owner-approved deviation."
+    },
+    {
+      "id": "ART-04",
+      "path": "Artwork_Input/make-ten-thumbnail.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/make-ten-thumbnail.webp",
+      "source": "futuristic_make_ten_laboratory.png",
+      "source_sha256": "449a8859f5a988f72ac5e4c4e5c52f74254f7aa9b96608918c0064328263f67b",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "crop": null,
+      "encoding_quality": 94,
+      "width": 640,
+      "height": 360,
+      "alpha": false,
+      "bytes": 65810,
+      "sha256": "6fe57842953ebc602df2d289b59deadce5b9a9c89e4aaad1de69c4c6e3300e78",
+      "webp_chunks": [
+        "VP8 "
+      ],
+      "maximum_bytes": 90000,
+      "status": "owner visual approved; pinned sandboxed decode and secure admission pending",
+      "notes": "Original partial ten-frame with eight green counters and two empty cells; two loose counters shown for illustration only."
+    }
+  ],
+  "validation": {
+    "pillow_full_decode": "passed (conversion QA only)",
+    "accepted_WU03_structural_parser": "passed for all four candidates",
+    "pinned_sandboxed_playwright_decode": "pending; pinned package unavailable here",
+    "owner_visual_approval": "approved by owner in current conversation, including machine-only crops"
+  },
+  "input_archive": "CRX-POC-WU04_Artwork_Candidates_r01.zip",
+  "input_archive_sha256": "f9e7bb4d945b39adb14576ed1722e7bc1ca7651e3ff4a15602884614dcc9c5e0"
+}

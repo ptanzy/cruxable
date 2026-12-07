@@ -1,4 +1,4 @@
-# Project state — WU03 engineering POC accepted by owner; final commit to be recorded from Git
+# Project state — WU03 accepted and committed; WU04 planning review
 2026-12-05/06: WU01 formally accepted and committed by the owner. Owner confirmed Git ancestry, standalone preview at 5175, baseline verification and existing third-party notices. Historical WU01 reports are preserved. The focused WU02 revision 1 source archive records clean Git HEAD `e04e0f9a2e1a9c8e262262a9af2fd61a742901a9` (planning commit, not asserted to be the WU01 acceptance SHA). Owner-provided Git log on 2026-12-07 confirms WU01 acceptance commit `1f394f9` and WU02 acceptance commit `9fda5e0961fbef6807acc07e0033707ebe507221`.
 
 ## Current milestone
@@ -22,4 +22,7 @@ Owner Windows full `npm run verify` for B delivery r02 on 2026-12-07 (11:37:40 l
 
 Production measurements: shell 203,698 raw / 64,794 gzip bytes, JS 197,780 raw / 62,558 gzip; lazy Number Builder JS 9,619 gzip; approved artwork 1,975,188 bytes; route art home 583,450, math 513,744, activity boy 705,444, girl 749,732 bytes. Browser harness P50/P95 desktop 191.547/469.123 ms, tablet 182.474/294.375 ms; concurrent automation overhead, not controlled device latency. Generation and transition benchmark medians per 10k 38.938 and 70.663 ms. No hardware or WCAG certification inferred. Owner reviewed revised game and judged it good enough for POC, with further polish deferred. Historical sandbox limitations remain part of evidence, not current official test failures.
 
-Engineering POC owner acceptance recorded in the WU03 acceptance report. Final WU03 commit is performed locally; do not invent its SHA. Next planned WU is CRX-POC-WU04 (Number Factory and Make Ten); planning only, no implementation authorized. See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.
+Engineering POC owner acceptance recorded in the WU03 acceptance report. Owner confirmed WU03 acceptance commit `e1ed856a7e522e6f94cc0739eb7bc0f1627fd2f3`. WU04 planning now consolidates The Factory: Build It Up, The Factory: Break It Down and Make Ten; no implementation authorized. See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.
+
+## WU04 planning
+Owner approved feasibility, VD01–11 and r01 artwork including machine-only crops. Revision 1 consolidated specification prepared for owner approval; actual planning commit pending. See `docs/work_units/CRX-POC-WU04/WORK_REQUEST.md`. No new gameplay or assets admitted.

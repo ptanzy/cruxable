@@ -25,3 +25,6 @@ Owner Windows B r01 verify passed through production build, budget and licensing
 
 ## Current WU03 closeout and deferred polish
 The r02 Windows full verification passed, including both desktop and tablet E2E. Owner approved the visual direction for POC and deferred additional polish. Preserve provisional branding, single-tray learning focus, direct interaction and accessible alternatives. Future cross-game refinement backlog: animation/visual effects, guide feedback, spacing/typography/panel consistency, interaction polish, optional sound/audio feedback (not implemented, separate scope and accessibility review). Actual known functional or accessibility failures are not polish and must be addressed. See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.
+
+## WU04 planning gates
+The current 2MB/13-image gate and Number Builder-only graph boundary must be explicitly extended in authorized implementation; do not bypass. Four approved r01 WebP inputs remain external; mandatory pinned sandbox decode/admission pending. Exact APIs, preset generation and reuse boundaries need source review. Palette/device/accessibility/educator checks pending; engineering scope only.
