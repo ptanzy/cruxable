@@ -93,3 +93,6 @@ Upload `.exchange/CRX-POC-WU02-focused.zip` (or actual path printed by utility).
 ## Step 5 — Implementation prompt (next stage only)
 "Implement CRX-POC-WU02 revision 1 using the attached focused context. Follow AGENTS.md, the work-unit README_FIRST, WORK_REQUEST, TECHNICAL_DESIGN, CONTENT_AND_FIXTURES, RESEARCH_AND_DECISIONS and ACCEPTANCE_MATRIX. Confirm preflight and owner decisions; inspect actual source and original product docs. Deliver one WU01-protocol replacement ZIP, tests, reports, exact preview/apply/rollback commands; no future game implementation or auto-commit."
 Owner later runs local verify and accepts implementation. No app code in this archive.
+
+## Subsequent Git reconciliation (WU03 preflight, 2026-12-07)
+The owner supplied Git history confirming WU02 acceptance commit `9fda5e0961fbef6807acc07e0033707ebe507221` and current WU03 planning HEAD `17d4dad92d8d03808b7ee662cd75b5c852cc4a6c`, clean status and ancestry exit 0. Any earlier “commit pending” statements above describe the historical closeout state, not current status. No historical test results, scope or instructional-release limitations are changed. Do not reapply WU02.

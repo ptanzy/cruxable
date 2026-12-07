@@ -3,6 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { isArtwork, inspectWebP, decodeArtwork, artworkLimits } from './webp.mjs';
 export const limits = Object.freeze({ entries: 5000, file: 25 * 1024 ** 2, total: 100 * 1024 ** 2, zip: 50 * 1024 ** 2, manifest: 2 * 1024 ** 2 });
 export const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 export function ensure(condition, message) { if (!condition)
@@ -29,7 +30,7 @@ export function allowed(p) {
     portable(p);
     const parts = p.toLowerCase().split('/');
     ensure(!parts.some(s => /^(?:\.git|\.exchange|node_modules|dist|build|coverage|\.vite|\.cache|cache|playwright-report|test-results|student[-_ ]?data|student[-_ ]?records|secrets?|credentials?|private[-_ ]?data|real[-_ ]?data|\.ssh|\.aws|\.npmrc|\.netrc|\.env(?:\..*)?)$/.test(s)), `Forbidden path: ${p}`);
-    ensure(!/\.(?:zip|7z|tar|gz|exe|dll|bin|db|sqlite\d*|pem|key|pfx|p12|crt|cer|jks|keystore|mp4|mov|mp3|wav|jpg|jpeg|png|webp|gif)$/i.test(p), `Unapproved file type: ${p}`);
+    ensure(isArtwork(p) || !/\.(?:zip|7z|tar|gz|exe|dll|bin|db|sqlite\d*|pem|key|pfx|p12|crt|cer|jks|keystore|mp4|mov|mp3|wav|jpg|jpeg|png|webp|gif)$/i.test(p), `Unapproved file type: ${p}`);
     ensure(/^(?:docs|apps|packages|tools|scripts|tests)\//.test(p) || /^(?:[A-Za-z0-9_.-]+\.(?:md|json|ts|mjs|js|cjs|yaml|yml|txt)|\.gitignore|\.gitattributes|\.nvmrc|\.editorconfig)$/.test(p), `Outside repository allowlist: ${p}`);
     return p;
 }
@@ -56,7 +57,20 @@ export function collisionCheck(paths) {
 export function scan(bytes, p) {
     const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
     ensure(!bytes.includes(0), `Binary file requires review: ${p}`);
+    scanSecrets(text, p);
+}
+function scanSecrets(text, p) {
     ensure(!/(?:-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{30,}\b|\bsk-[A-Za-z0-9_-]{32,}\b|(?:api[_-]?key|password|client[_-]?secret|access[_-]?token)\s*[:=]\s*["'][^"'\r\n]{12,}["'])/i.test(text), `Potential secret: ${p}`);
+}
+// Only repository payloads may use the binary branch; reports and manifests stay UTF-8.
+// Collect first, then decode the exact validated bytes after manifest checks.
+export function scanRepositoryFile(bytes, p, artwork) {
+    allowed(p);
+    if (!isArtwork(p)) return scan(bytes, p);
+    inspectWebP(bytes);
+    // Retain the heuristic for visible strings in binary streams; this is not DLP.
+    scanSecrets(bytes.toString('latin1'), p);
+    artwork.set(p, bytes);
 }
 // JSON.parse supplies grammar validation; walk its lexical tokens to reject ambiguous duplicate keys.
 export function strictJSON(bytes) {
@@ -115,6 +129,7 @@ export function tree(root) {
         const p = item.slice(tab + 1);
         portable(p);
         ensure(type === 'blob' && ['100644', '100755'].includes(mode), `Unsupported Git entry: ${p}`);
+        ensure(!isArtwork(p) || mode === '100644', `Artwork must be a non-executable Git blob: ${p}`);
         files.set(p, { oid, mode });
     }
     collisionCheck([...files.keys()]);
@@ -122,6 +137,7 @@ export function tree(root) {
     const attr = git(root, ['check-attr', '-z', '--stdin', 'filter', 'working-tree-encoding', 'ident'], Buffer.from([...files.keys()].join('\0') + '\0')).toString().split('\0');
     for (let i = 0; i < attr.length - 1; i += 3)
         ensure(['unspecified', 'unset'].includes(attr[i + 2]), `Unsupported Git attribute: ${attr[i]}`);
+    for (const p of files.keys()) if (isArtwork(p)) artworkAttributes(root, p);
     ensure(!git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignore-submodules=none']).length, 'Repository must be clean (including untracked files)');
     return { head, files };
 }
@@ -150,13 +166,22 @@ export function safeTarget(root, p, missing = true) {
 }
 function attributes(root, p) { const a = git(root, ['check-attr', '-z', 'filter', 'working-tree-encoding', 'ident', '--', p]).toString().split('\0'); for (let i = 0; i < a.length - 1; i += 3)
     ensure(['unspecified', 'unset'].includes(a[i + 2]), `Unsupported Git attribute: ${p}`); }
+function artworkAttributes(root, p) {
+    const a = git(root, ['check-attr', '-z', 'text', 'eol', 'crlf', '--', p]).toString().split('\0');
+    ensure(a[2] === 'unset' && ['unspecified', 'unset'].includes(a[5]) && ['unspecified', 'unset'].includes(a[8]), `Artwork requires explicit binary Git attributes: ${p}`);
+}
 export function blob(root, entry) { return git(root, ['cat-file', 'blob', entry.oid]); }
 export function verifyTracked(root, p, entry) {
     attributes(root, p);
     const target = safeTarget(root, p, false);
+    if (isArtwork(p)) {
+        artworkAttributes(root, p);
+        const blobSize = Number(trim(git(root, ['cat-file', '-s', entry.oid])));
+        ensure(Number.isSafeInteger(blobSize) && blobSize <= artworkLimits.bytes && fs.statSync(target).size <= artworkLimits.bytes, `Oversize tracked artwork: ${p}`);
+    }
     const raw = fs.readFileSync(target);
     const canonical = blob(root, entry);
-    ensure(raw.equals(canonical) || Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n')).equals(canonical), `Worktree differs from canonical blob: ${p}`);
+    ensure(raw.equals(canonical) || (!isArtwork(p) && Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n')).equals(canonical)), `Worktree differs from canonical blob: ${p}`);
     ensure(trim(git(root, ['hash-object', '--path=' + p, '--stdin'], raw)) === entry.oid, `Git clean conversion mismatch: ${p}`);
     return { raw, canonical, mode: fs.statSync(target).mode };
 }
@@ -175,6 +200,8 @@ export function validateDelivery(entries, { workUnit, revision, scopes, allowDel
     ensure(Array.isArray(m.files) && m.files.length && m.files.length <= limits.entries, 'Invalid file operations');
     collisionCheck(m.files.map(f => f.path));
     const expected = new Set(['DELIVERY_MANIFEST.json']);
+    const artwork = new Map();
+    ensure(!m.files.some(f => isArtwork(f.path)) || !m.files.some(f => f.path.split('/').at(-1) === '.gitattributes'), 'Artwork and Git attribute changes require separate deliveries');
     for (const f of m.files) {
         exactKeys(f, ['path', 'operation', 'expectedOldSha256', 'replacementSha256']);
         allowed(f.path);
@@ -191,7 +218,7 @@ export function validateDelivery(entries, { workUnit, revision, scopes, allowDel
         expected.add(key);
         const b = entries.get(key);
         ensure(b && sha(b) === f.replacementSha256, `Replacement hash mismatch: ${f.path}`);
-        scan(b, f.path);
+        scanRepositoryFile(b, f.path, artwork);
         if (f.path.split('/').at(-1) === '.gitattributes')
             ensure(!/(?:^|\s)(?:filter|working-tree-encoding|ident)(?:[=\s]|$)/m.test(b.toString('utf8')), 'Unsupported delivered Git attribute');
     }
@@ -206,11 +233,15 @@ export function validateDelivery(entries, { workUnit, revision, scopes, allowDel
     }
     ensure(expected.has('README.md') && m.testReport.startsWith('reports/') && m.acceptanceReport.startsWith('reports/') && expected.has(m.testReport) && expected.has(m.acceptanceReport), 'Missing required reports');
     ensure(entries.size === expected.size && [...entries.keys()].every(p => expected.has(p)), 'Unexpected archive entry');
+    decodeArtwork(artwork);
     return m;
 }
 export function preflight(root, m) {
     const state = tree(root);
     ensure(state.head === m.baselineCommit, 'Wrong Git baseline');
+    // A later Git-attribute policy change affecting existing artwork needs its own reviewed policy migration.
+    const artPaths = [...state.files.keys()].filter(isArtwork);
+    ensure(!m.files.some(f => f.path.split('/').at(-1) === '.gitattributes' && artPaths.some(p => p.startsWith(f.path.slice(0, -'.gitattributes'.length)))), 'Git attribute changes affecting tracked artwork require separate policy review');
     collisionCheck([...state.files.keys(), ...m.files.filter(f => f.operation === 'add').map(f => f.path)]);
     const snapshots = new Map();
     for (const f of m.files) {
@@ -219,6 +250,7 @@ export function preflight(root, m) {
         if (f.operation === 'add') {
             ensure(!entry && !exists(target), `Addition already exists: ${f.path}`);
             attributes(root, f.path);
+            if (isArtwork(f.path)) artworkAttributes(root, f.path);
         }
         else {
             ensure(entry, `Missing tracked file: ${f.path}`);
@@ -228,6 +260,14 @@ export function preflight(root, m) {
         }
     }
     return snapshots;
+}
+function treeArtworkPaths(root, m) {
+    const paths = new Set(git(root, ['ls-files', '-z']).toString('utf8').split('\0').filter(isArtwork));
+    for (const f of m.files) if (isArtwork(f.path)) {
+        if (f.operation === 'delete') paths.delete(f.path);
+        else paths.add(f.path);
+    }
+    return paths;
 }
 // Fault callback is internal test injection only, never exposed through the CLI.
 export function applyDelivery(root, entries, options, fault = () => { }) {
@@ -308,6 +348,14 @@ export function applyDelivery(root, entries, options, fault = () => { }) {
         }
         ensure(trim(git(root, ['rev-parse', 'HEAD'])) === m.baselineCommit, 'HEAD changed during apply');
         ensure(git(root, ['ls-files', '-s', '-z']).equals(originalIndex), 'Git index changed during apply');
+        // Recheck binary conversion policy before Git status can invoke conversion.
+        const survivingArt = [...treeArtworkPaths(root, m)];
+        for (const p of survivingArt) {
+            attributes(root, p);
+            artworkAttributes(root, p);
+            const raw = fs.readFileSync(safeTarget(root, p, false));
+            ensure(git(root, ['hash-object', '--path=' + p, '--stdin'], raw).equals(git(root, ['hash-object', '--no-filters', '--stdin'], raw)), `Artwork Git conversion mismatch: ${p}`);
+        }
         const changedPaths = git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']).toString().split('\0').filter(Boolean).map(x => x.slice(3)).sort();
         ensure(JSON.stringify(changedPaths) === JSON.stringify(m.files.map(f => f.path).sort()), 'Unexpected Git status after apply');
         for (const f of m.files) {

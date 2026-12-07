@@ -5,6 +5,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { applyDelivery, ensure, limits, portable, repo } from './core.mjs';
+import { artworkLimits } from './webp.mjs';
 export function readExtracted(directory) {
     const root = fs.realpathSync(directory);
     ensure(fs.lstatSync(directory).isDirectory() && !fs.lstatSync(directory).isSymbolicLink(), 'Unsafe delivery folder');
@@ -20,7 +21,7 @@ export function readExtracted(directory) {
             walk(target, p);
             continue;
         }
-        ensure(stat.isFile() && stat.nlink === 1 && stat.size <= limits.file && entries.size < limits.entries, 'Invalid extracted entry');
+        ensure(stat.isFile() && stat.nlink === 1 && stat.size <= (/\.webp$/i.test(p) ? artworkLimits.bytes : limits.file) && entries.size < limits.entries, 'Invalid extracted entry');
         const bytes = fs.readFileSync(target);
         total += bytes.length;
         ensure(total <= limits.total, 'Delivery size limit');

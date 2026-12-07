@@ -90,3 +90,6 @@ Stop harness Ctrl+C. Physical Chromebook/tablet timing and educator review are s
 
 ## 7. Acceptance and rollback
 Return exact `npm run verify` output, benchmark/build sizes, manual checklist results, and `git status --short`. Owner reviews and explicitly accepts before committing. No commit or push requested here. WU03 and visual identity remain separate. If abandoning candidate, use manifest to identify modified tracked and added files; preserve any intervening user edits, restore only listed tracked paths from verified baseline and remove only confirmed unchanged delivery additions. If apply fails, use applicator recovery journal; don't blindly reset or delete other files. Keep ZIP outside repo; no transport artifact committed.
+
+## Subsequent Git reconciliation (WU03 preflight, 2026-12-07)
+The owner supplied Git history confirming WU02 acceptance commit `9fda5e0961fbef6807acc07e0033707ebe507221` and current WU03 planning HEAD `17d4dad92d8d03808b7ee662cd75b5c852cc4a6c`, clean status and ancestry exit 0. Any earlier “commit pending” statements above describe the historical closeout state, not current status. No historical test results, scope or instructional-release limitations are changed. Do not reapply WU02.

@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { allowed, collisionCheck, ensure, git, limits, scan, sha, strictJSON, tree, verifyTracked } from './core.mjs';
+import { allowed, collisionCheck, ensure, git, limits, scanRepositoryFile, sha, strictJSON, tree, verifyTracked } from './core.mjs';
+import { decodeArtwork, isArtwork } from './webp.mjs';
 const roots = ['AGENTS.md', 'ARCHITECTURE.md', 'PROJECT_STATE.md', 'README.md'];
 const requiredWorkspace = ['package.json', 'package-lock.json', 'tsconfig.json', 'apps/elementary/package.json', 'apps/elementary/index.html', 'apps/elementary/src/main.tsx', 'packages/ui/package.json', 'tools/context/cli.mjs', 'vitest.config.ts', 'playwright.config.ts'];
 const excludedCategories = ['secrets', 'real student data', 'node_modules', 'generated output', 'prior archives', 'unreviewed media'];
@@ -12,11 +13,12 @@ export function buildContext(root, { workUnit, module, mode = 'full', include = 
     const state = tree(root);
     const all = [...state.files.keys()];
     const allBytes = new Map();
+    const artwork = new Map();
     function bytes(p) { if (!allBytes.has(p)) {
         allowed(p);
         const b = verifyTracked(root, p, state.files.get(p)).canonical;
         ensure(b.length <= limits.file, `Oversize file: ${p}`);
-        scan(b, p);
+        scanRepositoryFile(b, p, artwork);
         allBytes.set(p, b);
     } return allBytes.get(p); }
     const required = new Set(roots);
@@ -87,6 +89,7 @@ export function buildContext(root, { workUnit, module, mode = 'full', include = 
         ensure(total <= limits.total, 'Context too large');
         entries.set(p, b);
     }
+    decodeArtwork(artwork);
     const manifest = { schemaVersion: 1, archiveType: module ? 'module-context' : 'work-unit-context', ...(module ? { module } : { workUnit }), baselineCommit: state.head, dirtyPaths: [], validationScope: mode, requiredDocuments: [...required].filter(p => p.endsWith('.md') || p.startsWith('docs/')).sort(), sourceSelectors: include, resolvedFiles, missingRequired: [...missing].sort(), toolchain: { node: process.version, npm: process.env.npm_config_user_agent?.match(/npm\/([^ ]+)/)?.[1] || 'not captured (direct node invocation)', git: git(root, ['--version']).toString().trim(), platform: process.platform }, fileHashes: Object.fromEntries([...entries].map(([p, b]) => [p, sha(b)])), excludedCategories };
     entries.set('CONTEXT_MANIFEST.json', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
     ensure(tree(root).head === state.head, 'Baseline changed during export');
@@ -100,13 +103,16 @@ export function verifyContext(entries) {
     ensure(Array.isArray(m.resolvedFiles) && Array.isArray(m.missingRequired) && m.fileHashes && typeof m.fileHashes === 'object', 'Invalid context inventory');
     collisionCheck(m.resolvedFiles);
     ensure(m.resolvedFiles.length === entries.size - 1 && Object.keys(m.fileHashes).length === m.resolvedFiles.length, 'Context inventory mismatch');
+    const artwork = new Map();
     for (const p of m.resolvedFiles) {
         allowed(p);
+        ensure(m.validationScope !== 'planning' || !isArtwork(p), 'Planning context cannot contain artwork');
         const bytes = entries.get(p);
         ensure(bytes && sha(bytes) === m.fileHashes[p], `Context hash mismatch: ${p}`);
-        scan(bytes, p);
+        scanRepositoryFile(bytes, p, artwork);
     }
     ensure(m.validationScope === 'planning' || !m.missingRequired.length, 'Incomplete executable context');
+    decodeArtwork(artwork);
     return m;
 }
 export function scratchVerify(entries) { const m = verifyContext(entries); const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'cruxable-context-')); try {

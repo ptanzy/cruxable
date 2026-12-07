@@ -4,6 +4,7 @@ import { crc32 } from 'node:zlib';
 import yauzl from 'yauzl';
 import yazl from 'yazl';
 import { collisionCheck, ensure, limits, portable } from './core.mjs';
+import { artworkLimits } from './webp.mjs';
 export async function readZip(filename) {
     const stat = fs.lstatSync(filename);
     ensure(stat.isFile() && !stat.isSymbolicLink() && stat.size <= limits.zip, 'Unsafe or oversized ZIP');
@@ -22,7 +23,7 @@ export async function readZip(filename) {
                     const mode = (entry.externalFileAttributes >>> 16) & 0xf000;
                     ensure((mode === 0 || mode === 0x8000) && !(entry.externalFileAttributes & 0x10), 'Non-regular ZIP entry');
                     ensure(!(entry.generalPurposeBitFlag & 1) && [0, 8].includes(entry.compressionMethod), 'Unsupported ZIP encoding');
-                    const max = /^(?:CONTEXT|DELIVERY)_MANIFEST\.json$/.test(name) ? limits.manifest : limits.file;
+                    const max = /\.webp$/i.test(name) ? artworkLimits.bytes : /^(?:CONTEXT|DELIVERY)_MANIFEST\.json$/.test(name) ? limits.manifest : limits.file;
                     ensure(entry.uncompressedSize <= max && total + entry.uncompressedSize <= limits.total, 'ZIP size limit');
                     const stream = await new Promise((res, rej) => zip.openReadStream(entry, (e, s) => e ? rej(e) : res(s)));
                     const chunks = [];
@@ -57,7 +58,7 @@ export async function writeZip(filename, entries) {
     let total = 0;
     for (const [p, b] of entries) {
         total += b.length;
-        ensure(b.length <= limits.file && total <= limits.total, `Archive limit: ${p}`);
+        ensure(b.length <= (/\.webp$/i.test(p) ? artworkLimits.bytes : limits.file) && total <= limits.total, `Archive limit: ${p}`);
     }
     const zip = new yazl.ZipFile();
     let owned = false;

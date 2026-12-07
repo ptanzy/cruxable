@@ -76,3 +76,6 @@ Source: owner supplied PowerShell transcript of `npm run verify`, `git diff --ch
 
 Owner viewed the completed synthetic fixture (target 10, total 10, ten ones) and, after the Narrator and actual 200% browser-zoom instructions, reported that everything appeared to be working. Record this as owner-reported manual smoke, not independently observed or item-by-item evidence. Narrator version, exact announcements, individual reduced-motion/offline-in-memory checks and physical device results were not supplied. No full WCAG or instructional-release claim.
 No target hardware measurement or full release certification.
+
+## Subsequent Git reconciliation (WU03 preflight, 2026-12-07)
+The owner supplied Git history confirming WU02 acceptance commit `9fda5e0961fbef6807acc07e0033707ebe507221` and current WU03 planning HEAD `17d4dad92d8d03808b7ee662cd75b5c852cc4a6c`, clean status and ancestry exit 0. Any earlier “commit pending” statements above describe the historical closeout state, not current status. No historical test results, scope or instructional-release limitations are changed. Do not reapply WU02.

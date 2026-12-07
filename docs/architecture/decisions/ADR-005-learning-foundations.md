@@ -1,5 +1,5 @@
 # ADR-005 — Bounded quantity, validated content and generic activity foundations
-Status: accepted WU02 foundation; owner commit pending. Date: 2026-12-05/06. Modules: ACAD-01, CORE-03, CORE-04, LEARN-01.
+Status: accepted WU02 foundation; owner commit confirmed (`9fda5e0961fbef6807acc07e0033707ebe507221`). Date: 2026-12-05/06. Modules: ACAD-01, CORE-03, CORE-04, LEARN-01.
 
 ## Context and alternatives
 Approved WU02 rev 1, after WU01 acceptance. Considered separate domain/content/runtime packages, one generic game engine, math-specific reducer coupled to UI, schema libraries and drag libraries. Existing React/native controls and pure TS satisfy the bounded synthetic proof without dependency or renderer overhead; research in WU02 RESEARCH_AND_DECISIONS. No third-party source/assets copied.

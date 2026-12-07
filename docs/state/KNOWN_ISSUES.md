@@ -1,7 +1,7 @@
 # Known issues and open decisions
 - Closeout: Windows clean full export/restore/verify and wrapper checks passed, toolchain recorded, git diff --check passed. Owner subsequently confirmed standalone preview, notice approval, formal acceptance and commit.
 - Historical Windows symlink skips resolved: both fixtures passed on latest Windows test:tools rerun (69/69, 0 skips), and isolated Linux (69/69). No test exception necessary. Comprehensive reparse-tag/junction coverage and crash/power-loss durability not claimed. Best-effort rollback; not filesystem-wide atomicity.
-- Secret scan heuristic; no generic DLP, signing or hostile concurrent process protection. No real student records. Conservative ASCII paths, text-only, media excluded; revisit through ADR for future art assets.
+- Secret scan heuristic; no generic DLP, signing or hostile concurrent process protection. No real student records. Conservative ASCII paths; WU03 A candidate adds only a reviewed static WebP exception, with actual decoding and no metadata. Other binary remains excluded. See static artwork policy.
 - Focused export includes whole workspace source; manifest/lock validation cannot prove dynamic imports or restore; continue build/test checks. Generated exchange ZIPs disposable. Full local scratch restore passed.
 - Current branding, colors, typography and shell styling provisional. Owner prefers original sandbox-game-inspired Elementary experience (Roblox/Minecraft feeling, not imitation); separate design work before substantial child-facing UI. No social comparison, monetized rewards or new game mechanics authorized by visual direction.
 - Actual low-end Chromebook/tablet performance, broader assistive technology and educator/learner reviews remain later gates; no PWA installed-offline, legal/compliance or efficacy claim.
@@ -9,7 +9,10 @@
 - Original open questions retained: first-grade math scope/ranges and reviewer; art/economy balancing; trademark and school compliance; exact future module selectors.
 
 ## WU02 accepted foundation — residual limitations
-- Historical sandbox DNS EAI_AGAIN blocked pinned restore; owner Windows full verify passed all official gates and all 69 infrastructure tests. No outstanding automated gate failure. Closeout overlay/commit still owner actions.
+- Historical sandbox DNS EAI_AGAIN blocked pinned restore; owner Windows full verify passed all official gates and all 69 infrastructure tests. No outstanding automated gate failure. Owner Git evidence confirms WU02 acceptance commit `9fda5e0961fbef6807acc07e0033707ebe507221`.
 - Synthetic-only fixture and provisional Georgia mapping; owner authorized deferral of educator review until before instructional release. Cap 120 and 0–20 default are technical fixtures, not curriculum range; hundred-unit tokens remain future scope.
 - Registry descriptors and typed internal states are trusted code; external data must use bounded JSON boundary, not hostile executable Proxy objects. No authoring, pack migration, remote asset loader, events, persistence, assessment/reward coupling, public game or final branding.
 - Owner-reported manual smoke after Narrator and actual zoom instructions; exact AT version and item-by-item results not supplied. Broader AT, physical low-end device timing, detailed reduced-motion and offline-in-memory checks not independently established; installed-offline and educator review remain release gates. CSS zoom proxy is not a real zoom test.
+
+## WU03 A candidate
+Pinned npm restore unavailable in sandbox; pinned Windows full verification and browser sandbox capability must be checked before accepting A. Header validation is not decoding; missing browser or sandbox blocks artwork. No OS-level resource quota or full DLP/canonical bitstream guarantee. No artwork or learner UI in A. Actual art visual acceptance and educator/device checks remain B/release gates.

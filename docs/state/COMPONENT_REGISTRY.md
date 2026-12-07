@@ -16,4 +16,10 @@
 | CORE-03 | `packages/learning-foundations/src/runtime/index.ts`, `./runtime` | Explicit descriptor registry and generic lifecycle | owner Vitest phase table and nonnumeric adapter passed |
 | ACAD-01 / CORE-03 | `packages/learning-foundations/src/adapter/index.ts`, `./composition` | Synthetic composition definition, problem, observation, completion | test-only; no game route |
 | CORE-03 | `tests/harness/main.tsx`, native controls | Test-only interaction proof using existing Panel/tokens | 12 Chromium executions passed (6 WU02); owner-reported manual smoke |
-WU01 and WU02 applicable foundation scopes accepted by owner; WU02 commit pending. No learner-facing game, profile, database, mastery engine, wallet, backend or other product shell implemented.
+WU01 and WU02 applicable foundation scopes accepted by owner; WU02 commit confirmed (`9fda5e0961fbef6807acc07e0033707ebe507221`). No learner-facing game, profile, database, mastery engine, wallet, backend or other product shell implemented.
+
+## WU03 A candidate (not accepted)
+| Owner | Path / public interface | Responsibility | Tests / limitations |
+|---|---|---|---|
+| CORE-01 / CORE-09 | `tools/context/webp.mjs`, `webp-decode.mjs` | narrow static WebP path and strict structural policy; bounded dev-only full browser decoding | structural/manifest and integration fixtures; pinned owner verification pending |
+| CORE-01 | `tools/context/{core,archive,export,bootstrap}.mjs`, `.gitattributes` | exact raw binary bytes, scoped admission, early bounds and Git conversion guards | existing text regressions retained; new binary roundtrip/rollback tests |

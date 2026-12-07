@@ -8,3 +8,6 @@
 apps/**/*.json text eol=lf
 packages/**/*.json text eol=lf
 *.ps1 text eol=lf
+
+# Approved static Elementary artwork is exchanged as exact binary bytes.
+apps/elementary/src/assets/artwork/*.webp -text -diff -merge

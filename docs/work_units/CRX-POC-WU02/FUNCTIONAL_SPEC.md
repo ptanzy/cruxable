@@ -13,3 +13,6 @@ Test-only Vite server 5176 at `/tests/harness/`: Panel/tokens reused; native but
 
 ## Future compatibility and limits
 Domain v1 cap/denominations do not constrain generic runtime or other grades; hundreds deferred, not removed. New quantity contracts may add denominations/representations with explicit versioning. Envelope v1 is deliberately synthetic, not a universal teacher schema. Future authoring, content migration, localization, asset manifest, profile/attempt/event pipeline, assessment policy, private rewards and offline installed caching require later work. No public game or real student data. Three products, Brain Gymnasium, Discovery Workshop, Interpersonal Skills, CS, Financial Literacy and Teacher Builder can extend through independently typed descriptors; only math and synthetic text proof tested. No broader implementation implied.
+
+## Subsequent Git reconciliation (WU03 preflight, 2026-12-07)
+The owner supplied Git history confirming WU02 acceptance commit `9fda5e0961fbef6807acc07e0033707ebe507221` and current WU03 planning HEAD `17d4dad92d8d03808b7ee662cd75b5c852cc4a6c`, clean status and ancestry exit 0. Any earlier “commit pending” statements above describe the historical closeout state, not current status. No historical test results, scope or instructional-release limitations are changed. Do not reapply WU02.

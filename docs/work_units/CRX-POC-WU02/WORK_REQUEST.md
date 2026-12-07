@@ -59,3 +59,6 @@ Logical until actual source reviewed: new pure domain/content/skill/runtime file
 
 ## Acceptance and delivery
 Use ACCEPTANCE_MATRIX as executable gate. Run focused tests then full verify from repo root; record counts, commands, versions, dates, failures/skips and measured deltas. Educator review is an explicit pending gate for content used with children; foundations can be accepted as synthetic-only with owner recording deferred educator review (not instructional release). Required failing tests block acceptance. Return `replacement_files/`, `DELIVERY_MANIFEST.json` per actual WU01 protocol, implementation/test/acceptance reports and handoff. Exact preview/apply scope and revision in implementation README; owner alone applies/accepts/commits. No code implementation during this planning stage.
+
+## Subsequent Git reconciliation (WU03 preflight, 2026-12-07)
+The owner supplied Git history confirming WU02 acceptance commit `9fda5e0961fbef6807acc07e0033707ebe507221` and current WU03 planning HEAD `17d4dad92d8d03808b7ee662cd75b5c852cc4a6c`, clean status and ancestry exit 0. Any earlier “commit pending” statements above describe the historical closeout state, not current status. No historical test results, scope or instructional-release limitations are changed. Do not reapply WU02.
