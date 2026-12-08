@@ -31,3 +31,6 @@ Public `/number-groups`, `/ten-frame`, `/factory-build`, `/factory-break`, `/mak
 
 ## WU04 owner verification
 The revised narrow boundaries and actual dependency graph + 19 fixtures passed on owner Windows; no new external dependency. See `docs/work_units/CRX-POC-WU04/ACCEPTANCE_REPORT.md`.
+
+## WU05 proposed extension (planning only)
+Separate bounded number-line, equality and number-relationships domains, trusted adapters and narrow lazy route boundaries; preserve accepted contracts. See `docs/work_units/CRX-POC-WU05/TECHNICAL_SPEC.md`. Exact APIs and graph changes require focused source review. No new dependency.

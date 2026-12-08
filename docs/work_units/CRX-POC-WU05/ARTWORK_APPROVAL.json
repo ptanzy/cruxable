@@ -1,0 +1,138 @@
+{
+  "work_unit": "CRX-POC-WU05",
+  "revision": 1,
+  "scope": "Owner-approved external design input only; not an applicator delivery",
+  "baseline": "3ce85bc05e644e66c4907320bc2307f88c1e1934",
+  "total_bytes": 550450,
+  "assets": [
+    {
+      "id": "ART-01",
+      "path": "Artwork_Input/number-jump-environment.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/number-jump-environment.webp",
+      "source": "a_vibrant_polished_2.5d_cartoon_style_sky_landsca.png",
+      "source_sha256": "2169158c46116f5f1fd9941d794350954cfbf10ad542d2ae988a0ebcca3249e2",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "resize": "center fit to 16:9, Lanczos, opaque RGB",
+      "encoding_quality": 95,
+      "width": 1920,
+      "height": 1080,
+      "alpha": false,
+      "bytes": 145396,
+      "sha256": "e8dc0e8e095c1cc50506e557ad30a7de96e9dac93dabe3685b57b02e9f4179fe",
+      "webp_chunks": [
+        "VP8 "
+      ],
+      "target_bytes": 230000,
+      "maximum_bytes": 300000,
+      "status": "owner visual approved; structural and Pillow decode passed; pinned sandboxed decode and secure admission pending",
+      "notes": "Open sky; no foreground interactive platforms."
+    },
+    {
+      "id": "ART-02",
+      "path": "Artwork_Input/number-explorer-environment.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/number-explorer-environment.webp",
+      "source": "a_vibrant_polished_colorful_2.5d_cartoon_style.png",
+      "source_sha256": "8161274bab56fc4b6d4e52853c6a2387cf0a3444273e7c8267d5713e900a8bf0",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "resize": "center fit to 16:9, Lanczos, opaque RGB",
+      "encoding_quality": 67,
+      "width": 1920,
+      "height": 1080,
+      "alpha": false,
+      "bytes": 228116,
+      "sha256": "a4ead7426f8bbfc8df030fa44837f5f9b1d33558eee396ab0c8f33fad201c9c3",
+      "webp_chunks": [
+        "VP8 "
+      ],
+      "target_bytes": 230000,
+      "maximum_bytes": 300000,
+      "status": "owner visual approved; structural and Pillow decode passed; pinned sandboxed decode and secure admission pending",
+      "notes": "Open sunny courtyard; peripheral decorative ruins."
+    },
+    {
+      "id": "ART-03",
+      "path": "Artwork_Input/number-jump-thumbnail.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/number-jump-thumbnail.webp",
+      "source": "robot_explorer_s_starry_sky_leap.png",
+      "source_sha256": "ad19e6f4a76b853285b2e54a875109991f18523251b356b32450792b280d0514",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "resize": "center fit to 16:9, Lanczos, opaque RGB",
+      "encoding_quality": 89,
+      "width": 640,
+      "height": 360,
+      "alpha": false,
+      "bytes": 58174,
+      "sha256": "947b9668357d28fa58681a479f247c6880aa3a8d44691f943b3bb488cd871728",
+      "webp_chunks": [
+        "VP8 "
+      ],
+      "target_bytes": 60000,
+      "maximum_bytes": 90000,
+      "status": "owner visual approved; structural and Pillow decode passed; pinned sandboxed decode and secure admission pending",
+      "notes": "Corrected robot with explorer hat, no text."
+    },
+    {
+      "id": "ART-04",
+      "path": "Artwork_Input/balance-it-thumbnail.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/balance-it-thumbnail.webp",
+      "source": "balanced_blue_gold_workshop_scale.png",
+      "source_sha256": "d650df896cc5226b384337c1fd95219fe439cde55a0bc8843aa820935d6d9466",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "resize": "center fit to 16:9, Lanczos, opaque RGB",
+      "encoding_quality": 86,
+      "width": 640,
+      "height": 360,
+      "alpha": false,
+      "bytes": 59966,
+      "sha256": "205192294c32446f0aa5e2d8b690797712d3e7ece4c82545b408857c24bfc267",
+      "webp_chunks": [
+        "VP8 "
+      ],
+      "target_bytes": 60000,
+      "maximum_bytes": 90000,
+      "status": "owner visual approved; structural and Pillow decode passed; pinned sandboxed decode and secure admission pending",
+      "notes": "Corrected empty, level scale; workshop-inspired card only."
+    },
+    {
+      "id": "ART-05",
+      "path": "Artwork_Input/number-explorer-thumbnail.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/number-explorer-thumbnail.webp",
+      "source": "a_vibrant_polished_2.5d_cartoon_style_game_thumbn.png",
+      "source_sha256": "4cba37e2c6de96edd91f27e611bd1bd322faa5e9ba8809c43c2f8d6f1c340ae4",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "resize": "center fit to 16:9, Lanczos, opaque RGB",
+      "encoding_quality": 79,
+      "width": 640,
+      "height": 360,
+      "alpha": false,
+      "bytes": 58798,
+      "sha256": "e5e8360217b8e4c4bf7a63fb4219f058aa3e0891c5658a0d856083f4aa3a6af9",
+      "webp_chunks": [
+        "VP8 "
+      ],
+      "target_bytes": 60000,
+      "maximum_bytes": 90000,
+      "status": "owner visual approved; structural and Pillow decode passed; pinned sandboxed decode and secure admission pending",
+      "notes": "Approved illustrative adventurer and discovery gate, not a new playable guide."
+    }
+  ],
+  "existing_artwork_bytes": 2390238,
+  "aggregate_limit_bytes": 3300000,
+  "route_limit_bytes": 1000000,
+  "input_archive_sha256": "c5d8538c4a05fe5440ce3904a72bc5e728921e8d76b5d12b73ada0e39431b7ef"
+}

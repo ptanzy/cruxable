@@ -6,9 +6,11 @@
 | R01 | Quantity and generator foundation | number models, config validation, deterministic tests; related current specs, fixtures and tests | Accepted foundation / applicable upstream capability |
 | R02 | Number Builder | quantity groups, accessible controls, running total, evidence; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R03 | The Factory: Build It Up, The Factory: Break It Down, Make Ten | bounded group assembly/separation, ten-frames, common feedback; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
-| R04 | Number Jump, Balance It, Explorer | number lines, equality, magnitude, sequences; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
+| R04 | Number Jump, Balance It, Number Explorer | number lines, equality, magnitude, sequences; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R05 | Grade-1 review and remediation | skill graph, independent transfer, teacher review; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R06 | Time, money, shapes, measurement and data | math models, reusable visuals, skill packs; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R07 | Later fractions, algebra, geometry and statistics | new domains, graphing/rendering, course mapping; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 
 Before drafting the selected work request, inspect references relevant to its deliverable, actual registry and affected consumers. Require a future compatibility check and scope-appropriate build/reuse evaluation. Module acceptance: Quantity conservation, valid generators, multiple legitimate strategies, keyboard/touch, educator-reviewed scope and transfer.
+
+R04 WU05 consolidated planning: `docs/work_units/CRX-POC-WU05/WORK_REQUEST.md`. Preserve accepted R01–R03.

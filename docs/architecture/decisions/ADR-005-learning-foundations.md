@@ -26,3 +26,6 @@ Add bounded group instances and frame as separate domains; keep Quantity v1 exac
 
 ## WU04 closeout disposition
 Owner accepted the narrow additive domain and activity contracts for engineering POC closeout after the full Windows gate. Manual and educational release checks remain deferred; no broader domain or package rewrite authorized.
+
+## WU05 planning extension
+Owner-approved additive domains and three activity adapters; keep prior mathematical contracts and avoid universal Practice coupling. See WU05 TECHNICAL_SPEC. No executable changes until explicit implementation authorization.

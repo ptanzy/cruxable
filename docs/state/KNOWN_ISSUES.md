@@ -38,3 +38,6 @@ No owner manual gameplay, visual acceptance, Narrator, physical tablet/pen, actu
 Future cross-game visual-polish checkpoint after WU05 creates seven playable POC activities (separate scope/approval): inspect all games and gameplay feedback, refine Factory assembly/separation housings, press/separator/conveyors, Make Ten dedicated lab/frame/dispenser, artwork/animation consistency, guide feedback, spacing/typography and accessibility. Additional asset inventory, hashes, WebP admission, measured resource budgets and regressions must be approved; no additional artwork budget or implementation authorized by closeout.
 
 Official Windows verification and resource closure passed. Historical sandbox limitations remain recorded. No unresolved failed automated gate reported.
+
+## WU05 planning gates
+Approved five exact external assets structurally validated and fully decoded with Pillow; pinned sandboxed decoding still required. Focused source review, official baseline, config/API decisions and explicit authorization pending. WU04 actual commit confirmed; release deferrals remain. No new artwork in live repository.
