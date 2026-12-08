@@ -32,31 +32,37 @@ for (const file of files) {
 console.log(JSON.stringify({ raw, gzip, jsRaw, jsGzip }, null, 2));
 if (jsGzip >= 300000 || raw >= 1000000)
     throw new Error('Shell budget exceeded');
-// Optional WU03 extension: preserve the original fixture-compatible shell gate.
-const activity = Object.entries(manifest).find(([id]) => id.endsWith('/number-builder/NumberBuilder.tsx'));
-if (!activity && fs.existsSync('apps/elementary/src/number-builder/NumberBuilder.tsx')) throw new Error('Missing Number Builder lazy entry');
-if (activity) {
-    const lazy = new Set(), seen = new Set();
-    function walk(id) {
-        if (seen.has(id)) return; seen.add(id);
-        const item = manifest[id]; if (!item) throw new Error(`Missing lazy chunk ${id}`);
-        lazy.add(item.file); for (const dep of item.imports || []) walk(dep);
+// Keep fixture-compatible WU01 and WU03 gates; WU04 additionally checks each actual route closure.
+const routesByEntry={home:'src/HomeHub.tsx',math:'src/MathHub.tsx',numberBuilder:'src/number-builder/NumberBuilder.tsx',factoryBuild:'src/factory-build/FactoryBuild.tsx',factoryBreak:'src/factory-break/FactoryBreak.tsx',makeTen:'src/make-ten/MakeTen.tsx'};
+const wu04=Object.entries(routesByEntry).slice(3).some(([,id])=>fs.existsSync(`apps/elementary/${id}`)||Object.keys(manifest).some(k=>k.endsWith(id)));
+const entryFor=id=>Object.entries(manifest).find(([k])=>k===id||k.endsWith('/'+id));
+const read=f=>{const p=path.resolve(dist,f);if(!p.startsWith(dist+path.sep))throw new Error('Invalid build path');return fs.readFileSync(p);};
+function closure(id){const seen=new Set(),assets=new Set();function walk(key){if(seen.has(key))return;seen.add(key);const c=manifest[key];if(!c)throw new Error(`Missing chunk ${key}`);for(const f of [c.file,...(c.css||[]),...(c.assets||[])])assets.add(f);for(const dep of c.imports||[])walk(dep);}walk(id);return assets;}
+const activity=entryFor(routesByEntry.numberBuilder);
+if(!activity&&(wu04||fs.existsSync('apps/elementary/'+routesByEntry.numberBuilder)))throw new Error('Missing Number Builder lazy entry');
+if(activity){
+    const approved=JSON.parse(fs.readFileSync('docs/work_units/CRX-POC-WU03/ARTWORK_INPUT_MANIFEST.json','utf8'));
+    const added=wu04?JSON.parse(fs.readFileSync('docs/work_units/CRX-POC-WU04/ARTWORK_APPROVAL.json','utf8')):{assets:[],total_bytes:0};
+    const expected=[...approved.assets,...added.assets];
+    const images=[...new Set(Object.values(manifest).flatMap(v=>[v.file,...(v.assets||[])]).filter(v=>v.endsWith('.webp')))];
+    const fileByName=new Map();let all=0;
+    for(const a of expected){const name=path.basename(a.path,'.webp'),matches=images.filter(v=>path.basename(v).startsWith(`${name}-`));if(matches.length!==1||fileByName.has(name))throw new Error(`Missing or ambiguous artwork: ${name}`);const f=matches[0],b=read(f);if(b.length!==a.bytes||createHash('sha256').update(b).digest('hex')!==a.sha256)throw new Error('Artwork integrity mismatch');fileByName.set(name,f);all+=b.length;}
+    if(images.length!==expected.length||new Set(fileByName.values()).size!==expected.length||all!==approved.total_bytes+added.total_bytes||all>(wu04?2600000:2000000)||added.total_bytes>600000)throw new Error('Artwork budget exceeded');
+    if(wu04){if(approved.assets.length!==13||added.assets.length!==4||expected.length!==17)throw new Error('Expected exact 17 artwork records');const emitted=fs.readdirSync(dist,{recursive:true,withFileTypes:true}).filter(e=>e.isFile()&&e.name.endsWith('.webp')).map(e=>path.relative(dist,path.join(e.parentPath??e.path,e.name)).split(path.sep).join('/'));if(emitted.length!==images.length||emitted.some(f=>!images.includes(f)))throw new Error('Undeclared emitted artwork');if([...files].some(f=>f.endsWith('.webp')))throw new Error('Artwork in essential shell');}
+    const size=name=>read(fileByName.get(name)).length;
+    const guideNames=['boy','girl'].flatMap(g=>['presenting','thinking','thumbs-up','celebrating'].map(p=>`${g}-${p}`));
+    const home=['elementary-hub','duo-waving'],math=['mathematics-hub','duo-waving','number-builder-thumbnail',...(wu04?['factory-build-thumbnail','factory-break-thumbnail','make-ten-thumbnail']:[])];
+    const allowed={home,math,numberBuilder:['workshop',...guideNames],factoryBuild:['factory-environment',...guideNames],factoryBreak:['factory-environment',...guideNames],makeTen:guideNames};
+    const jsByRoute={},routeArtworkBytes={};
+    for(const [route,id] of Object.entries(routesByEntry)){
+        if(!wu04&&route!=='numberBuilder')continue;
+        const entry=entryFor(id);if(!entry||!entry[1].isDynamicEntry||files.has(entry[1].file))throw new Error(`Missing or eager lazy entry: ${route}`);
+        const lazy=closure(entry[0]);let gzip=0;for(const f of lazy)if(!files.has(f)&&/\.m?js$/.test(f))gzip+=gzipSync(read(f)).length;
+        if(gzip>=100000)throw new Error(`Lazy activity JS budget exceeded: ${route}`);jsByRoute[route]=gzip;
+        if(wu04){const actual=[...lazy].filter(f=>f.endsWith('.webp'));const wanted=allowed[route].map(n=>fileByName.get(n));if(actual.length!==wanted.length||actual.some(f=>!wanted.includes(f)))throw new Error(`Unexpected route artwork closure: ${route}`);}
     }
-    walk(activity[0]);
-    if (!activity[1].isDynamicEntry || files.has(activity[1].file)) throw new Error('Number Builder must be lazy');
-    let lazyJsGzip = 0;
-    for (const f of lazy) if (!files.has(f) && /\.m?js$/.test(f)) lazyJsGzip += gzipSync(fs.readFileSync(path.join(dist,f))).length;
-    if (lazyJsGzip >= 100000) throw new Error('Lazy activity JS budget exceeded');
-    const approved = JSON.parse(fs.readFileSync('docs/work_units/CRX-POC-WU03/ARTWORK_INPUT_MANIFEST.json','utf8'));
-    const images = Object.values(manifest).flatMap(v => [v.file, ...(v.assets || [])]).filter(v => v.endsWith('.webp'));
-    const unique = [...new Set(images)];
-    const fileFor = name => { const matches = unique.filter(v => path.basename(v).startsWith(`${name}-`));
-        // Prefixes can overlap (e.g. boy-thinking does not overlap boy-presenting); require exact Vite source name plus hash.
-        if (matches.length !== 1) throw new Error(`Missing or ambiguous artwork: ${name}`);
-        return path.join(dist,matches[0]); };
-    const size = name => fs.statSync(fileFor(name)).size;
-    const all = approved.assets.reduce((sum,a) => { const n = size(path.basename(a.path,'.webp')); if (n !== a.bytes || createHash('sha256').update(fs.readFileSync(fileFor(path.basename(a.path,'.webp')))).digest('hex') !== a.sha256) throw new Error('Artwork integrity mismatch'); return sum+n; },0);
-    const routes = { home:size('elementary-hub')+size('duo-waving'), math:size('mathematics-hub')+size('duo-waving')+size('number-builder-thumbnail'), activityBoy:size('workshop')+size('boy-presenting')+size('boy-thinking')+size('boy-thumbs-up')+size('boy-celebrating')+size('girl-celebrating'), activityGirl:size('workshop')+size('girl-presenting')+size('girl-thinking')+size('girl-thumbs-up')+size('girl-celebrating')+size('boy-celebrating') };
-    if (unique.length !== approved.assets.length || all !== approved.total_bytes || all > 2000000 || Object.values(routes).some(n=>n>1000000)) throw new Error('Artwork budget exceeded');
-    console.log(JSON.stringify({lazyJsGzip, artworkBytes:all, routeArtworkBytes:routes},null,2));
+    const sum=names=>names.reduce((n,a)=>n+size(a),0);routeArtworkBytes.home=sum(home);routeArtworkBytes.math=sum(math);
+    for(const g of ['boy','girl']){const other=g==='boy'?'girl':'boy',own=guideNames.filter(n=>n.startsWith(g+'-'));routeArtworkBytes[`activity${g==='boy'?'Boy':'Girl'}`]=sum(['workshop',...own,`${other}-celebrating`]);if(wu04){routeArtworkBytes[`factoryBuild-${g}`]=sum(['factory-environment',...own]);routeArtworkBytes[`factoryBreak-${g}`]=sum(['factory-environment',...own]);routeArtworkBytes[`makeTen-${g}`]=sum(own);}}
+    if(Object.values(routeArtworkBytes).some(n=>n>1000000))throw new Error('Route artwork budget exceeded');
+    console.log(JSON.stringify({lazyJsGzip:jsByRoute.numberBuilder,jsByRoute,artworkBytes:all,routeArtworkBytes},null,2));
 }

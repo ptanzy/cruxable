@@ -25,3 +25,9 @@ See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner accept
 
 ## WU04 planned contract delta (not implemented)
 Separate bounded number-group (1–10) and ten-frame models, validated activity-specific configurations and stable identities; preserve Quantity v1 and composition adapter. New narrow lazy app boundaries, no eager shell imports, no new external dependencies. See WU04 TECHNICAL_SPEC; exact APIs pending focused review.
+
+## WU04 candidate extension
+Public `/number-groups`, `/ten-frame`, `/factory-build`, `/factory-break`, `/make-ten` subpaths complement (not replace) Quantity v1. Trusted adapters register one descriptor and validate strict bounded synthetic configurations. Three new lazy subtrees share only WU04 presentation and pointer helpers; no eager shell imports of activity code or learning foundations. New narrow architecture rules and fixtures; actual dependency graph requires pinned owner tooling. No new dependency or service.
+
+## WU04 owner verification
+The revised narrow boundaries and actual dependency graph + 19 fixtures passed on owner Windows; no new external dependency. See `docs/work_units/CRX-POC-WU04/ACCEPTANCE_REPORT.md`.

@@ -1,5 +1,5 @@
 # ACAD-01 — Mathematics
-Status: WU02 foundation and WU03 Number Builder accepted engineering scope; WU04 R03 planning. Applicability: Pre-K–12. Initial planning slots: 7; estimated delivery packages 6–9 (not time estimates, not full grade coverage).
+Status: WU02 foundation and WU03 Number Builder accepted engineering scope; WU04 R03 engineering closeout; WU05 R04 planned. Applicability: Pre-K–12. Initial planning slots: 7; estimated delivery packages 6–9 (not time estimates, not full grade coverage).
 
 ## Purpose and scope
 Seven distinct first-grade experiences; Number Builder retains tens/fives/ones; Factory groups 1–10 with gradual introduction; five is grouping not place value. Later all-grade math, no fixed numerical schema.
@@ -15,3 +15,5 @@ Quantity conservation, valid generators, multiple legitimate strategies, keyboar
 
 ## Inputs and next step
 Canonical product background: `docs/master/product_v3.1/04_Curriculum_and_Learning_Framework.md`. Read `WORK_UNIT_ROADMAP.md`, `IMPLEMENTATION_REFERENCES.md`, `CONTEXT_MANIFEST.json`, `MODULE_STATE.md`. At activation, research and refine current milestone slice, source selectors, dependency closure and detailed acceptance criteria. Keep unneeded future work as estimates.
+
+WU04 R03 verified engineering POC closeout; R04 WU05 planning next after commit. No full-module or instructional acceptance.

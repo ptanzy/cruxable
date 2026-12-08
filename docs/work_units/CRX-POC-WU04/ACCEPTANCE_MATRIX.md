@@ -36,3 +36,42 @@ All cases PLANNED / NOT RUN. No implementation has begun. Test actual outcomes, 
 
 ## Execution and evidence
 Preflight clean committed planning baseline, `npm ci` if needed, `npx playwright install chromium` if pinned browser absent; stop servers 5175/5176; `npm run verify` (typecheck, tests, architecture, build, budget, licenses, E2E, audit); targeted `npm run test:unit`, `npm run test:tools`, `npm run test:architecture`, `npm run test:e2e` as appropriate. `npm run preview` on 127.0.0.1:5175 for manual cases. Record exact commands, toolchain, environment, seed/case counts, pass/fail/skip, logs, actual device/AT versions, screenshots as external evidence, size and timing results. Official owner Windows gate mandatory; fallback tests not substitutes. Any local dependency/browser restriction recorded explicitly. Do not mark educator/device certification from emulation or code tests. Report acceptance by requirement ID with evidence links. No changes to acceptance until owner decision.
+
+## Revision 2 candidate evidence — supersedes initial PLANNED header, not owner acceptance
+| IDs | Candidate evidence | Disposition |
+|---|---|---|
+| M01–M05, G01–G05 | 55 fallback unit bodies, exhaustive bounded cases; strict standalone new domain/adapter typecheck | Fallback PASS; official Vitest pending |
+| UI01–UI04 | Isolated desktop/emulated touch and narrow pointer/keyboard smoke | Tested cases PASS; complete pinned browser coverage pending |
+| UI05 | Repeated activation, desktop finish/replay; atomic pure transitions; new browser navigation-interruption test | Fallback tested cases PASS; pinned animation/reduced-motion coverage pending |
+| UI06, A01 | Isolated game screenshots, stable guide, extra controls, full desktop progression, responsive smoke | Partial; owner visual review and official keyboard/browser regression pending |
+| A02–A04 | Narrow/reduced-motion smoke only; new computed feedback contrast case | Actual AT, physical device, rendered contrast/zoom manual evidence pending |
+| P01 | 17 exact art hashes and synthetic positive/negative route/budget gate fixture | Fixture PASS; actual production graph, build and closure pending |
+| P02 | No controlled physical input/paint/navigation/decode-memory results | Pending, report measured data or owner explicit POC deferral |
+| P03 | Isolated harness no unexpected requests/errors; no continuous idle loops in new source | Partial; production E2E pending |
+| S01 | Existing structural tests, exact approved artwork hashes and owner preflight decode | Source/preflight PASS; secure candidate admission mandatory |
+| S02 | Source inspection and new fixtures | Pinned dependency graph and fixtures pending |
+| S03 | 111 dependency-independent tooling cases, unchanged lock | Partial; complete integration, installed licensing and current audit pending |
+| R01–R02 | Existing Number Builder/Quantity v1 bytes preserved, 41 prior unit bodies and prior tooling subset passed; existing regression tests retained | Full official regression pending |
+| E01, D01 | No educational release or owner acceptance claimed | Pending |
+See TEST_RESULTS.md for commands and environmental limits. Owner local preview/apply, official full verify, actual gameplay/manual review and explicit acceptance are mandatory. Do not interpret fallback passes as official gate passes.
+
+## Owner official closeout evidence — supersedes candidate pending status
+| IDs | Disposition and evidence |
+|---|---|
+| M01–M05, G01–G05 | Official 55/55 unit tests passed, including exhaustive assembly enumeration (9,763 inventories / 209,155 selections); separation and frame coverage in delivered unit suite. |
+| UI01–UI05 | Official desktop/tablet E2E cases passed; manual gameplay review deferred, not passed. |
+| UI06 | Hub/navigation/guide/feedback automated smoke passed; owner visual review and polish deferred. |
+| A01 | Automated keyboard alternatives and progression cases passed; full manual keyboard-only review deferred. |
+| A02 | Actual AT review deferred, not passed. |
+| A03–A04 | Automated contrast/reflow/reduced-motion smoke passed; full contrast/focus, real zoom, physical device and manual reduced-motion checks deferred. |
+| P01 | Actual build, graph, exact art inventory and all route budgets passed. |
+| P02 | Production byte counts and browser harness measurements recorded; controlled target-device input-to-paint, warm navigation, idle/decode measurements deferred. |
+| P03 | Automated navigation/cleanup/request smoke passed; controlled idle performance remains unmeasured. |
+| S01 | Exact four preflight decoder passes, normal secure preview/apply and official tooling suite passed. |
+| S02 | Actual graph + 19 fixtures passed. |
+| S03 | 126/126 tooling, licensing 143 external packages and audit zero reported vulnerabilities. |
+| R01–R02 | Official prior tests retained and passed in 238 aggregate tests/fixtures; Number Builder and Quantity v1 source unchanged. |
+| E01 | Educator/learner review deferred until before instructional release. |
+| D01 | Owner-directed engineering POC closeout with explicit deferrals; separate owner Git commit pending. No known failed functional/accessibility gate may be waived. |
+
+No owner manual gameplay, visual acceptance, Narrator, physical tablet/pen, actual 200% zoom, full rendered contrast/focus/palette review, or controlled low-end input-to-paint/warm navigation/decode-memory measurements were supplied for WU04. Owner explicitly elected to continue the functional work-unit sequence and defer comprehensive gameplay/visual refinement until later; engineering-only closeout records those checks as deferred. Complete manual interaction/accessibility/device verification and educator review before learner-facing instructional release; no known functional or accessibility defect may be waived as cosmetic. Reopen WU04 if defects emerge. No WCAG, offline install, educational efficacy or pilot-readiness claim.

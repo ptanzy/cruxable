@@ -6,6 +6,9 @@ import { copy } from './strings';
 const HomeHub = lazy(() => import('./HomeHub'));
 const MathHub = lazy(() => import('./MathHub'));
 const NumberBuilder = lazy(() => import('./number-builder/NumberBuilder'));
+const FactoryBuild = lazy(() => import('./factory-build/FactoryBuild'));
+const FactoryBreak = lazy(() => import('./factory-break/FactoryBreak'));
+const MakeTen = lazy(() => import('./make-ten/MakeTen'));
 class RouteBoundary extends Component<{children: ReactNode},{failed:boolean}> {
     state={failed:false};
     static getDerivedStateFromError(){return {failed:true};}
@@ -16,7 +19,7 @@ export function App() {
     const heading = useRef<HTMLHeadingElement>(null);
     const previousHash = useRef(hash);
     const route = resolveRoute(hash);
-    const title = route==='home'?copy.welcome:route==='math'?copy.mathTitle:route==='number-builder'?'Number Builder':copy.unknown;
+    const title = route==='home'?copy.welcome:route==='math'?copy.mathTitle:route==='number-builder'?'Number Builder':route==='factory-build'?'The Factory: Build It Up':route==='factory-break'?'The Factory: Break It Down':route==='make-ten'?'Make Ten':copy.unknown;
     useEffect(() => {
         const onChange = () => setHash(window.location.hash);
         window.addEventListener('hashchange', onChange);
@@ -32,6 +35,6 @@ export function App() {
     <header className="header"><div className="header-inner"><div className="identity"><span aria-hidden="true" className="brand-mark">C</span><div><strong>{copy.brand}</strong><span>{copy.tagline}</span></div></div>
     <nav aria-label="Main navigation"><a href="#/" aria-current={route==='home'?'page':undefined}>{copy.home}</a><a href="#/math" aria-current={route==='math'?'page':undefined}>{copy.math}</a></nav></div></header>
     <main id="main-content" tabIndex={-1} className={`main route-${route}`}><p className="eyebrow">{copy.product} · First grade · Engineering POC</p><h1 ref={heading} tabIndex={-1}>{title}</h1>
-    <RouteBoundary key={route}><Suspense fallback={<p role="status">Loading learning space…</p>}>{route==='home'?<HomeHub/>:route==='math'?<MathHub/>:route==='number-builder'?<NumberBuilder/>:<Panel><p>{copy.unknownBody}</p><ActionLink href="#/">{copy.back}</ActionLink></Panel>}</Suspense></RouteBoundary></main>
+    <RouteBoundary key={route}><Suspense fallback={<p role="status">Loading learning space…</p>}>{route==='home'?<HomeHub/>:route==='math'?<MathHub/>:route==='number-builder'?<NumberBuilder/>:route==='factory-build'?<FactoryBuild/>:route==='factory-break'?<FactoryBreak/>:route==='make-ten'?<MakeTen/>:<Panel><p>{copy.unknownBody}</p><ActionLink href="#/">{copy.back}</ActionLink></Panel>}</Suspense></RouteBoundary></main>
     <footer className="footer">{copy.brand} · {copy.tagline} · Synthetic practice, not yet approved for instructional release.</footer></>;
 }

@@ -2,7 +2,7 @@ import { fail, id, integer, keys, ok, record } from '../result';
 import type { Result } from '../result';
 import type { KindDescriptor, Registry } from '../runtime/index';
 import { plainJson } from './json';
-export { createSkillCatalog, skills } from './skills';
+export { createSkillCatalog, skills, factorySkills } from './skills';
 export type { Skill } from './skills';
 export { plainJson } from './json';
 /** Shared fixture envelope; kind-specific config and text/locale policy are injected. */

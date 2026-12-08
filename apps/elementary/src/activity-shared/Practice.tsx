@@ -1,0 +1,46 @@
+import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+import type { Activity, Result } from '@cruxable/learning-foundations/runtime';
+import type { State, Action, Problem } from '@cruxable/learning-foundations/factory-build';
+import { guides } from './art';
+import { Counter, Piece } from './pieces';
+import { usePointer } from './pointer';
+import type { DragItem, PointerControls } from './pointer';
+import './practice.css';
+export type Game=Activity<State,Action,Readonly<{completed:number;count:number}>>;
+export type BoardProps={state:State;problem:Problem;send:(a:Action)=>void;pointer:PointerControls;active:boolean};
+export const randomSeed=()=>Math.floor(Math.random()*0x100000000)>>>0;
+export function started(r:Result<Game>):Game{if(!r.ok)throw Error(r.error.code);const s=r.value.dispatch({type:'start'});if(!s.ok)throw Error(s.error.code);return s.value;}
+export function highlight(pointer:PointerControls,to:string){return pointer.preview?.item.to===to?` w4-ready${pointer.preview.over?' w4-over':''}`:'';}
+export function Extras({children}:{children:ReactNode}){return <details className="w4-extra"><summary>Extra controls</summary><div className="w4-extra-body">{children}</div></details>;}
+export function Actions({state,send,activate,disabled=false}:{state:State;send:(a:Action)=>void;activate?:string;disabled?:boolean}){return <div className="w4-actions"><button disabled={!state.history.length} onClick={()=>send({type:'undo'})}>Undo</button><button onClick={()=>send({type:'reset'})}>Reset</button><button onClick={()=>send({type:'hint'})}>Hint</button>{activate&&<button className="w4-primary" disabled={disabled} onClick={()=>send({type:'check'})}>{activate}</button>}</div>;}
+export default function Practice({create,render,extra,background}:{create:(seed:number)=>Game;render:(props:BoardProps)=>ReactNode;extra:(props:BoardProps)=>ReactNode;background?:string}){
+    const [view,setView]=useState(()=>({game:create(randomSeed()),notice:''})),[guide,setGuide]=useState<'boy'|'girl'>(()=>Math.random()<.5?'boy':'girl');
+    const s=view.game.snapshot.state,p=s.problems[s.index]!;const active=s.phase==='playing';
+    const focusNext=useRef<string|null>(null);const heading=useRef<HTMLHeadingElement>(null),result=useRef<HTMLHeadingElement>(null),prev=useRef(`${s.index}:${s.phase}`);
+    // Functional updater ensures rapid repeated events observe committed state.
+    function send(a:Action){setView(old=>{const r=old.game.dispatch({type:'action',action:a});if(!r.ok)return {...old,notice:r.error.code==='INVALID_MOVE'?'That piece does not fit here. Try removing a piece.':r.error.code==='INVALID_BOUNDARY'?'Choose a space between the blocks.':'That move is not available.'};const next=r.value;if(next.snapshot.state.phase==='finished'){const done=next.dispatch({type:'complete'});return {game:done.ok?done.value:next,notice:''};}return {game:next,notice:''};});}
+    function tap(item:DragItem,keyboard=false){if(item.kind==='group'){if(keyboard)focusNext.current=`group-${item.id}`;send({type:item.from==='supply'?'load':'unload',id:item.id});}else if(item.kind==='original'){if(keyboard)focusNext.current='separator';send({type:'load-original'});}else if(item.kind==='counter'){if(item.from==='frame')send({type:'empty',id:item.id});else if(s.board.kind==='make-ten'){const cell=s.board.frame.cells.indexOf(false);if(cell>=0)send({type:'fill',id:cell});}}else if(item.kind==='cell')send({type:'fill',id:item.id});else if(item.kind==='separator'&&s.board.kind==='factory-break'&&s.board.boundary===null)send({type:'boundary',id:1});}
+    function drop(item:DragItem,node:HTMLElement,x:number){
+        if(item.kind==='group'||item.kind==='original'){tap(item);return;}
+        if(item.kind==='counter'){if(item.from==='frame')tap(item);else send({type:'fill',id:Number(node.dataset.cell)});return;}
+        if(item.kind==='separator'&&p.kind==='factory-break'){const r=node.getBoundingClientRect();const i=Math.round((x-r.left)/r.width*p.target);if(i>0&&i<p.target)send({type:'boundary',id:i});}
+    }
+    const pointer=usePointer(active,p.id,drop,tap);
+    useEffect(()=>{const next=`${s.index}:${s.phase}`;if(prev.current!==next){(active?heading:result).current?.focus();prev.current=next;}},[s.index,s.phase,active]);
+    useEffect(()=>{if(focusNext.current){document.querySelector<HTMLElement>(`[data-w4-focus="${focusNext.current}"]`)?.focus();focusNext.current=null;}},[view]);
+    const pose=s.phase==='finished'?'celebrating':s.phase==='success'?'thumbs-up':s.observation.assisted||s.phase==='retry'?'thinking':'presenting';
+    const props:BoardProps={state:s,problem:p,send,pointer,active};
+    const instruction=p.kind==='factory-build'?`Make a piece of ${p.target}!`:p.kind==='factory-break'?`Make a ${p.pair[0]} and a ${p.pair[1]}!`:'How many more to make 10?';
+    return <div className={`w4-scene ${background?'w4-factory':'w4-lab'}`} style={background?{backgroundImage:`url(${background})`}:undefined}>
+        <div className="w4-top"><a href="#/math">← Mathematics</a><span>Challenge {Math.min(s.index+1,s.config.count)} of {s.config.count} · {s.completed} complete</span><progress aria-label="Challenges completed" value={s.completed} max={s.config.count}/></div>
+        {s.phase==='finished'?<section className="w4-success"><h2 ref={result} tabIndex={-1}>LET’S GO! {s.message}</h2><img className="w4-celebrate" src={guides[guide].celebrating} alt=""/><div className="w4-actions"><button className="w4-primary" onClick={()=>{setView({game:create(randomSeed()),notice:''});setGuide(Math.random()<.5?'boy':'girl');}}>Play again</button><a href="#/math">Choose another activity</a></div></section>:<>
+        <header className="w4-order"><div><h2 ref={heading} tabIndex={-1}>{instruction}</h2><p>{p.kind==='factory-build'?'Put smaller pieces together.':p.kind==='factory-break'?'Choose where to separate the piece.':'Fill the empty spaces.'}</p></div>{p.kind==='factory-build'?<Piece value={p.target}/>:p.kind==='factory-break'?<span className="w4-order-pieces"><Piece value={p.pair[0]}/><Piece value={p.pair[1]}/></span>:<strong className="w4-target">10</strong>}</header>
+        <div className="w4-layout"><aside className="w4-guide" data-guide={guide} data-testid="w4-guide"><div className="w4-speech"><strong>{s.phase==='success'?'SKILL MAXXING!':s.index===0&&!s.history.length&&!s.observation.checks?'LET’S GET INTO IT!':'KEEP ON COOKING!'}</strong><p>{s.message}</p></div><img src={guides[guide][pose]} alt=""/></aside>
+        <section className="w4-play" aria-label="Playing area">{render(props)}<p className="w4-live" role="status" aria-live="polite">{view.notice||s.message}</p>
+        {s.phase==='success'?<section className="w4-success"><h2 ref={result} tabIndex={-1}>{s.message}</h2><button className="w4-primary" onClick={()=>send({type:'next'})}>{s.completed===s.config.count?'Finish activity':'Next challenge'}</button></section>:s.phase==='retry'?<section className="w4-success"><h2 ref={result} tabIndex={-1}>Try another separation</h2><button onClick={()=>send({type:'retry'})}>Try again</button></section>:null}</section></div>
+        {active&&<Extras key={p.id}>{extra(props)}</Extras>}</>}
+        {pointer.preview&&<div className="w4-drag" data-testid="w4-drag-preview" aria-hidden="true" style={{left:pointer.preview.x,top:pointer.preview.y}}>{pointer.preview.item.kind==='counter'?<Counter/>:pointer.preview.item.kind==='separator'?<span className="w4-handle">↔</span>:<Piece value={pointer.preview.item.value}/>}</div>}
+        <p className="w4-note">Engineering POC · Synthetic practice · No saved learning records.</p>
+    </div>;
+}

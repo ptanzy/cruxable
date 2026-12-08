@@ -21,3 +21,8 @@ WU02 acceptance commit is confirmed. WU03 revision 1 is approved; checkpoint A t
 See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.
 
 WU03 acceptance commit: `e1ed856a7e522e6f94cc0739eb7bc0f1627fd2f3`. WU04 planning: `docs/work_units/CRX-POC-WU04/WORK_REQUEST.md`; follow FOCUSED_CONTEXT after planning approval/commit. No gameplay or artwork installation authorized by planning alone.
+
+WU04 revision 2 candidate (owner authorized after planning commit and local preflight): direct Mathematics cards for `/#/math/factory-build`, `/#/math/factory-break`, `/#/math/make-ten`. Five explicit challenges by default; no saved records; optional controls. Existing Number Builder is retained unchanged. See WU04 IMPLEMENTATION_REPORT and TEST_RESULTS. Official owner `npm run verify` passed; manual review deferred as recorded below.
+
+## WU04 closeout
+Owner-directed engineering POC closeout (2026-12-07); official local verification passed. Manual gameplay, additional artwork/visual refinement and manual accessibility/device checks are explicitly deferred, not passed. Educational and release gates remain open. Final acceptance commit must be recorded from actual Git; WU05 planning only after that commit. Four playable math activities; WU05 plans the final three. See `docs/work_units/CRX-POC-WU04/ACCEPTANCE_REPORT.md`.

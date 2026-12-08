@@ -56,4 +56,7 @@ test('subject navigation by touch on tablet and pointer on desktop', async ({ pa
     // WU03 replaces the previously unavailable mathematics preview with a playable route.
     await expect(page.getByRole('link', { name: 'Play Number Builder' })).toBeVisible();
     await expect(page.getByText('More learning activities are planned but not available yet.')).toBeVisible();
+    await expect(page.getByRole('link', {name:'Play The Factory: Build It Up'})).toBeVisible();
+    await expect(page.getByRole('link', {name:'Play The Factory: Break It Down'})).toBeVisible();
+    await expect(page.getByRole('link', {name:'Play Make Ten'})).toBeVisible();
 });

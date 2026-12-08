@@ -8,6 +8,11 @@ export const skills: readonly Skill[] = Object.freeze([
     Object.freeze({ ...common, id: 'math.number.group-five', label: 'Group by five', description: 'Use groups of five as a counting strategy.', mapping: 'Supporting strategy; no standalone standard claimed' }),
     Object.freeze({ ...common, id: 'math.number.place-value', label: 'Tens and ones', description: 'Distinguish tens and ones in decimal representation.', mapping: 'Tentative NR.1.3' })
 ]);
+/** WU04 extensions; the composition-v1 catalogue remains exact. */
+export const factorySkills: readonly Skill[] = Object.freeze([
+    Object.freeze({ ...common, id: 'math.number.decompose', label: 'Decompose numbers', description: 'Separate a group into smaller groups.', mapping: 'Provisional synthetic practice' }),
+    Object.freeze({ ...common, id: 'math.number.make-ten', label: 'Make ten', description: 'Find the complement to ten.', mapping: 'Provisional synthetic practice' })
+]);
 export function createSkillCatalog(entries: readonly Skill[]): Result<Readonly<{ has(skillId: string): boolean }>> {
     const ids = new Set<string>();
     for (const entry of entries) {

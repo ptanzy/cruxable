@@ -30,3 +30,9 @@ Number Builder denominations/layout/gameplay change; new 100s or products over 1
 
 ## Delivery scope
 Logical code scope: existing `packages/learning-foundations/` and `apps/elementary/` narrowly affected modules; approved four artwork paths; affected architecture/budget scripts, tests, configs and living docs. Resolve exact files after focused source review; changes outside scope require separate approval. Preserve old 13 artwork hashes and external lock entries. Use existing v1 applicator, clean Git, explicit independent owner scope, no silent overwrite/delete or automatic commit. Planning-only revision 1 here; future implementation delivery uses distinct revision 2 or later against committed planning baseline. Test reports must distinguish actual execution, fallback, and pending. Do not ship source originals or transport ZIPs in repo.
+
+## Revision 2 execution record
+Planning r01 committed at `3c961c2452ef799b3ae28359e7b261b329fa0e26`. Owner approved proposed API, skill, difficulty, replay decisions, reported official baseline and exact candidate decoder passes, and explicitly authorized complete implementation. This supersedes planning-only status statements; specifications remain binding. Revision 2 is implementation candidate only, not accepted; see IMPLEMENTATION_REPORT, TEST_RESULTS and acceptance evidence below.
+
+## Final engineering POC disposition
+Owner-directed engineering POC closeout (2026-12-07); official local verification passed. Manual gameplay, additional artwork/visual refinement and manual accessibility/device checks are explicitly deferred, not passed. Educational and release gates remain open. Final acceptance commit must be recorded from actual Git; WU05 planning only after that commit. See ACCEPTANCE_REPORT.md, TEST_RESULTS.md and the final evidence table in ACCEPTANCE_MATRIX.md. No WU05 implementation authorized.

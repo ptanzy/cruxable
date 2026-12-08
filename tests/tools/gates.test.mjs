@@ -28,3 +28,22 @@ test('WU03 budget requires lazy entry and exact emitted artwork, rejects missing
     write(root,dist+files[0],Buffer.alloc(b.length));assert.notEqual(run(root,'check-budget.mjs').status,0);write(root,dist+files[0],b);
     manifest[id].isDynamicEntry=false;put();assert.notEqual(run(root,'check-budget.mjs').status,0);delete manifest[id];put();assert.notEqual(run(root,'check-budget.mjs').status,0);
 });
+
+test('WU04 exact route closures, transitive lazy chunks, approved 17 assets, fail closed on additions and wrong routes',t=>{
+    const root=temp(t),dist='apps/elementary/dist/',b=Buffer.from('synthetic WU04 byte inventory');const hash=createHash('sha256').update(b).digest('hex');
+    const guides=['boy','girl'].flatMap(g=>['presenting','thinking','thumbs-up','celebrating'].map(p=>`${g}-${p}`));const old=['elementary-hub','mathematics-hub','duo-waving','workshop','number-builder-thumbnail',...guides],added=['factory-environment','factory-build-thumbnail','factory-break-thumbnail','make-ten-thumbnail'];
+    const art=n=>`assets/${n}-fixture.webp`,list=names=>names.map(art),inventory=names=>({total_bytes:b.length*names.length,assets:names.map(n=>({path:`Artwork_Input/${n}.webp`,bytes:b.length,sha256:hash}))});
+    for(const n of [...old,...added])write(root,dist+art(n),b);
+    write(root,'docs/work_units/CRX-POC-WU03/ARTWORK_INPUT_MANIFEST.json',JSON.stringify(inventory(old)));write(root,'docs/work_units/CRX-POC-WU04/ARTWORK_APPROVAL.json',JSON.stringify(inventory(added)));
+    const entries={home:'src/HomeHub.tsx',math:'src/MathHub.tsx',numberBuilder:'src/number-builder/NumberBuilder.tsx',factoryBuild:'src/factory-build/FactoryBuild.tsx',factoryBreak:'src/factory-break/FactoryBreak.tsx',makeTen:'src/make-ten/MakeTen.tsx'};
+    const manifest={'index.html':{file:'assets/main.js',isEntry:true},'_guides.js':{file:'assets/guides.js',assets:list(guides)},'_factory.js':{file:'assets/factory.js',assets:list(['factory-environment']),imports:['_guides.js']}};
+    const routeArts={home:['elementary-hub','duo-waving'],math:['mathematics-hub','duo-waving','number-builder-thumbnail',...added.slice(1)],numberBuilder:['workshop'],factoryBuild:[],factoryBreak:[],makeTen:[]};
+    for(const [name,id] of Object.entries(entries)){manifest[id]={file:`assets/${name}.js`,isDynamicEntry:true,assets:list(routeArts[name]),imports:name==='numberBuilder'||name==='makeTen'?['_guides.js']:name.startsWith('factory')?['_factory.js']:[]};write(root,`apps/elementary/${id}`,'export {};');}
+    for(const v of Object.values(manifest))write(root,dist+v.file,'export {};');write(root,dist+'index.html','<html>');const put=()=>write(root,dist+'.vite/manifest.json',JSON.stringify(manifest));put();assert.equal(run(root,'check-budget.mjs').status,0);
+    const changed=dist+art('factory-environment');write(root,changed,Buffer.alloc(b.length));assert.notEqual(run(root,'check-budget.mjs').status,0);write(root,changed,b);
+    write(root,dist+art('rogue'),b);assert.notEqual(run(root,'check-budget.mjs').status,0);fs.unlinkSync(path.join(root,dist+art('rogue')));
+    manifest[entries.makeTen].assets.push(art('factory-environment'));put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[entries.makeTen].assets.pop();put();
+    manifest['index.html'].imports=['_factory.js'];put();assert.notEqual(run(root,'check-budget.mjs').status,0);delete manifest['index.html'].imports;
+    const lazyFile=dist+'assets/guides.js';let seed=1;const large=Buffer.alloc(250000);for(let i=0;i<large.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;large[i]=seed>>>24;}write(root,lazyFile,large);put();assert.notEqual(run(root,'check-budget.mjs').status,0);write(root,lazyFile,'export {};');
+    delete manifest[entries.factoryBreak];put();assert.notEqual(run(root,'check-budget.mjs').status,0);
+});

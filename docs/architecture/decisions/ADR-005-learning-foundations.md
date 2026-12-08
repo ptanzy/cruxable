@@ -20,3 +20,9 @@ See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner accept
 
 ## WU04 proposed extension (planning only)
 Owner-approved design preserves Quantity v1 and introduces separate bounded number groups and ten-frame domains, trusted validated configuration and narrow lazy activity boundaries. No change to accepted implementation until explicit authorization. Exact public APIs and dependency graph delta to be recorded following focused source review. See WU04 TECHNICAL_SPEC.
+
+## WU04 candidate implementation decision
+Add bounded group instances and frame as separate domains; keep Quantity v1 exact. New trusted adapters share checked lifecycle and content envelopes; factorySkills is an additive catalogue, retaining the composition-v1 catalogue unchanged. WU04 presentation is deliberately separate from accepted Number Builder. Default progressive first five examples are stable; same config/seed reproduces IDs and content, ordinary replay chooses a fresh seed; later seeded selections may vary. Existing architectural restrictions retained and extended narrowly. See WU04 reports for candidate evidence and owner verification requirements.
+
+## WU04 closeout disposition
+Owner accepted the narrow additive domain and activity contracts for engineering POC closeout after the full Windows gate. Manual and educational release checks remain deferred; no broader domain or package rewrite authorized.

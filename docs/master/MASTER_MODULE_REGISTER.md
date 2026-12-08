@@ -11,7 +11,7 @@
 | CORE-09 | [Accessibility, Localization, Performance and Operations](../modules/CORE-09/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | WU01 accepted (applicable slots) |
 | LEARN-01 | [Curriculum and Standards Framework](../modules/LEARN-01/MODULE_PLAN.md) | 3 | 2–5 | CORE-04 | WU02 accepted (partial scope) |
 | LEARN-02 | [Learning Intelligence and Analytics](../modules/LEARN-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, CORE-05, LEARN-01 | Planned |
-| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU03 accepted (R02 partial); WU04 planning R03 |
+| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU03 accepted (R02 partial); WU04 R03 engineering closeout |
 | ACAD-02 | [English and Literacy](../modules/ACAD-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-03 | [Science](../modules/ACAD-03/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-04 | [History and Social Studies](../modules/ACAD-04/MODULE_PLAN.md) | 5 | 4–7 | CORE-03, CORE-04, LEARN-01 | Planned |
@@ -39,7 +39,9 @@
 
 See `MASTER_DEPENDENCY_MAP.md` and `MASTER_ROADMAP.md`. No detailed future WUs have been created. Module directories contain plans, research, broad roadmap, context manifest and state only.
 
-## Number-sense activity direction (owner-approved WU04 planning; implementation not authorized)
+## Number-sense activity direction (owner-approved WU04 implementation; engineering closeout)
 Number Builder: construct a requested number from ones, fives and tens; one active tray, direct add/remove, explicit check and optional alternative composition. The Factory: Break It Down: focused decomposition. The Factory: Build It Up: focused composition/grouping. Make Ten: ten-frame complements. Number Master: future combined practice after foundational concepts. Preserve the existing checked exchange and two-pile engine for future activities. WU04 replaces the original monolithic Factory slot with two games; seven-game POC. Number Builder and WU05 scope preserved.
 
 See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.
+
+WU04 R03 engineering scope accepted for POC closeout; owner commit pending. Applies to ACAD-01 R03 and narrow CORE-01/03/04/09 and LEARN-01 extensions only. No entire module accepted.

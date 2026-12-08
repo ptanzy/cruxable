@@ -35,6 +35,10 @@ const fixtures = [
     { name: 'foundation-public', files: { 'packages/other/a.js': "import '../learning-foundations/src/domain/private.js';", 'packages/learning-foundations/src/domain/private.js': 'export {};' } },
     { name: 'no-eager-wu02-shell', files: { 'apps/a/a.js': "import '../../packages/learning-foundations/src/domain/index.js';", 'packages/learning-foundations/src/domain/index.js': 'export {};' } },
     { name: 'number-builder-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './number-builder/a.js';", 'apps/elementary/src/number-builder/a.js': 'export {};' } },
+    { name: 'wu04-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './factory-build/a.js';", 'apps/elementary/src/factory-build/a.js': 'export {};' } },
+    { name: 'wu04-shared-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './activity-shared/a.js';", 'apps/elementary/src/activity-shared/a.js': 'export {};' } },
+    { name: 'positive', files: { 'apps/elementary/src/a.js': "export const load=()=>import('./factory-build/a.js');", 'apps/elementary/src/factory-build/a.js': "import '../activity-shared/a.js';", 'apps/elementary/src/activity-shared/a.js': 'export {};' } },
+    { name: 'foundation-public', files: { 'apps/elementary/src/factory-build/a.js': "import '../../../../packages/learning-foundations/src/adapter/factory-practice.js';", 'packages/learning-foundations/src/adapter/factory-practice.js': 'export {};' } },
     { name: 'no-tools-in-client', files: { 'apps/a/src/a.js': "import '../../../tools/context/a.js';", 'tools/context/a.js': 'export {};' } }
 ];
 for (const f of fixtures) {

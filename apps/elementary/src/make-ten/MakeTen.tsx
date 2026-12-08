@@ -1,0 +1,12 @@
+import { createMakeTen, defaultMakeTenConfig, makeTenDefinition } from '@cruxable/learning-foundations/make-ten';
+import { frameTotal } from '@cruxable/learning-foundations/ten-frame';
+import Practice,{Actions,highlight,started} from '../activity-shared/Practice';
+import type { BoardProps } from '../activity-shared/Practice';
+import { Counter } from '../activity-shared/pieces';
+function Board({state:s,send,pointer,active}:BoardProps){
+    if(s.board.kind!=='make-ten')throw Error('Wrong activity');const f=s.board.frame,total=frameTotal(f);
+    return <><section className={`w4-frame ${active?'':'complete'}`} aria-label="Ten-frame"><div className="w4-chamber-title"><h3>Your ten-frame</h3><strong>{total} / 10</strong></div><div className="w4-cells">{f.cells.map((filled,i)=>i<f.given?<div className="w4-cell fixed" key={i} aria-label={`Cell ${i+1}, given counter`} role="img"><Counter given/></div>:filled?<button className="w4-cell" key={i} aria-label={`Remove counter from cell ${i+1}`} disabled={!active} {...pointer.handlers({kind:'counter',id:i,value:1,from:'frame',to:'counter-supply'})}><Counter/></button>:<button className={`w4-cell empty${highlight(pointer,'cell')}`} key={i} aria-label={`Add counter to cell ${i+1}`} data-w4-drop="cell" data-cell={i} disabled={!active} {...pointer.handlers({kind:'cell',id:i,value:1,from:'empty',to:'none'})}><span aria-hidden="true">+</span></button>)}</div><p className="w4-equation">{f.given} + {total-f.given} = {total}</p></section>
+    {active&&<><section className={`w4-supply${highlight(pointer,'counter-supply')}`} data-w4-drop="counter-supply" aria-label="Counter supply"><button className="w4-manip" aria-label="Choose a counter" {...pointer.handlers({kind:'counter',id:0,value:1,from:'supply',to:'cell'})}><Counter/></button><p>Drag a counter or tap an empty cell.</p></section><Actions state={s} send={send} activate="Check my answer"/></>}</>;
+}
+function Extra({state:s,send}:BoardProps){if(s.board.kind!=='make-ten')return null;const f=s.board.frame,first=f.cells.indexOf(false),last=f.cells.lastIndexOf(true);return <div className="w4-actions"><button disabled={first<0} onClick={()=>send({type:'fill',id:first})}>Add counter</button><button disabled={last<f.given} onClick={()=>send({type:'empty',id:last})}>Remove counter</button></div>;}
+export default function MakeTen(){return <Practice create={seed=>started(createMakeTen(makeTenDefinition(defaultMakeTenConfig(seed))))} render={props=><Board {...props}/>} extra={props=><Extra {...props}/>}/>;}

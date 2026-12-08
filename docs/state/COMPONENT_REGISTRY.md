@@ -38,3 +38,16 @@ Exact WebPs and provenance in WU03 artwork manifest. Full local automated gate a
 WU03 B delivery r02: NumberBuilder.tsx uses a single tray, transient pointer capture/preview, and collapsed Extra controls. session.ts restricts the basic activity to left-pile add/remove/undo/reset; the reusable two-pile adapter and quantity engine remain intact. Revised E2E tests cover actual pointer and emulated touch drags, cancellation, optional controls and exact totals.
 
 See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.
+
+## WU04 revision 2 — engineering POC closeout
+| Owner | Path / interface | Responsibility |
+|---|---|---|
+| ACAD-01 | `packages/learning-foundations/src/domain/{number-groups,ten-frame}.ts` | Pure bounded group/assembly/split/frame operations |
+| ACAD-01 / CORE-03 | `/factory-build`, `/factory-break`, `/make-ten`; private `adapter/factory-practice.ts` | Strict content configs, seeded problems, checked transitions, history and observations |
+| LEARN-01 | `factorySkills` via `/content` | Additive provisional skill catalogue, original v1 intact |
+| CORE-01 / ACAD-01 | `apps/elementary/src/activity-shared/` and three separate activity directories | Native direct interaction, guide, pieces, machines, accessible alternatives, CSS animation |
+| CORE-01 | App/routes/MathHub | Three new lazy routes and cards |
+| CORE-09 | Architecture and budget gates | Narrow imports; exact union of 17 art assets and transitive lazy resource budget |
+See WU04 TEST_RESULTS and ACCEPTANCE_REPORT; pinned local verification passed.
+
+WU04 engineering POC closeout: actual local graph/build/browser gates passed; these candidate components now have verified engineering evidence. Manual/release checks remain deferred. See `docs/work_units/CRX-POC-WU04/ACCEPTANCE_REPORT.md`.

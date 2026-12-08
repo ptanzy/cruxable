@@ -15,3 +15,6 @@ The accepted A artwork admission policy is unchanged. Lazy activity uses compati
 B delivery r02 refinement: activity UI uses a single tray and transient native pointer capture for mouse/touch; no external drag library. The session boundary limits basic Number Builder to add/remove on the left pile and undo/reset. The existing two-pile adapter and checked domain exchanges remain reusable by other focused games. Optional accessible controls remain native, separate from the primary play surface.
 
 See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.
+
+## WU04 accepted engineering scope (commit pending)
+Three additional lazy mathematics routes, separate bounded number-group and ten-frame domains, five new public foundation subpaths (`/number-groups`, `/ten-frame`, `/factory-build`, `/factory-break`, `/make-ten`), shared WU04 native pointer/presentation helpers and narrow architecture and exact-art gates. Quantity v1 and Number Builder source unchanged; no external dependency or service. Actual owner graph and 19 fixtures passed; 17 approved images and transitive per-route budgets passed. `docs/work_units/CRX-POC-WU04/ACCEPTANCE_REPORT.md` governs acceptance and deferred release checks.
