@@ -6,12 +6,12 @@
 | CORE-01 | [Platform Foundation and Shared UI](../modules/CORE-01/MODULE_PLAN.md) | 4 | 3–6 | — | WU01 accepted (applicable slots) |
 | CORE-03 | [Activity and Interaction Runtime](../modules/CORE-03/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | WU02 accepted (partial scope) |
 | CORE-04 | [Content Packages and Configuration](../modules/CORE-04/MODULE_PLAN.md) | 4 | 3–6 | CORE-01, CORE-03 | WU02 accepted (partial scope) |
-| CORE-05 | [Profiles, Persistence and Offline Sync](../modules/CORE-05/MODULE_PLAN.md) | 5 | 4–7 | CORE-01 | Planned |
-| CORE-08 | [Security, Identity and Authorization](../modules/CORE-08/MODULE_PLAN.md) | 4 | 3–6 | CORE-01, CORE-05 | Planned |
+| CORE-05 | [Profiles, Persistence and Offline Sync](../modules/CORE-05/MODULE_PLAN.md) | 5 | 4–7 | CORE-01 | WU06 planning R01–02 partial |
+| CORE-08 | [Security, Identity and Authorization](../modules/CORE-08/MODULE_PLAN.md) | 4 | 3–6 | CORE-01, CORE-05 | WU06 limited identity planning; no production authorization |
 | CORE-09 | [Accessibility, Localization, Performance and Operations](../modules/CORE-09/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | WU01 accepted (applicable slots) |
 | LEARN-01 | [Curriculum and Standards Framework](../modules/LEARN-01/MODULE_PLAN.md) | 3 | 2–5 | CORE-04 | WU02 accepted (partial scope) |
-| LEARN-02 | [Learning Intelligence and Analytics](../modules/LEARN-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, CORE-05, LEARN-01 | Planned |
-| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU03 accepted (R02 partial); WU04 R03 accepted engineering POC; WU05 R04 engineering POC accepted (commit pending) |
+| LEARN-02 | [Learning Intelligence and Analytics](../modules/LEARN-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, CORE-05, LEARN-01 | WU06 R01 planning, not mastery |
+| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU03 accepted (R02 partial); WU04 R03 accepted engineering POC; WU05 R04 engineering POC accepted (commit confirmed) |
 | ACAD-02 | [English and Literacy](../modules/ACAD-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-03 | [Science](../modules/ACAD-03/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-04 | [History and Social Studies](../modules/ACAD-04/MODULE_PLAN.md) | 5 | 4–7 | CORE-03, CORE-04, LEARN-01 | Planned |
@@ -48,4 +48,7 @@ WU04 R03 engineering scope accepted for POC closeout; owner commit confirmed `3c
 
 WU05 R04 consolidated planning prepared; no further slot accepted.
 
-Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Acceptance commit pending actual local Git commit; do not invent SHA. WU06 planning only after clean acceptance commit. Earlier candidate/pending statements are historical.
+Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Actual clean WU05 acceptance baseline confirmed by WU06 planning manifest: `af4d13ac619d86fd2eb31ee4ebb1b7cfce9c6008`; owner local ancestry still required. WU06 planning only; implementation not authorized. Earlier candidate/pending statements are historical.
+
+## WU06 planning consolidation — 2026-12-09
+Owner-approved design direction; revision 1 planning delivery only, actual planning commit pending. Origin accepted WU05 `af4d13ac619d86fd2eb31ee4ebb1b7cfce9c6008`. See `docs/work_units/CRX-POC-WU06/WORK_REQUEST.md`, `TECHNICAL_SPEC.md`, `ACCEPTANCE_MATRIX.md`, `SECURITY_PRIVACY_RESOURCES.md`, `FIREBASE_SETUP.md`, `RECONCILIATION.md` and `FOCUSED_CONTEXT.md`. All seven activities remain accepted engineering POC; WU06 proposes local profiles, guest/self-managed mode, adult-only Firebase Auth in eligible test context, local PIN recovery, IndexedDB, typed evidence/completion, backup/restore and bounded diagnostics. No source, art, cloud learner data, analytics, reward or media implementation authorized. Google eligibility and adult origin/handoff, SDK/license/size, focused source and official baseline verification remain pending. Existing release limitations preserved.

@@ -37,3 +37,6 @@ Separate bounded number-line, equality and number-relationships domains, trusted
 
 ## WU05 candidate
 Add checked number-line/equality/number-relationships and number-jump/balance-it/number-explorer public subpaths; private adventure adapter. Separate lazy game directories and adventure-shared; narrow WU04 art/piece/CSS reuse only. Existing math contracts unchanged. Graph and route gates extended; official execution pending.
+
+## WU06 approved direction (planning only)
+Identity/account, learner ID, local management relationship, provisioning and entitlement are distinct. Local auth adapter maps provider namespace+UID to account; stable learner ID independent; local device controls are not production authorization. Guest state ephemeral. Pure activities produce checked typed evidence and unique completions via scoped persistence port; atomic checkpoint/event commit, versioned migration and backup. Local diagnostics separate, sanitized and bounded. See `../work_units/CRX-POC-WU06/TECHNICAL_SPEC.md`. Real adult-only dev provider is narrow exception to earlier no-identity POC direction, subject to provider eligibility; no child/guest network or cloud learner store.

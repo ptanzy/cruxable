@@ -63,7 +63,7 @@ Official owner preflight repeated 238 passes (55 unit,126 tools,19 fixtures,38 b
 Owner confirmed revision 2 full Windows verification (274 passes including architecture fixtures). Revision 3 corrective scope and evidence supersede the candidate presentation details; see `docs/work_units/CRX-POC-WU05/REVISION_03.md`. Fresh pinned verification and owner manual acceptance pending. No acceptance or commit.
 
 ## WU05 revision 4 — engineering POC closeout
-Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Acceptance commit pending actual local Git commit; do not invent SHA. WU06 planning only after clean acceptance commit. Earlier candidate/pending statements are historical.
+Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Actual clean WU05 acceptance baseline confirmed by WU06 planning manifest: `af4d13ac619d86fd2eb31ee4ebb1b7cfce9c6008`; owner local ancestry still required. WU06 planning only; implementation not authorized. Earlier candidate/pending statements are historical.
 
 Official owner Windows run, 2026-12-08 (Vitest start 19:03:55 local; supplied console log):
 - Revision 4 preview validated 63 revision 3 operations and 273 hashes; apply verified all 11 text corrections. Post-apply `git diff --check` produced no output.
@@ -74,3 +74,6 @@ Official owner Windows run, 2026-12-08 (Vitest start 19:03:55 local; supplied co
 - Shell 205,567 raw / 65,392 gzip bytes; JS 199,649 raw / 63,154 gzip. Lazy JS gzip bytes: home 1,340; math 1,191; Number Builder 11,066; Factory Build 13,739; Factory Break 13,419; Make Ten 12,545; Number Jump 12,304; Balance It 14,211; Number Explorer 12,559. Approved 22 WebPs total 2,940,688 bytes (359,312 headroom under 3,300,000); largest route art 841,750 bytes (math). All resource gates passed. No new external dependencies or artwork in revisions 3/4.
 - WU02 benchmark medians per 10k: generation 51.044 ms; transitions 96.524 ms. Browser harness timing is not controlled device latency. No physical device or performance certification inferred.
 See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.
+
+## WU06 planning
+No new runtime tests executed. Preserve WU05 accepted counts, actual graph and resource evidence. Fresh official baseline verify after planning commit, then WU06 acceptance matrix.

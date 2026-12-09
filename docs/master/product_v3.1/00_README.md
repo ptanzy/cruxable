@@ -41,3 +41,6 @@ When documents conflict, the decision register and the most recent explicit user
 5. Revisit later features only after evidence from the prototype and pilot.
 
 The competitive research document records public references discussed earlier; this compilation does not independently re-audit every repository, legal claim, trademark, price or vendor feature. No source code, final logo, curriculum accreditation or deployable product is included. Numerical examples are deliberately labeled as hypothetical.
+
+## Current WU06 addenda (2026-12-09)
+Original v3.1 is historical baseline. Later owner-approved directions and scope limits recorded in [WU06 work request](../../work_units/CRX-POC-WU06/WORK_REQUEST.md) and [reconciliation](../../work_units/CRX-POC-WU06/RECONCILIATION.md). See [identity/access](../FUTURE_LEARNER_IDENTITY_AND_ACCESS.md), [Arcade/economy](../FUTURE_ARCADE_AND_ECONOMY.md), [media/distribution](../FUTURE_MEDIA_AND_DISTRIBUTION.md), [business/licensing](../FUTURE_BUSINESS_AND_LICENSING.md), [resource efficiency](../RESOURCE_EFFICIENCY_STRATEGY.md). These distinguish approved directions, illustrative estimates and open feasibility. Future items are not authorization.

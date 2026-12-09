@@ -6,3 +6,6 @@ Logical direction: app shell → lazy registered activity presentation → pure 
 Data: stable opaque IDs, content versions, schema versions, reproducible seed where relevant, independent evidence types, profile scoping. Atomic transactions for local reward/purchase writes, idempotent events, no public progression. Future multi-device sync conflict policies explicit, preserve history; avoid assuming offline local identity is authenticated. Content pack hashes and license metadata. Keep entitlements separate from rewards and pedagogy. Lazy module registration must have explicit asset/import dependencies for export.
 
 Future fit review required before irreversible decisions; use `FUTURE_CAPABILITY_REQUIREMENTS.md`, contract notes and ADR template. No empty applications/packages for speculative features. Current architecture is empty until WU01; update this target only via documented decisions.
+
+## WU06 design amendment
+The earlier no-identity POC statement is superseded only for limited synthetic adult authentication using eligible adult dev environment and provider-neutral lazy adapter; no backend, learner cloud sync or production authorization. Native IndexedDB preferred; source preflight confirms exact design. Guest/child activities remain authentication-independent. See WU06 technical spec and master resource/identity strategies.

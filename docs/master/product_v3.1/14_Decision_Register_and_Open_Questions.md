@@ -77,3 +77,14 @@ This register distinguishes explicit user direction from proposals and unresolve
 ## 5. Change-control recommendation
 
 Keep this pack in the repository under `docs/`. When a decision changes, record date, rationale, alternatives, impact on documents, owner and acceptance criteria. Distinguish new user directions from assistant recommendations and actual verified implementation. Update the README and affected documents; do not silently treat old conceptual demos as production requirements. Maintain a separate test report and implementation log once development begins. No code, business entity, trademark registration, verified cost estimate, curriculum certification or school agreement has resulted from this documentation exercise.
+
+## Current WU06 addenda (2026-12-09)
+Original v3.1 is historical baseline. Later owner-approved directions and scope limits recorded in [WU06 work request](../../work_units/CRX-POC-WU06/WORK_REQUEST.md) and [reconciliation](../../work_units/CRX-POC-WU06/RECONCILIATION.md). See [identity/access](../FUTURE_LEARNER_IDENTITY_AND_ACCESS.md), [Arcade/economy](../FUTURE_ARCADE_AND_ECONOMY.md), [media/distribution](../FUTURE_MEDIA_AND_DISTRIBUTION.md), [business/licensing](../FUTURE_BUSINESS_AND_LICENSING.md), [resource efficiency](../RESOURCE_EFFICIENCY_STRATEGY.md). These distinguish approved directions, illustrative estimates and open feasibility. Future items are not authorization.
+
+| Later decision | Status |
+|---|---|
+| Guest/self-managed/managed learner, stable ID, local profiles, optional PIN and recovery, limited adult Firebase auth, bounded local diagnostics | Owner-approved WU06 planning scope, implementation pending |
+| Seven-game accepted POC replaces original six-game proposal | WU05 engineering accepted, release review open |
+| No in-app ads; sponsor thanks only, future external media | Owner direction, implementation deferred |
+| Teen account transition, Cruxable Lifelong, media network and Arcade/Gold | Future direction/candidate features; permissions, licensing, economics open |
+| 30 MB Elementary catalogue and infrastructure costs | Provisional planning targets, no current gate increase or validated pricing |
