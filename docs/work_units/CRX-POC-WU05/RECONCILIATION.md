@@ -7,3 +7,16 @@
 - Proposed domain/API names, IDs, config field shapes, bounded history/supply caps, exact progressive generation rules and missing-distance scoring details require source-level reconciliation at preflight, not silent expansion of approval. No external dependency or universal Practice component. Preserve all four games.
 - Pinned sandbox decode unavailable in current environment (trusted decoder refused); Pillow decode and structural validator passed, not substitutes. Owner local exact candidate decode mandatory before implementation authorization; secure admission repeats. No artwork imported in planning delivery.
 - Cross-game comprehensive gameplay/visual polish remains separate checkpoint after WU05, no extra art authorized. Manual review/device/educator gates from WU04 remain deferred, not passed. No known failure waived; no instructional release or full module acceptance.
+
+## Revision 2 decisions implemented
+Six public subpaths and approved IDs, 64 undo states, one editable pan, checked distance response, finite compatible progressive pools, deterministic seed/replay. Prior four games unchanged. Balance It exact workshop, new art exact approved bytes. Separate WU05 presentation/pointer helper; simplified programmatic visuals and ordering by return/re-place. Owner pinned candidate artwork decode passed before authorization; admission repeats. Official candidate verification and manual/release gates remain open.
+
+## Revision 3 candidate
+Owner confirmed revision 2 full Windows verification (274 passes including architecture fixtures). Revision 3 corrective scope and evidence supersede the candidate presentation details; see `docs/work_units/CRX-POC-WU05/REVISION_03.md`. Fresh pinned verification and owner manual acceptance pending. No acceptance or commit.
+
+## WU05 revision 4 — engineering POC closeout
+Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Acceptance commit pending actual local Git commit; do not invent SHA. WU06 planning only after clean acceptance commit. Earlier candidate/pending statements are historical.
+
+Manual approval is owner-reported overall gameplay/visual review, not itemized accessibility certification. Actual Narrator/assistive technology, physical tablet/pen, actual 200% zoom, comprehensive rendered contrast/focus review, controlled low-end input-to-paint, warm/cold navigation and memory, installed offline verification and educator review remain open before learner-facing release. No known functional or accessibility failure may be waived. No WCAG, educational efficacy, full module or pilot readiness claim.
+
+See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.

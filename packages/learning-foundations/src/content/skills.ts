@@ -22,3 +22,10 @@ export function createSkillCatalog(entries: readonly Skill[]): Result<Readonly<{
     }
     return ok(Object.freeze({ has: (skillId: string) => ids.has(skillId) }));
 }
+
+export const adventureSkills: readonly Skill[] = Object.freeze([
+Object.freeze({...common,id:'math.number.line',label:'Number-line reasoning',description:'Number-line reasoning',mapping:'Provisional synthetic practice'}),
+Object.freeze({...common,id:'math.number.equality',label:'Mathematical equality',description:'Mathematical equality',mapping:'Provisional synthetic practice'}),
+Object.freeze({...common,id:'math.number.compare',label:'Numerical comparison',description:'Numerical comparison',mapping:'Provisional synthetic practice'}),
+Object.freeze({...common,id:'math.number.order',label:'Numerical ordering',description:'Numerical ordering',mapping:'Provisional synthetic practice'}),
+Object.freeze({...common,id:'math.number.sequence',label:'Numerical sequences',description:'Numerical sequences',mapping:'Provisional synthetic practice'})]);

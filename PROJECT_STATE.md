@@ -43,3 +43,19 @@ Next: WU05 planning — Number Jump, Balance It, Number Explorer; four of seven 
 
 ## WU05 current planning
 WU04 engineering POC accepted and committed at `3ce85bc05e644e66c4907320bc2307f88c1e1934`; WU05 revision 1 consolidated planning prepared, no gameplay implementation authorized. Owner approved eleven design decisions with Balance It workshop reuse and all five corrected illustrations. Planning export 176/176 hashes verified. See `docs/work_units/CRX-POC-WU05/WORK_REQUEST.md`. No source or art admitted; pinned decoder and full focused preflight pending. Four of seven games implemented; historical manual/release deferrals remain.
+
+## WU05 revision 2 candidate — 2026-12-08
+Owner approved committed planning baseline `aa6673188ba7f0b757f22d36ce40a435731fb40f`, verified clean WU04 ancestry, 248 focused hashes, official 238 baseline gates and five approved WebP pinned decodes, then explicitly authorized implementation. Seven-game collection implemented as candidate; prior four games remain accepted. Official candidate verify and owner acceptance pending. See WU05 IMPLEMENTATION_REPORT, TEST_RESULTS and ACCEPTANCE_MATRIX; earlier planning-only statements are historical.
+
+## Revision 3 candidate
+Owner confirmed revision 2 full Windows verification (274 passes including architecture fixtures). Revision 3 corrective scope and evidence supersede the candidate presentation details; see `docs/work_units/CRX-POC-WU05/REVISION_03.md`. Fresh pinned verification and owner manual acceptance pending. No acceptance or commit.
+
+## Revision 4 candidate
+Make Ten-only correction: preserve the ten-frame plus a five-cell extra row; permit totals up to 15 and accept exactly ten only on explicit check. No other gameplay changes authorized. See WU05 TEST_RESULTS and ACCEPTANCE_MATRIX for evidence. Official verification and owner review pending; not accepted.
+
+## WU05 revision 4 — engineering POC closeout
+Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Acceptance commit pending actual local Git commit; do not invent SHA. WU06 planning only after clean acceptance commit. Earlier candidate/pending statements are historical.
+
+Manual approval is owner-reported overall gameplay/visual review, not itemized accessibility certification. Actual Narrator/assistive technology, physical tablet/pen, actual 200% zoom, comprehensive rendered contrast/focus review, controlled low-end input-to-paint, warm/cold navigation and memory, installed offline verification and educator review remain open before learner-facing release. No known functional or accessibility failure may be waived. No WCAG, educational efficacy, full module or pilot readiness claim.
+
+See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.

@@ -11,7 +11,7 @@
 | CORE-09 | [Accessibility, Localization, Performance and Operations](../modules/CORE-09/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | WU01 accepted (applicable slots) |
 | LEARN-01 | [Curriculum and Standards Framework](../modules/LEARN-01/MODULE_PLAN.md) | 3 | 2–5 | CORE-04 | WU02 accepted (partial scope) |
 | LEARN-02 | [Learning Intelligence and Analytics](../modules/LEARN-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, CORE-05, LEARN-01 | Planned |
-| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU03 accepted (R02 partial); WU04 R03 accepted engineering POC; WU05 R04 planning |
+| ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU03 accepted (R02 partial); WU04 R03 accepted engineering POC; WU05 R04 engineering POC accepted (commit pending) |
 | ACAD-02 | [English and Literacy](../modules/ACAD-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-03 | [Science](../modules/ACAD-03/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-04 | [History and Social Studies](../modules/ACAD-04/MODULE_PLAN.md) | 5 | 4–7 | CORE-03, CORE-04, LEARN-01 | Planned |
@@ -47,3 +47,5 @@ See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner accept
 WU04 R03 engineering scope accepted for POC closeout; owner commit confirmed `3ce85bc05e644e66c4907320bc2307f88c1e1934`. Applies to ACAD-01 R03 and narrow CORE-01/03/04/09 and LEARN-01 extensions only. No entire module accepted.
 
 WU05 R04 consolidated planning prepared; no further slot accepted.
+
+Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Acceptance commit pending actual local Git commit; do not invent SHA. WU06 planning only after clean acceptance commit. Earlier candidate/pending statements are historical.

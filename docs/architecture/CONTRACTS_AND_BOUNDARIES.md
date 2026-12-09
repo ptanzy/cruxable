@@ -34,3 +34,6 @@ The revised narrow boundaries and actual dependency graph + 19 fixtures passed o
 
 ## WU05 proposed extension (planning only)
 Separate bounded number-line, equality and number-relationships domains, trusted adapters and narrow lazy route boundaries; preserve accepted contracts. See `docs/work_units/CRX-POC-WU05/TECHNICAL_SPEC.md`. Exact APIs and graph changes require focused source review. No new dependency.
+
+## WU05 candidate
+Add checked number-line/equality/number-relationships and number-jump/balance-it/number-explorer public subpaths; private adventure adapter. Separate lazy game directories and adventure-shared; narrow WU04 art/piece/CSS reuse only. Existing math contracts unchanged. Graph and route gates extended; official execution pending.

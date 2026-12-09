@@ -36,3 +36,5 @@
 .control-row{justify-content:center;}.control-row .primary-button{margin-left:0;}
 @media(max-width:400px){.extra-piece-row{grid-template-columns:1fr 1fr;}.extra-piece-row .token{grid-column:1/-1;}}
 @media(prefers-reduced-motion:reduce){.workshop *{animation:none!important;transition:none!important;}}
+
+.workshop button.placed-piece{padding:.2rem;background:transparent;border:1px solid transparent;box-shadow:none;min-height:44px}.workshop .crx-piece-slot button.supply-piece{min-height:48px;padding:.15rem}.workshop button.placed-piece:hover:not(:disabled){background:#d9e6ff}.workshop .crx-piece-object{min-width:0}.workshop .crx-piece-slot .token{max-width:100%}

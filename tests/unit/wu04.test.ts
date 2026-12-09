@@ -15,7 +15,7 @@ function solution(values:readonly number[],target:number):number[]|null{
     function choose(i:number,left:number,selected:number[]):number[]|null{if(left===0)return selected.length>=2?selected:null;if(i===values.length||left<0)return null;return choose(i+1,left-values[i]!,[...selected,i])??choose(i+1,left,selected);}
     return choose(0,target,[]);
 }
-function solve(g:Game):Game{const s=g.snapshot.state,p=s.problems[s.index]!;if(p.kind==='factory-build'){for(const id of solution(p.values,p.target)!)g=act(g,{type:'load',id});}else if(p.kind==='factory-break'){g=act(g,{type:'load-original'});g=act(g,{type:'boundary',id:p.pair[1]});}else for(let i=p.given;i<10;i++)g=act(g,{type:'fill',id:i});return act(g,{type:'check'});}
+function solve(g:Game):Game{const s=g.snapshot.state,p=s.problems[s.index]!;if(p.kind==='factory-build'){for(const id of solution(p.values,p.target)!)g=act(g,{type:'load',id});}else if(p.kind==='factory-break'){g=act(g,{type:'boundary',id:p.pair[1]});}else for(let i=p.given;i<10;i++)g=act(g,{type:'fill',id:i});return act(g,{type:'check'});}
 
 test('WU04 M01 exact group bounds and strict invalid input',()=>{
     for(let i=1;i<=10;i++)assert.equal(groupValue(i),true);
@@ -68,11 +68,40 @@ test('WU04 G04 all three sessions count 1/5/20 explicit checks, no duplicate com
 });
 test('WU04 M05/G05 wrong split is valid math, retry original, hints/attempts survive reset',()=>{
     const config={...defaultFactoryBreakConfig(3),targets:[10],count:1};let a=initial(createFactoryBreak(factoryBreakDefinition(config)));const p=a.snapshot.state.problems[0]!;if(p.kind!=='factory-break')throw Error('wrong problem');const wrong=Array.from({length:9},(_,i)=>i+1).find(v=>v!==p.pair[0]&&v!==p.pair[1])!;
-    assert.equal(a.dispatch({type:'action',action:{type:'check'}}).ok,false);a=act(a,{type:'load-original'});assert.equal(a.dispatch({type:'action',action:{type:'check'}}).ok,false);a=act(a,{type:'hint'});a=act(a,{type:'boundary',id:wrong});a=act(a,{type:'check'});assert.equal(a.snapshot.state.phase,'retry');assert.equal(a.snapshot.state.completed,0);assert.equal(a.snapshot.state.observation.incorrect,1);a=act(a,{type:'retry'});assert.deepEqual(a.snapshot.state.board,{kind:'factory-break',loaded:false,boundary:null,parts:null});assert.equal(a.snapshot.state.observation.assisted,true);assert.equal(a.snapshot.state.observation.incorrect,1);a=solve(a);assert.equal(a.snapshot.state.completed,1);assert.equal(a.snapshot.state.observations[0]?.assisted,true);
+    assert.equal(a.dispatch({type:'action',action:{type:'check'}}).ok,false);assert.equal(a.dispatch({type:'action',action:{type:'load-original'}}).ok,false);assert.equal(a.dispatch({type:'action',action:{type:'check'}}).ok,false);a=act(a,{type:'hint'});a=act(a,{type:'boundary',id:wrong});a=act(a,{type:'check'});assert.equal(a.snapshot.state.phase,'retry');assert.equal(a.snapshot.state.completed,0);assert.equal(a.snapshot.state.observation.incorrect,1);a=act(a,{type:'retry'});assert.deepEqual(a.snapshot.state.board,{kind:'factory-break',loaded:true,boundary:null,parts:null});assert.equal(a.snapshot.state.observation.assisted,true);assert.equal(a.snapshot.state.observation.incorrect,1);a=solve(a);assert.equal(a.snapshot.state.completed,1);assert.equal(a.snapshot.state.observations[0]?.assisted,true);
 });
 test('WU04 M05 bounded history and reset preserves prior completion',()=>{
     let g=initial(createMakeTen(makeTenDefinition(defaultMakeTenConfig(3))));g=solve(g);g=act(g,{type:'next'});const p=g.snapshot.state.problems[1]!;if(p.kind!=='make-ten')throw Error('wrong kind');for(let i=0;i<140;i++){g=act(g,{type:'fill',id:p.given});g=act(g,{type:'empty',id:p.given});}assert.equal(g.snapshot.state.history.length,120);g=act(g,{type:'undo'});g=act(g,{type:'hint'});g=act(g,{type:'reset'});assert.equal(g.snapshot.state.completed,1);assert.equal(g.snapshot.state.observation.assisted,true);assert.equal(g.snapshot.state.history.length,0);
 });
 test('WU04 invalid action fails closed and valid incomplete check preserves editable board',()=>{
     let g=initial(createFactoryBuild(factoryBuildDefinition(defaultFactoryBuildConfig(1))));const s=g.snapshot.state;assert.equal(g.dispatch({type:'action',action:{type:'load',id:999}}).ok,false);assert.equal(g.snapshot.state,s);g=act(g,{type:'check'});assert.equal(g.snapshot.state.phase,'playing');assert.equal(g.snapshot.state.board,s.board);assert.equal(g.snapshot.state.observation.incorrect,1);
+});
+
+test('WU05 R4 Make Ten supports 15 cells without changing the ten-frame contract',()=>{
+    for(let given=1;given<=9;given++){
+        const config={...defaultMakeTenConfig(0),targets:[given],count:1};
+        let g=initial(createMakeTen(makeTenDefinition(config)));
+        const initialBoard=g.snapshot.state.board;
+        if(initialBoard.kind!=='make-ten')throw Error('wrong board');
+        assert.equal(initialBoard.frame.cells.length,15);
+        assert.equal(get(frame(given)).cells.length,10);
+        const denied=(a:Action)=>assert.equal(g.dispatch({type:'action',action:a}).ok,false);
+        for(let i=0;i<given;i++)denied({type:'empty',id:i});
+        for(const i of [-1,15,16,NaN,1.5])denied({type:'fill',id:i});
+        for(let i=given;i<15;i++){
+            g=act(g,{type:'fill',id:i});denied({type:'fill',id:i});
+            assert.equal(g.snapshot.state.phase,'playing');assert.equal(g.snapshot.state.completed,0);
+            if(i>=10){g=act(g,{type:'check'});assert.equal(g.snapshot.state.phase,'playing');assert.match(g.snapshot.state.message,/more than ten/);}
+        }
+        denied({type:'fill',id:15});
+        g=act(g,{type:'hint'});assert.match(g.snapshot.state.message,/removing 5 counters/);
+        g=act(g,{type:'empty',id:14});denied({type:'empty',id:14});g=act(g,{type:'undo'});
+        const full=g.snapshot.state.board;if(full.kind!=='make-ten')throw Error('wrong board');assert.equal(full.frame.cells.filter(Boolean).length,15);
+        g=act(g,{type:'reset'});assert.deepEqual(g.snapshot.state.board,initialBoard);
+        // A noncontiguous valid representation must still be assessed by total, not by full rows.
+        for(let i=given;i<10;i++)g=act(g,{type:'fill',id:i});
+        g=act(g,{type:'empty',id:9});g=act(g,{type:'fill',id:14});
+        assert.equal(g.snapshot.state.phase,'playing');g=act(g,{type:'check'});assert.equal(g.snapshot.state.phase,'success');assert.equal(g.snapshot.state.completed,1);
+        denied({type:'empty',id:14});g=act(g,{type:'next'});assert.equal(g.snapshot.state.phase,'finished');
+    }
 });

@@ -29,3 +29,13 @@ Owner-directed engineering POC closeout (2026-12-07); official local verificatio
 
 ## WU05 planning
 WU04 engineering POC accepted and committed at `3ce85bc05e644e66c4907320bc2307f88c1e1934`; WU05 revision 1 consolidated planning prepared, no gameplay implementation authorized. Review `docs/work_units/CRX-POC-WU05/WORK_REQUEST.md` and follow FOCUSED_CONTEXT after planning commit. External five-art package remains outside repository.
+
+## WU05 revision 2 candidate
+New lazy routes `/#/math/number-jump`, `/#/math/balance-it`, `/#/math/number-explorer`. Balance It reuses existing workshop. Apply revision 2 securely, run `npm run verify`, then `npm run preview` (127.0.0.1:5175). Seven games available in candidate; not accepted. See WU05 reports. Earlier planning-only statements are historical.
+
+## WU05 revision 4 — engineering POC closeout
+Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Acceptance commit pending actual local Git commit; do not invent SHA. WU06 planning only after clean acceptance commit. Earlier candidate/pending statements are historical.
+
+Manual approval is owner-reported overall gameplay/visual review, not itemized accessibility certification. Actual Narrator/assistive technology, physical tablet/pen, actual 200% zoom, comprehensive rendered contrast/focus review, controlled low-end input-to-paint, warm/cold navigation and memory, installed offline verification and educator review remain open before learner-facing release. No known functional or accessibility failure may be waived. No WCAG, educational efficacy, full module or pilot readiness claim.
+
+See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.

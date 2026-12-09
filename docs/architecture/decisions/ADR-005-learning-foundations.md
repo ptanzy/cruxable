@@ -29,3 +29,6 @@ Owner accepted the narrow additive domain and activity contracts for engineering
 
 ## WU05 planning extension
 Owner-approved additive domains and three activity adapters; keep prior mathematical contracts and avoid universal Practice coupling. See WU05 TECHNICAL_SPEC. No executable changes until explicit implementation authorization.
+
+## WU05 candidate implementation
+Add pure bounded line, equality, comparison/order/sequence operations, three trusted adapters and provisional skill mappings. Preserve Quantity v1, group/frame and all prior public exports. No new dependency or persistence; exact configuration restrictions, bounded generation/history. See WU05 technical specification and implementation report. Official verification pending.

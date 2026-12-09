@@ -2,8 +2,8 @@ import { fail, integer, keys, ok, record } from '../result';
 import type { Result } from '../result';
 import { assembly, assemble, groupTotal, moveGroup, separate } from '../domain/number-groups';
 import type { Assembly } from '../domain/number-groups';
-import { frame, frameTotal, setCell } from '../domain/ten-frame';
-import type { Frame } from '../domain/ten-frame';
+import { makeTenBoard, makeTenTotal, setMakeTenCell } from '../domain/make-ten-board';
+import type { MakeTenBoard } from '../domain/make-ten-board';
 import { createSkillCatalog, plainJson, skills, factorySkills, validateEnvelope } from '../content/index';
 import { createActivity, createRegistry } from '../runtime/index';
 import type { ActivityDescriptor } from '../runtime/index';
@@ -80,11 +80,11 @@ export function generate(kind:GameKind,input:unknown):Result<readonly Problem[]>
     }
     return ok(freeze(problems));
 }
-export type Board=Readonly<{kind:'factory-build';assembly:Assembly}|{kind:'factory-break';loaded:boolean;boundary:number|null;parts:readonly [number,number]|null}|{kind:'make-ten';frame:Frame}>;
+export type Board=Readonly<{kind:'factory-build';assembly:Assembly}|{kind:'factory-break';loaded:boolean;boundary:number|null;parts:readonly [number,number]|null}|{kind:'make-ten';frame:MakeTenBoard}>;
 function board(p:Problem):Board{
     if(p.kind==='factory-build')return freeze({kind:p.kind,assembly:unwrap(assembly(p.target,p.values))});
-    if(p.kind==='factory-break')return freeze({kind:p.kind,loaded:false,boundary:null,parts:null});
-    return freeze({kind:p.kind,frame:unwrap(frame(p.given))});
+    if(p.kind==='factory-break')return freeze({kind:p.kind,loaded:true,boundary:null,parts:null});
+    return freeze({kind:p.kind,frame:unwrap(makeTenBoard(p.given))});
 }
 export type Observation=Readonly<{problemId:string;checks:number;incorrect:number;assisted:boolean;resets:number}>;
 const observation=(p:Problem):Observation=>freeze({problemId:p.id,checks:0,incorrect:0,assisted:false,resets:0});
@@ -95,7 +95,7 @@ const observe=(s:State,p:Partial<Observation>)=>freeze({...s.observation,...p});
 const inc=(n:number)=>Math.min(n+1,1000000);
 const edit=(s:State,b:Board,message:string)=>replace(s,{board:b,history:freeze([...s.history.slice(-119),s.board]),message});
 export const currentProblem=(s:State):Problem=>s.problems[s.index]!;
-const startMessage=(kind:GameKind)=>kind==='factory-build'?'Put smaller pieces into the machine.':kind==='factory-break'?'Load the piece, then choose where to separate it.':'Fill the empty spaces.';
+const startMessage=(kind:GameKind)=>kind==='factory-build'?'Put smaller pieces into the machine.':kind==='factory-break'?'Choose where to separate the piece.':'Add counters to make exactly 10.';
 export function transition(s:State,a:Action):Result<State>{
     if(!record(a))return fail('INVALID_ACTION','action');
     const shape=keys(a,['load','unload','boundary','fill','empty'].includes(a.type)?['type','id']:['type'],'action');if(!shape.ok)return shape;
@@ -109,7 +109,7 @@ export function transition(s:State,a:Action):Result<State>{
     if(a.type==='undo'){const last=s.history.at(-1);return last?ok(replace(s,{board:last,history:freeze(s.history.slice(0,-1)),message:'Last move undone.'})):fail('NO_HISTORY','action');}
     if(a.type==='reset')return ok(replace(s,{board:board(p),history:freeze([]),observation:observe(s,{resets:inc(s.observation.resets)}),message:startMessage(p.kind)}));
     if(a.type==='hint'){
-        const message=b.kind==='factory-build'?`The machine needs ${b.assembly.target}. You have ${groupTotal(b.assembly.loaded)}.`:b.kind==='factory-break'&&p.kind==='factory-break'?`Count ${p.pair[0]} units from one end.`:b.kind==='make-ten'?`You need ${10-frameTotal(b.frame)} more counters.`:'Try another way.';
+        const message=b.kind==='factory-build'?`The machine needs ${b.assembly.target}. You have ${groupTotal(b.assembly.loaded)}.`:b.kind==='factory-break'&&p.kind==='factory-break'?`Count ${p.pair[0]} units from one end.`:b.kind==='make-ten'?(makeTenTotal(b.frame)>10?`Try removing ${makeTenTotal(b.frame)-10} counters.`:makeTenTotal(b.frame)===10?'You have ten. Check your number.':`You need ${10-makeTenTotal(b.frame)} more counters.`):'Try another way.';
         return ok(replace(s,{observation:observe(s,{assisted:true}),message}));
     }
     if(a.type==='check'){
@@ -121,7 +121,7 @@ export function transition(s:State,a:Action):Result<State>{
             if(!b.loaded||b.boundary===null)return fail('INVALID_BOUNDARY','action');
             const r=separate(p.target,b.boundary);if(!r.ok)return r;
             const [a,c]=r.value;correct=(a===p.pair[0]&&c===p.pair[1])||(c===p.pair[0]&&a===p.pair[1]);next=freeze({...b,parts:r.value});phase=correct?'success':'retry';message=correct?`You made a ${a} and a ${c}!`:`${a} and ${c} still make ${p.target}! Can you make a ${p.pair[0]} and a ${p.pair[1]} instead?`;
-        }else if(b.kind==='make-ten'){correct=frameTotal(b.frame)===10;message=correct?`You added ${10-b.frame.given}! ${b.frame.given} and ${10-b.frame.given} make ten.`:`You have ${frameTotal(b.frame)}. Fill the remaining spaces.`;}
+        }else if(b.kind==='make-ten'){const total=makeTenTotal(b.frame);correct=total===10;message=correct?`You added ${10-b.frame.given}! ${b.frame.given} and ${10-b.frame.given} make ten.`:total>10?`You have ${total}. That's more than ten. Try taking some away.`:`You have ${total}. Try adding more to make ten.`;}
         const obs=observe(s,{checks:inc(s.observation.checks),incorrect:correct?s.observation.incorrect:inc(s.observation.incorrect)});
         return ok(replace(s,{board:next,phase:correct?'success':phase,completed:s.completed+(correct?1:0),observation:obs,observations:correct?freeze([...s.observations,obs]):s.observations,message}));
     }
@@ -130,7 +130,7 @@ export function transition(s:State,a:Action):Result<State>{
         if(a.type==='load-original'&&!b.loaded)return ok(edit(s,freeze({...b,loaded:true}),'Choose where to separate the piece.'));
         if(a.type==='boundary'&&b.loaded&&integer(a.id,1,p.target-1)&&a.id!==b.boundary)return ok(edit(s,freeze({...b,boundary:a.id}),`Separate into ${a.id} and ${p.target-a.id}.`));
     }
-    if(b.kind==='make-ten'&&(a.type==='fill'||a.type==='empty')){const r=setCell(b.frame,a.id,a.type==='fill');return r.ok?ok(edit(s,freeze({kind:b.kind,frame:r.value}),`${frameTotal(r.value)} of 10 counters.`)):r;}
+    if(b.kind==='make-ten'&&(a.type==='fill'||a.type==='empty')){const r=setMakeTenCell(b.frame,a.id,a.type==='fill');return r.ok?ok(edit(s,freeze({kind:b.kind,frame:r.value}),`You have ${makeTenTotal(r.value)} counters.`)):r;}
     return fail('INVALID_ACTION','action');
 }
 const skillFor=(kind:GameKind)=>kind==='factory-build'?'math.number.compose':kind==='factory-break'?'math.number.decompose':'math.number.make-ten';

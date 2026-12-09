@@ -59,4 +59,5 @@ test('subject navigation by touch on tablet and pointer on desktop', async ({ pa
     await expect(page.getByRole('link', {name:'Play The Factory: Build It Up'})).toBeVisible();
     await expect(page.getByRole('link', {name:'Play The Factory: Break It Down'})).toBeVisible();
     await expect(page.getByRole('link', {name:'Play Make Ten'})).toBeVisible();
+    for(const title of ['Number Jump','Balance It','Number Explorer'])await expect(page.getByRole('link',{name:`Play ${title}`,exact:true})).toBeVisible();
 });

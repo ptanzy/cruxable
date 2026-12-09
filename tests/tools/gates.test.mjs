@@ -47,3 +47,19 @@ test('WU04 exact route closures, transitive lazy chunks, approved 17 assets, fai
     const lazyFile=dist+'assets/guides.js';let seed=1;const large=Buffer.alloc(250000);for(let i=0;i<large.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;large[i]=seed>>>24;}write(root,lazyFile,large);put();assert.notEqual(run(root,'check-budget.mjs').status,0);write(root,lazyFile,'export {};');
     delete manifest[entries.factoryBreak];put();assert.notEqual(run(root,'check-budget.mjs').status,0);
 });
+
+test('WU05 exact 22 source and emitted assets, seven activities, route-specific closures and missing-route rejection',t=>{
+ const root=temp(t),dist='apps/elementary/dist/',src='apps/elementary/src/assets/artwork/',b=Buffer.from('synthetic WU05 inventory'),hash=createHash('sha256').update(b).digest('hex');
+ const guides=['boy','girl'].flatMap(g=>['presenting','thinking','thumbs-up','celebrating'].map(p=>`${g}-${p}`));const old=['elementary-hub','mathematics-hub','duo-waving','workshop','number-builder-thumbnail',...guides],w4=['factory-environment','factory-build-thumbnail','factory-break-thumbnail','make-ten-thumbnail'],w5=['number-jump-environment','number-explorer-environment','number-jump-thumbnail','balance-it-thumbnail','number-explorer-thumbnail'];
+ const art=n=>`assets/${n}-fixture.webp`,list=names=>names.map(art),inventory=names=>({total_bytes:b.length*names.length,assets:names.map(n=>({path:`Artwork_Input/${n}.webp`,bytes:b.length,sha256:hash}))});
+ for(const n of [...old,...w4,...w5]){write(root,dist+art(n),b);write(root,src+n+'.webp',b);}
+ for(const [unit,file,names] of [['03','ARTWORK_INPUT_MANIFEST',old],['04','ARTWORK_APPROVAL',w4],['05','ARTWORK_APPROVAL',w5]])write(root,`docs/work_units/CRX-POC-WU${unit}/${file}.json`,JSON.stringify(inventory(names)));
+ const entries={home:'src/HomeHub.tsx',math:'src/MathHub.tsx',numberBuilder:'src/number-builder/NumberBuilder.tsx',factoryBuild:'src/factory-build/FactoryBuild.tsx',factoryBreak:'src/factory-break/FactoryBreak.tsx',makeTen:'src/make-ten/MakeTen.tsx',numberJump:'src/number-jump/NumberJump.tsx',balanceIt:'src/balance-it/BalanceIt.tsx',numberExplorer:'src/number-explorer/NumberExplorer.tsx'};
+ const manifest={'index.html':{file:'assets/main.js',isEntry:true},'_guides.js':{file:'assets/guides.js',assets:list(guides)}};const routeArts={home:['elementary-hub','duo-waving'],math:['mathematics-hub','duo-waving','number-builder-thumbnail',...w4.slice(1),...w5.slice(2)],numberBuilder:['workshop'],factoryBuild:['factory-environment'],factoryBreak:['factory-environment'],makeTen:[],numberJump:['number-jump-environment'],balanceIt:['workshop'],numberExplorer:['number-explorer-environment']};
+ for(const [name,id] of Object.entries(entries)){manifest[id]={file:`assets/${name}.js`,isDynamicEntry:true,assets:list(routeArts[name]),imports:['home','math'].includes(name)?[]:['_guides.js']};write(root,`apps/elementary/${id}`,'export {};');}
+ for(const v of Object.values(manifest))write(root,dist+v.file,'export {};');write(root,dist+'index.html','<html>');const put=()=>write(root,dist+'.vite/manifest.json',JSON.stringify(manifest));put();assert.equal(run(root,'check-budget.mjs').status,0);
+ write(root,src+'rogue.webp',b);assert.notEqual(run(root,'check-budget.mjs').status,0);fs.unlinkSync(path.join(root,src+'rogue.webp'));
+ write(root,src+'workshop.webp',Buffer.alloc(b.length));assert.notEqual(run(root,'check-budget.mjs').status,0);write(root,src+'workshop.webp',b);
+ manifest[entries.balanceIt].assets=list(['factory-environment']);put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[entries.balanceIt].assets=list(['workshop']);put();assert.equal(run(root,'check-budget.mjs').status,0);
+ delete manifest[entries.numberExplorer];put();assert.notEqual(run(root,'check-budget.mjs').status,0);
+});

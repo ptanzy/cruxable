@@ -1,0 +1,4 @@
+/* Keep the familiar ten-frame intact, with a distinct five-cell extra row. */
+.w4-cells.make-ten-cells{display:block}
+.make-ten-rowgroup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(3px,1vw,10px)}
+.make-ten-overflow{margin-top:clamp(8px,1.4vw,16px);padding-top:clamp(5px,.7vw,9px);border-top:1px solid #92c6d1}

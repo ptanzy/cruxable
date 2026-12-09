@@ -39,6 +39,15 @@ const fixtures = [
     { name: 'wu04-shared-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './activity-shared/a.js';", 'apps/elementary/src/activity-shared/a.js': 'export {};' } },
     { name: 'positive', files: { 'apps/elementary/src/a.js': "export const load=()=>import('./factory-build/a.js');", 'apps/elementary/src/factory-build/a.js': "import '../activity-shared/a.js';", 'apps/elementary/src/activity-shared/a.js': 'export {};' } },
     { name: 'foundation-public', files: { 'apps/elementary/src/factory-build/a.js': "import '../../../../packages/learning-foundations/src/adapter/factory-practice.js';", 'packages/learning-foundations/src/adapter/factory-practice.js': 'export {};' } },
+    { name: 'wu05-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './number-jump/a.js';", 'apps/elementary/src/number-jump/a.js': 'export {};' } },
+    { name: 'wu05-shared-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './adventure-shared/a.js';", 'apps/elementary/src/adventure-shared/a.js': 'export {};' } },
+    { name: 'wu05-no-cross-number-jump', files: { 'apps/elementary/src/balance-it/a.js': "import '../number-jump/a.js';", 'apps/elementary/src/number-jump/a.js': 'export {};' } },
+    { name: 'wu05-no-cross-old', files: { 'apps/elementary/src/number-jump/a.js': "import '../factory-build/a.js';", 'apps/elementary/src/factory-build/a.js': 'export {};' } },
+    { name: 'wu05-shared-narrow', files: { 'apps/elementary/src/balance-it/a.js': "import '../activity-shared/Practice.tsx';", 'apps/elementary/src/activity-shared/Practice.tsx': 'export {};' } },
+    { name: 'foundation-public', files: { 'apps/elementary/src/number-jump/a.js': "import '../../../../packages/learning-foundations/src/adapter/adventure.js';", 'packages/learning-foundations/src/adapter/adventure.js': 'export {};' } },
+    { name: 'positive', files: { 'apps/elementary/src/a.js': "export const load=()=>import('./balance-it/a.js');", 'apps/elementary/src/balance-it/a.js': "import '../activity-shared/art.ts'; import '../adventure-shared/a.js';", 'apps/elementary/src/activity-shared/art.ts': 'export {};', 'apps/elementary/src/adventure-shared/a.js': 'export {};' } },
+    { name: 'piece-slot-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './activity-shared/PieceSlot.tsx';", 'apps/elementary/src/activity-shared/PieceSlot.tsx': 'export {};' } },
+    { name: 'positive', files: { 'apps/elementary/src/number-builder/a.js': "import '../activity-shared/PieceSlot.tsx';", 'apps/elementary/src/activity-shared/PieceSlot.tsx': 'export {};' } },
     { name: 'no-tools-in-client', files: { 'apps/a/src/a.js': "import '../../../tools/context/a.js';", 'tools/context/a.js': 'export {};' } }
 ];
 for (const f of fixtures) {

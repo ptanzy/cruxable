@@ -51,3 +51,9 @@ See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner accept
 See WU04 TEST_RESULTS and ACCEPTANCE_REPORT; pinned local verification passed.
 
 WU04 engineering POC closeout: actual local graph/build/browser gates passed; these candidate components now have verified engineering evidence. Manual/release checks remain deferred. See `docs/work_units/CRX-POC-WU04/ACCEPTANCE_REPORT.md`.
+
+## WU05 candidate additions
+NumberJump, BalanceIt, NumberExplorer (independent lazy routes), Adventure and destination-aware pointer helper in adventure-shared; pure number-line, equality and number-relationships domains and three activity adapters; private adventure adapter. Reuse WU04 art/pieces and Number Builder workshop without changing prior games.
+
+## WU05 revision 4 — engineering POC closeout
+Seven lazy routes verified. R3 adds shared `PieceSlot` presentation and constrained lazy import boundary; Factory single belt, connected Number Jump generator v2 and camera, Explorer direct controls. R4 adds private `domain/make-ten-board.ts` and `make-ten/make-ten.css`; private factory practice and Make Ten adapters support fifteen cells while public ten-frame remains unchanged. See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.

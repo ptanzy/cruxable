@@ -1,0 +1,5 @@
+import { integer } from '../result';
+export type OrderDirection='ascending'|'descending';
+export const compare=(a:unknown,b:unknown)=>!integer(a,0,20)||!integer(b,0,20)?null:a===b?0:a>b?1:-1;
+export function ordered(values:readonly number[],answer:readonly number[],direction:OrderDirection):boolean{return Array.isArray(values)&&Array.isArray(answer)&&[3,4].includes(values.length)&&values.length===answer.length&&Array.from(values).every(v=>integer(v,0,20))&&new Set(values).size===values.length&&new Set(answer).size===answer.length&&Array.from(answer).every(v=>values.includes(v))&&['ascending','descending'].includes(direction)&&answer.every((v,i)=>i===0||(direction==='ascending'?answer[i-1]!<v:answer[i-1]!>v));}
+export function sequence(start:number,step:number,length:number,min=0,max=20):readonly number[]|null{if(!integer(min,0,20)||!integer(max,min,20)||!integer(start,min,max)||![-5,-2,-1,1,2,5].includes(step)||![4,5].includes(length))return null;const values=Array.from({length},(_,i)=>start+i*step);return values.every(v=>integer(v,min,max))?Object.freeze(values):null;}

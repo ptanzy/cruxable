@@ -14,3 +14,13 @@ Owner-directed engineering POC closeout (2026-12-07); official local verificatio
 
 ## WU05 R04 planning
 WU04 engineering POC accepted and committed at `3ce85bc05e644e66c4907320bc2307f88c1e1934`; WU05 revision 1 consolidated planning prepared, no gameplay implementation authorized. Three new game designs and art approved; exact APIs and implementation scope pending focused preflight.
+
+## WU05 R04 implementation candidate
+Three additional activities implemented; seven-game engineering collection pending official WU05 verification and owner acceptance. Four prior games accepted. No module-wide acceptance or learner-facing release.
+
+## WU05 revision 4 — engineering POC closeout
+Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Acceptance commit pending actual local Git commit; do not invent SHA. WU06 planning only after clean acceptance commit. Earlier candidate/pending statements are historical.
+
+Manual approval is owner-reported overall gameplay/visual review, not itemized accessibility certification. Actual Narrator/assistive technology, physical tablet/pen, actual 200% zoom, comprehensive rendered contrast/focus review, controlled low-end input-to-paint, warm/cold navigation and memory, installed offline verification and educator review remain open before learner-facing release. No known functional or accessibility failure may be waived. No WCAG, educational efficacy, full module or pilot readiness claim.
+
+See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.

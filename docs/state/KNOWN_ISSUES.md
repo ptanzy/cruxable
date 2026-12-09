@@ -41,3 +41,16 @@ Official Windows verification and resource closure passed. Historical sandbox li
 
 ## WU05 planning gates
 Approved five exact external assets structurally validated and fully decoded with Pillow; pinned sandboxed decoding still required. Focused source review, official baseline, config/API decisions and explicit authorization pending. WU04 actual commit confirmed; release deferrals remain. No new artwork in live repository.
+
+## WU05 candidate
+Pinned dependency restoration unavailable in implementation environment; official verification pending on owner PC. Fallback browser geometry overlap fixed and rerun. Simplified programmatic robot, balance and exploration visuals; ordering changes via return/re-place; narrow number-line internal scrolling. Comprehensive visual/gameplay polish remains separate; no manual AT/device/educator/controlled performance evidence yet. Do not waive known functional or accessibility failures.
+
+## Revision 3 candidate
+Owner confirmed revision 2 full Windows verification (274 passes including architecture fixtures). Revision 3 corrective scope and evidence supersede the candidate presentation details; see `docs/work_units/CRX-POC-WU05/REVISION_03.md`. Fresh pinned verification and owner manual acceptance pending. No acceptance or commit.
+
+## WU05 revision 4 — engineering POC closeout
+Owner-directed engineering POC acceptance of WU05 revision 4, 2026-12-08 (owner local date). All seven games manually approved at overall gameplay level; official Windows verify passed 284 tests/fixtures (71 unit, 127 tooling, 28 architecture fixtures, 58 browser executions). Actual graph, typecheck, build, resource budgets, installed licensing inventory and audit passed. No known failing automated gate. Acceptance commit pending actual local Git commit; do not invent SHA. WU06 planning only after clean acceptance commit. Earlier candidate/pending statements are historical.
+
+Manual approval is owner-reported overall gameplay/visual review, not itemized accessibility certification. Actual Narrator/assistive technology, physical tablet/pen, actual 200% zoom, comprehensive rendered contrast/focus review, controlled low-end input-to-paint, warm/cold navigation and memory, installed offline verification and educator review remain open before learner-facing release. No known functional or accessibility failure may be waived. No WCAG, educational efficacy, full module or pilot readiness claim.
+
+See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.

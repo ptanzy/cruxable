@@ -33,3 +33,9 @@ See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner accept
 No new external dependencies or lockfile changes. Existing workspace gains five public subpaths; package dependency declarations unchanged. Lockfile SHA-256 remains `54a15c889618ea57b427880b15426baa0e63f5f2e753df2a99c70deb055673f8`. Owner preflight inventoried 143 external packages and reported zero vulnerabilities before implementation; rerun licensing and audit for candidate. Offline restore unavailable in development sandbox. Offline fallback test tooling is not delivered or a runtime dependency.
 
 Owner Windows candidate licensing/audit completed: 143 locked external packages inventoried, esbuild Windows notice from wrapper, zero vulnerabilities reported. External lockfile remains unchanged; no new dependency approval required. Historical sandbox limitations do not supersede local results.
+
+## WU05 candidate
+No new external dependency, no lock resolution change. Existing learning-foundations workspace adds six public subpaths; prior exports preserved. 143 locked external records at official preflight. Candidate installed licensing and audit pending.
+
+## WU05 revision 4 — engineering POC closeout
+Official r04 licensing inventory: 143 external packages; audit zero reported vulnerabilities; no added dependency or lock resolution. See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.
