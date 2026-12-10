@@ -3,7 +3,7 @@
 
 | Slot | Broad deliverable | Required development context | Entry dependency |
 |---|---|---|---|
-| R01 | Recreational shell and registration | activity runtime, private completion; related current specs, fixtures and tests | Accepted foundation / applicable upstream capability |
+| R01 | Educational practice registration and M2 prototype | reviewed objective, activity runtime, observation and private completion | Accepted mathematics POC and scoped prototype |
 | R02 | Memory Island and matching | matching engine, local state; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R03 | Master Code and deduction | constraint generators, solvability fixtures; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R04 | Shape Shifter and spatial puzzles | geometry, accessible manipulation; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |

@@ -19,7 +19,9 @@
     "docs/modules/CORE-05/MODULE_PLAN.md",
     "docs/modules/CORE-05/WORK_UNIT_ROADMAP.md",
     "docs/modules/CORE-05/IMPLEMENTATION_REFERENCES.md",
-    "docs/modules/CORE-05/MODULE_STATE.md"
+    "docs/modules/CORE-05/MODULE_STATE.md",
+    "docs/master/FUTURE_LEARNER_IDENTITY_AND_ACCESS.md",
+    "docs/master/FUTURE_CLOUD_CONTINUITY.md"
   ],
   "upstreamModules": [
     "CORE-01"

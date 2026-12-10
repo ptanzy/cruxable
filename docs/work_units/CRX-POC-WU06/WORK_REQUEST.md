@@ -1,5 +1,5 @@
 # CRX-POC-WU06 — consolidated developer work request, revision 1
-**Status: owner design approved; planning only; implementation NOT authorized.** Origin WU05 acceptance `af4d13ac619d86fd2eb31ee4ebb1b7cfce9c6008`. Scope is synthetic engineering POC, not public release. Read AGENTS, constitution, current state, TECHNICAL_SPEC, SECURITY_PRIVACY_RESOURCES, FIREBASE_SETUP, ACCEPTANCE_MATRIX, RECONCILIATION and FOCUSED_CONTEXT. Use existing secure ZIP exchange; no Codex workflow required.
+**Revision 6 authorization:** strategic documentation reconciliation and a separately authorized Google authentication implementation for adult development. [Project State](../../../PROJECT_STATE.md) records current implementation and acceptance. See the [strategic reconciliation](R06_STRATEGIC_RECONCILIATION.md) and [Google authentication evidence](R06_GOOGLE_AUTHENTICATION.md). The original request below retains its applicable WU06 engineering gates.
 
 ## Required work after explicit implementation authorization
 | Workstream | Deliverable | Module mapping |
@@ -20,3 +20,12 @@ Treat these as internal checkpoints within one WU, not separate released product
 
 ## Approval and non-goals
 Owner approved the design decisions and future master documentation updates in the WU06 final consolidation request. That authorizes planning docs only, not source development or accepting new dependency resolution. Live provider eligibility, exact configuration, origin architecture, source preflight and measured monitoring overhead remain unresolved gates. Do not reopen approved product decisions unless implementation evidence demonstrates a genuine conflict.
+
+## Manual-review refinement — cumulative revision 2
+Owner requested completion of WU06 and documentation updates following observed refresh/chooser logout and activity card feedback. See REFINEMENT_SPEC.md for the narrower implemented candidate and open items, DESIGN_DISCUSSION_ADDENDUM.md for retained product directions, and WU03_RETROSPECTIVE.md for the preliminary reconciliation. Do not treat future cloud, AI, economies, media, licensing or additional artwork as authorized current implementation. Original acceptance requirements retained; unresolved Firebase provider gate explicitly remains open.
+
+## Owner-approved revision 3 refinement
+Implement the hybrid modal identity presentation and locked-navigation fix, retaining all original requirements. See `REFINEMENT_R03.md`; full first-use wizard and actual provider gates remain open.
+
+## Owner-authorized revision 4
+Implement only the hardening and UX scope in REFINEMENT_R04.md; preserve r03. See R04_AUDIT_RESOLUTION.md and R04_VERIFICATION.md. No real provider enablement until the separate eligibility/origin/handoff checkpoint. No commit or acceptance.

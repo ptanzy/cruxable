@@ -1,0 +1,12 @@
+# WU06 cumulative refinement delivery — candidate, not accepted
+
+Reconstructed from the verified focused source archive and integrated r01 replacement files; includes owner's local Uint8Array salt correction. Manual-review refinements: tab-local learner selection and explicit lock hint; authorized refresh recovery; independent chooser/management and persistent profile menu; sectioned professional Account Center; revised copy/status feedback; seven-card consistent launcher, indexed completion lookup, progress summary and stale-revision fallback; v1→v2 migration; added regression cases. No domain, art, dependency lock or external service changes.
+
+Documentation: new master future visual/brand, cloud continuity and intelligence documents; master roadmap, architecture, resource strategy, identity, module plans/context manifests and exporter coverage; retained discussion and preliminary WU03 retrospective; reconciliation gate. Not exhaustive against unavailable full WU03 transcript; no cloud/AI implementation or new WU authorization.
+
+Validation in this environment: source/manifest hashes checked during packaging; global TypeScript 5.8.3 dependency-free strict check for repository, continuity and foundation fixture; TS/TSX transpile syntax checks across 97 files (zero syntax diagnostics at check time); native tooling core suite 48/48 passed (including automatic future-guidance export). Pinned npm ci unavailable (ENOTCACHED, registry DNS lookup failure). No new pinned typecheck, Vite build, browser, audit, architecture, bundle, accessibility or performance pass claimed. Owner prior r01 evidence is historical and does not transfer to r02. See archive reports and README for local verification.
+
+Remaining work: complete final UX and adversarial validation (including cross-tab pending write access invalidation), guided setup/device preferences decision, backup/restore/delete, diagnostics, accessibility and resource measurements, live eligible Firebase integration. Current provider remains synthetic only; actual provider selection/eligibility, approved adult surface/origin, exact dependency resolution and live smoke test require separate verified configuration. WU06 is not closed, accepted or committed. No production learner data.
+
+## Revision 3 candidate
+See `REFINEMENT_R03.md` for UI changes and new tests. Owner r02 verified 76 unit, 128 tooling, actual architecture + 28 fixtures, build/budget/licenses, 62 initial browser passes plus both corrected scenario reruns; r02 audit not confirmed. No new pinned r03 verification claimed.

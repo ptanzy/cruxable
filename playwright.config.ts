@@ -5,6 +5,7 @@ const baseURL = 'http://127.0.0.1:5175';
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
+  workers: 3,
 
   use: {
     baseURL,
@@ -29,7 +30,7 @@ export default defineConfig({
   ],
 
   webServer: [{
-    command: 'npm run preview -w @cruxable/elementary -- --host 127.0.0.1 --port 5175',
+    command: 'npm run preview:synthetic -w @cruxable/elementary',
     url: baseURL,
     reuseExistingServer: false,
     timeout: 30000,

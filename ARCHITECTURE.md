@@ -1,4 +1,10 @@
-# Current architecture — accepted foundations and WU03 engineering POC
+# Current architecture — accepted WU01–WU06 engineering POC foundations
+
+See [Project State](PROJECT_STATE.md) for the accepted baseline and outstanding release gates. This document records accepted boundaries and dated implementation descriptions. Future slices follow the [capability requirements](docs/architecture/FUTURE_CAPABILITY_REQUIREMENTS.md) and require their own authorization.
+
+WU06 R06 uses one [Cruxable application](docs/work_units/CRX-POC-WU06/R06_GOOGLE_AUTHENTICATION.md) at localhost for adult management and learner play. The Account Center loads in-memory Google Auth on demand and uses the original IndexedDB database with provider-scoped identities, ownership checks and explicit local device grants. Production authorization and provider eligibility remain separate.
+
+Curriculum frameworks map to stable Cruxable objectives. Activities declare their objective mappings and emit versioned educational observations. Pure educational logic interprets scoped observations for [Cruxable Intelligence](docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md) and personalized practice. Keep raw observations, interpretation, recommendations, teacher judgment and rewards distinct. Validate reuse across the four [M2 prototypes](docs/master/MASTER_ROADMAP.md#m2-architecture-reuse-validation) before widening runtime contracts.
 WU01 formally accepted and committed by owner. WU02 revision 1 accepted for foundation scope after owner Windows full verify; owner commit confirmed (`9fda5e0961fbef6807acc07e0033707ebe507221`). See `PROJECT_STATE.md` and `docs/work_units/CRX-POC-WU02/FUNCTIONAL_SPEC.md`.
 
 - `apps/elementary`: browser-only React/TS/Vite shell, static preview/dev at 127.0.0.1:5175. Lazy illustrated home and math hubs and Number Builder route, recoverable unknown hash. Only lazy Number Builder consumes public learning-foundations contracts. Existing provisional brand retained.
@@ -16,5 +22,18 @@ B delivery r02 refinement: activity UI uses a single tray and transient native p
 
 See `docs/work_units/CRX-POC-WU03/ACCEPTANCE_REPORT.md` for current owner acceptance, manual evidence, explicit deferrals and release restrictions.
 
-## WU04 accepted engineering scope (commit pending)
+## WU04 accepted engineering scope (committed; historical)
 Three additional lazy mathematics routes, separate bounded number-group and ten-frame domains, five new public foundation subpaths (`/number-groups`, `/ten-frame`, `/factory-build`, `/factory-break`, `/make-ten`), shared WU04 native pointer/presentation helpers and narrow architecture and exact-art gates. Quantity v1 and Number Builder source unchanged; no external dependency or service. Actual owner graph and 19 fixtures passed; 17 approved images and transitive per-route budgets passed. `docs/work_units/CRX-POC-WU04/ACCEPTANCE_REPORT.md` governs acceptance and deferred release checks.
+
+## WU05 accepted architecture
+Seven math routes, distinct pure adapters/domains, approved 22 WebPs, no external runtime dependency or service additions. Accepted WU05 verification 284 counted executions; see acceptance report. WU06 does not change educational rules or artwork.
+
+## WU06 pending architecture (r04)
+Native IndexedDB v3 scoped repositories (profiles, compound account/learner relationships, device, PIN, sessions, slots, evidence, completions and bounded acknowledgement operations), native Web Crypto, synthetic-only provider-neutral management interface, ephemeral grants with device/relationship epochs and generation; pure math domain remains independent. Current single relationship policy fails closed on multiple links; future cardinality is structural only. React app owns tab-local learner selection, revocation signals, route/save fence, lazy modal management and educational recovery. Local-only diagnostics; no auth tokens, network telemetry or real provider. Startup preference is explicit and cannot bypass PIN. 128 operation acknowledgements per learner, CAS for stale replay; educational evidence not pruned. Native dialog retains top layer/inert and adds focus wrapping. See r04 spec and matrix for migration, remaining live auth/origin, production, accessibility and verification gates.
+
+## WU06 revision 5 candidate — gameplay presentation and permission status
+Keep mathematical domain pure. Educational phase, input availability and durable acknowledgement are separate presentation contracts; semantic feedback and stable scene layout must not derive from storage busy. The narrow lazy activity focus helper is permitted only inside approved activity families. Preserve one in-flight durable writer and grant/revision/operation fences; evaluate bounded queue only with measured ordinary input need and explicit failure/recovery contract. Account-scoped management status separates configured learner permission and effective access; a device lock suspends effective access, preserves configuration and clears trust. Contextual controls and profile dirty state reuse repository authorization. No schema or dependency change; r05 remains unaccepted. See WU06 REFINEMENT_R05 and R05_VERIFICATION.
+
+## WU06 R06 engineering POC closeout — 2026-12-10
+
+Owner-approved engineering scope only. See `docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md` for final verification, owner attestations and open release checks. The acceptance commit is to be created locally; earlier candidate statements are historical. WU07 planning is next; no WU07 implementation authorized.

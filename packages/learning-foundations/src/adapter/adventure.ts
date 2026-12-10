@@ -1,3 +1,4 @@
+import {shape,array,matches,count,uniqueInts} from './recovery-json';
 import {fail,integer,keys,ok,record} from '../result';
 import type {Result} from '../result';
 import {line,jump,reachable} from '../domain/number-line';
@@ -73,4 +74,41 @@ function step(s:State,a:Action):Result<State>{if(!record(a))return fail('INVALID
  if(p.kind==='number-explorer'&&b.kind===p.kind){if(a.type==='answer'&&(p.mode==='sequence'?p.choices:p.values).includes(a.value)){if(p.mode==='ordering'&&b.answer.includes(a.value))return fail('DUPLICATE','action');return edit(f({...b,answer:f(p.mode==='ordering'?[...b.answer,a.value]:[a.value])}),'Stone selected.');}if(a.type==='remove'&&b.answer.includes(a.value))return edit(f({...b,answer:f(b.answer.filter(v=>v!==a.value))}),'Stone returned.');}return fail('INVALID_ACTION','action');}
 const skillIds=(kind:Kind)=>kind==='number-jump'?['math.number.line']:kind==='balance-it'?['math.number.equality']:['math.number.compare','math.number.order','math.number.sequence'];
 export function definition(kind:Kind,config:Config){return f({schemaVersion:1,contentId:`crx.math.${kind}.synthetic`,contentVersion:1,activityId:`crx.math.${kind}`,kind:`math.${kind}`,generatorVersion:kind==='number-jump'?2:1,locale:'en-US',skillIds:f(skillIds(kind)),provenance:f({origin:'original-cruxable',reviewStatus:'synthetic-only'}),instructionKey:`math.${kind}.target`,feedbackKey:`math.${kind}.feedback`,config});}
-export function create(kind:Kind,input:unknown){const descriptor:ActivityDescriptor<Config,State,Action,Readonly<{completed:number;count:number}>>=f({kind:`math.${kind}`,schemaVersion:1,validate:(v:unknown)=>validate(kind,v),initial(c:Config){const r=generate(kind,c);if(!r.ok)return r;const p=r.value[0]!;return ok(f({config:c,problems:r.value,index:0,completed:0,phase:'playing' as const,board:initialBoard(p,c),history:f([]),message:instruction(p),assisted:false,checks:0}));},step,complete(s:State){return s.phase==='finished'?ok(f({completed:s.completed,count:s.config.count})):fail('OBJECTIVE_NOT_MET','state');}});const registry=createRegistry([descriptor]);if(!registry.ok)return registry;const catalog=createSkillCatalog([...skills,...factorySkills,...adventureSkills]);if(!catalog.ok)return catalog;const envelope=validateEnvelope(input,registry.value,descriptor,{generatorVersion:kind==='number-jump'?2:1,locales:['en-US'],instructionKeys:[`math.${kind}.target`],feedbackKeys:[`math.${kind}.feedback`],skillCatalog:catalog.value});if(!envelope.ok)return envelope;if(envelope.value.activityId!==`crx.math.${kind}`||JSON.stringify(envelope.value.skillIds)!==JSON.stringify(skillIds(kind)))return fail('INVALID_ID','activity');return createActivity(registry.value,descriptor,envelope.value.config);}
+export function create(kind:Kind,input:unknown,recovery?:unknown){const descriptor:ActivityDescriptor<Config,State,Action,Readonly<{completed:number;count:number}>>=f({kind:`math.${kind}`,schemaVersion:1,validate:(v:unknown)=>validate(kind,v),initial(c:Config){const r=generate(kind,c);if(!r.ok)return r;const p=r.value[0]!;return ok(f({config:c,problems:r.value,index:0,completed:0,phase:'playing' as const,board:initialBoard(p,c),history:f([]),message:instruction(p),assisted:false,checks:0}));},step,restore:restoreAdventure,complete(s:State){return s.phase==='finished'?ok(f({completed:s.completed,count:s.config.count})):fail('OBJECTIVE_NOT_MET','state');}});const registry=createRegistry([descriptor]);if(!registry.ok)return registry;const catalog=createSkillCatalog([...skills,...factorySkills,...adventureSkills]);if(!catalog.ok)return catalog;const envelope=validateEnvelope(input,registry.value,descriptor,{generatorVersion:kind==='number-jump'?2:1,locales:['en-US'],instructionKeys:[`math.${kind}.target`],feedbackKeys:[`math.${kind}.feedback`],skillCatalog:catalog.value});if(!envelope.ok)return envelope;if(envelope.value.activityId!==`crx.math.${kind}`||JSON.stringify(envelope.value.skillIds)!==JSON.stringify(skillIds(kind)))return fail('INVALID_ID','activity');return createActivity(registry.value,descriptor,envelope.value.config,recovery);}
+
+/** Compact board checkpoint. Only validated semantic values and bounded history;
+ * generated immutable content is recorded once and compared on recovery. */
+type CompactBoard=Readonly<{kind:'number-jump';trail:readonly number[];answer:number|null}|{kind:'balance-it';placed:readonly number[]}|{kind:'number-explorer';answer:readonly number[]}>;
+function compact(b:Board):CompactBoard {return b.kind==='number-jump'?{kind:b.kind,trail:b.line.trail,answer:b.answer}:b.kind==='balance-it'?{kind:b.kind,placed:b.balance.pieces.filter(w=>!w.fixed&&w.location===b.balance.editable).map(w=>w.id)}:{kind:b.kind,answer:b.answer};}
+export function encodeAdventureRecovery(s:State){return {version:1,config:s.config,problems:s.problems,index:s.index,completed:s.completed,phase:s.phase,board:compact(s.board),history:s.history.map(compact),assisted:s.assisted,checks:s.checks};}
+function decodeBoard(v:unknown,p:Problem,c:Config):Board|null {
+ if(p.kind==='number-jump'&&'jumpSizes'in c&&shape(v,['kind','trail','answer'])&&v.kind===p.kind&&array(v.trail,65)&&v.trail.length>0&&v.trail.every(n=>integer(n,c.min,c.max))&&(v.answer===null||(p.mode==='distance'&&integer(v.answer,0,20)))){
+    const trail=v.trail as readonly number[];if(trail.length<65&&trail[0]!==p.start)return null;
+    for(let i=1;i<trail.length;i++){const delta=trail[i]!-trail[i-1]!;if(!c.jumpSizes.includes(Math.abs(delta))||!c.directions.includes(delta>0?'forward':'backward'))return null;}
+    // A full suffix can begin after the challenge start due to the existing 65-point cap.
+    return f({kind:p.kind,line:f({min:c.min,max:c.max,start:p.start,position:trail.at(-1)!,trail:f([...trail])}),answer:v.answer});
+ }
+ if(p.kind==='balance-it'&&shape(v,['kind','placed'])&&v.kind===p.kind&&uniqueInts(v.placed,0,59,60)){
+    let b=unwrap(balance(p.editable,p.given));for(const id of v.placed){const r=moveWeight(b,id,p.editable);if(!r.ok)return null;b=r.value;}return f({kind:p.kind,balance:b});
+ }
+ if(p.kind==='number-explorer'&&shape(v,['kind','answer'])&&v.kind===p.kind&&uniqueInts(v.answer,0,20,p.mode==='ordering'?p.values.length:1)&&v.answer.every(n=>(p.mode==='sequence'?p.choices:p.values).includes(n)))return f({kind:p.kind,answer:f([...v.answer])});
+ return null;
+}
+function adjacent(a:Board,b:Board,p:Problem):boolean {
+ const x=compact(a),y=compact(b);
+ if(x.kind==='number-jump'&&y.kind===x.kind){const trailMatch=matches(y.trail,x.trail),oneJump=matches(y.trail,[...x.trail.slice(-64),y.trail.at(-1)]);return (trailMatch&&p.kind==='number-jump'&&p.mode==='distance'&&y.answer!==null)||(oneJump&&x.answer===y.answer&&!trailMatch);}
+ if(x.kind==='balance-it'&&y.kind===x.kind)return x.placed.filter(i=>!y.placed.includes(i)).length+y.placed.filter(i=>!x.placed.includes(i)).length===1;
+ if(x.kind==='number-explorer'&&y.kind===x.kind&&p.kind===x.kind){if(p.mode!=='ordering')return y.answer.length===1||(x.answer.length===1&&y.answer.length===0);return matches(y.answer,[...x.answer,y.answer.at(-1)])||x.answer.some(n=>matches(y.answer,x.answer.filter(i=>i!==n)));}
+ return false;
+}
+function restoreAdventure(initial:State,v:unknown):Result<State>{
+ const invalid=()=>fail('INVALID_SNAPSHOT','snapshot');
+ if(!shape(v,['version','config','problems','index','completed','phase','board','history','assisted','checks'])||v.version!==1||!matches(v.config,initial.config)||!matches(v.problems,initial.problems)||!integer(v.index,0,initial.config.count-1)||!integer(v.completed,0,initial.config.count)||!['playing','success','finished'].includes(v.phase as string)||typeof v.assisted!=='boolean'||!count(v.checks)||!array(v.history,64))return invalid();
+ const phase=v.phase as State['phase'],success=phase!=='playing';if(v.completed!==v.index+(success?1:0)||(phase==='finished'&&v.completed!==initial.config.count)||(success&&v.checks===0))return invalid();
+ const p=initial.problems[v.index]!;const b=decodeBoard(v.board,p,initial.config);if(!b)return invalid();
+ const history:Board[]=[];for(const row of v.history){const x=decodeBoard(row,p,initial.config);if(!x||(history.length&&!adjacent(history.at(-1)!,x,p)))return invalid();history.push(x);}if(history.length&&!adjacent(history.at(-1)!,b,p))return invalid();
+ const restored=f({...initial,index:v.index,completed:v.completed,phase,board:b,history:f(history),assisted:v.assisted,checks:v.checks,message:phase==='finished'?`You completed all ${v.completed} challenges!`:phase==='success'?'Correct! Continue when you are ready.':instruction(p)});
+ // Validate successful boards by asking the original checked transition, without emitting evidence or callbacks.
+ if(success){const proof=step(f({...restored,phase:'playing',completed:v.index}),{type:'check'});if(!proof.ok||proof.value.phase!=='success')return invalid();}
+ return ok(restored);
+}

@@ -1,3 +1,5 @@
+import {shape,array,matches} from './recovery-json';
+import {validateQuantity,quantity} from '../domain/index';
 import { keys, record } from '../result';
 import { advance, createHistory, emptyPiles, equalsTarget, total, undo, reset } from '../domain/index';
 import type { History, QuantityAction } from '../domain/index';
@@ -30,8 +32,8 @@ export function observe(state: CompositionState) {
 /** Synthetic proof adapter. No public game, score, event pipeline or persistence. */
 export function createComposition(input: unknown, seed: unknown) { return createAdapter<CompositionAction>(input, seed, false); }
 /** Production two-pile composition. The synthetic adapter remains one-pile. */
-export function createNumberBuilderComposition(input: unknown, seed: unknown) { return createAdapter<NumberBuilderAction>(input, seed, true); }
-function createAdapter<A extends NumberBuilderAction>(input: unknown, seed: unknown, twoPiles: boolean) {
+export function createNumberBuilderComposition(input: unknown, seed: unknown, recovery?:unknown) { return createAdapter<NumberBuilderAction>(input, seed, true, recovery); }
+function createAdapter<A extends NumberBuilderAction>(input: unknown, seed: unknown, twoPiles: boolean,recovery?:unknown) {
     const content = validateComposition(input); if (!content.ok) return content;
     const generated = generateProblem(content.value, seed); if (!generated.ok) return generated;
     const problem = generated.value, definition = content.value;
@@ -41,6 +43,7 @@ function createAdapter<A extends NumberBuilderAction>(input: unknown, seed: unkn
             const h = createHistory(emptyPiles(), problem.constraints);
             return h.ok ? ok(Object.freeze({ definition, problem, history: h.value })) : h;
         },
+        restore(initial:CompositionState,value:unknown) { return twoPiles?restoreComposition(initial,value):fail('INVALID_SNAPSHOT','snapshot'); },
         step(state: CompositionState, action: A) {
             // Composition uses one open pile. Transfers belong to independent kernel proof.
             if (!record(action)) return fail('INVALID_TYPE', 'action');
@@ -55,5 +58,17 @@ function createAdapter<A extends NumberBuilderAction>(input: unknown, seed: unkn
         }
     });
     const registry: Result<Registry> = createRegistry([descriptor]); if (!registry.ok) return registry;
-    return createActivity(registry.value, descriptor, content.value.config);
+    return createActivity(registry.value, descriptor, content.value.config,recovery);
+}
+
+/** WU06 basic Number Builder uses one editable pile; restore only its permitted moves. */
+export function encodeNumberBuilderRecovery(s:CompositionState){return {version:1,problem:s.problem,current:s.history.current.left,previous:s.history.previous.map(x=>x.left)};}
+function restoreComposition(initial:CompositionState,v:unknown):Result<CompositionState>{
+    const invalid=()=>fail('INVALID_SNAPSHOT','snapshot');
+    if(!shape(v,['version','problem','current','previous'])||v.version!==1||!matches(v.problem,initial.problem)||!array(v.previous,120))return invalid();
+    const current=validateQuantity(v.current,initial.problem.constraints);if(!current.ok)return invalid();
+    const previous=[];for(const value of v.previous){const q=validateQuantity(value,initial.problem.constraints);if(!q.ok)return invalid();previous.push(q.value);}
+    const sequence=[...previous,current.value];for(let i=1;i<sequence.length;i++){const a=sequence[i-1]!,b=sequence[i]!;if(([a.ones!==b.ones,a.fives!==b.fives,a.tens!==b.tens].filter(Boolean).length)!==1)return invalid();}
+    const piles=(left:ReturnType<typeof quantity>)=>Object.freeze({left,right:quantity()});
+    return ok(Object.freeze({...initial,history:Object.freeze({initial:initial.history.initial,current:piles(current.value),previous:Object.freeze(previous.map(piles))})}));
 }

@@ -76,3 +76,5 @@ catch (err) {
     }
     throw err;
 } git(root, ['add', 'alias.md']); git(root, ['commit', '-qm', 'link fixture']); assert.throws(() => tree(root), /Unsupported Git entry/); });
+
+test('future master guidance included automatically in planning capsules',t=>{const p='docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md';const q='docs/master/FUTURE_CLOUD_CONTINUITY.md';const r='docs/master/FUTURE_VISUAL_AND_BRAND_DIRECTION.md';const root=fixture(t,{...capsule,[p]:'# Intelligence\n',[q]:'# Continuity\n',[r]:'# Brand\n'});const entries=buildContext(root,{workUnit:'CRX-POC-WU07',mode:'planning'});const manifest=scratchVerify(entries);for(const file of [p,q,r]){assert.ok(entries.has(file));assert.ok(manifest.requiredDocuments.includes(file));assert.equal(manifest.fileHashes[file],sha(entries.get(file)));}clean(root);});

@@ -19,7 +19,9 @@
     "docs/modules/EDU-01/MODULE_PLAN.md",
     "docs/modules/EDU-01/WORK_UNIT_ROADMAP.md",
     "docs/modules/EDU-01/IMPLEMENTATION_REFERENCES.md",
-    "docs/modules/EDU-01/MODULE_STATE.md"
+    "docs/modules/EDU-01/MODULE_STATE.md",
+    "docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md",
+    "docs/master/FUTURE_LEARNER_IDENTITY_AND_ACCESS.md"
   ],
   "upstreamModules": [
     "CORE-05",

@@ -3,7 +3,7 @@
 
 | Slot | Broad deliverable | Required development context | Entry dependency |
 |---|---|---|---|
-| R01 | Template/config preview foundation | validated schemas, runtime, editor controls; related current specs, fixtures and tests | Accepted foundation / applicable upstream capability |
+| R01 | WU10 partial template/config preview foundation | valid portable configuration, objectives and accessible runtime preview | CORE-04 configuration slice; connected educator authorization deferred |
 | R02 | Custom sections and lesson builder | content hierarchy, draft state, metadata; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R03 | Activity and game parameter editors | registry, validators, allowed parameter ranges; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R04 | Scenario and mission editor | narrative/reward contracts, approved limits; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |

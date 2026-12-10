@@ -19,7 +19,9 @@
     "docs/modules/LEARN-02/MODULE_PLAN.md",
     "docs/modules/LEARN-02/WORK_UNIT_ROADMAP.md",
     "docs/modules/LEARN-02/IMPLEMENTATION_REFERENCES.md",
-    "docs/modules/LEARN-02/MODULE_STATE.md"
+    "docs/modules/LEARN-02/MODULE_STATE.md",
+    "docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md",
+    "docs/master/FUTURE_CLOUD_CONTINUITY.md"
   ],
   "upstreamModules": [
     "CORE-03",

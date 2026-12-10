@@ -3,10 +3,10 @@
 
 | Slot | Broad deliverable | Required development context | Entry dependency |
 |---|---|---|---|
-| R01 | XP and completion rules | event contracts, replay fixtures; related current specs, fixtures and tests | Accepted foundation / applicable upstream capability |
+| R01 | WU08 private XP and completion rules | eligible events, caps, replay and evidence independence | Accepted WU06 completion contracts; scheduled after WU10 |
 | R02 | Coins and atomic ledger | storage transactions, idempotency and balance tests; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R03 | Achievements and milestones | event rules, skill evidence, config; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
-| R04 | Shop and inventory | catalog validation, atomic purchase, ownership; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
+| R04 | WU09 small cosmetic shop and inventory | compact catalog, atomic purchase, ownership and privacy | WU08 ledger and achievements |
 | R05 | Layered character customization | asset anchors, owned selections, UI; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R06 | Static dioramas and companions | slots, asset packs, no background simulation; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R07 | Missions and goals | activity configs, reward policy, savings; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |

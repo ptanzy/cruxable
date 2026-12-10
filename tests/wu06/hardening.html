@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>WU06 hardening fixture</title><body><pre id="result">Running</pre><script type="module">
+import {exerciseHardening} from './hardening-fixture.ts';
+try {document.querySelector('#result').textContent=JSON.stringify({pass:await exerciseHardening()});}catch(e){document.querySelector('#result').textContent=JSON.stringify({error:e instanceof Error?e.stack:'UNKNOWN'});}
+</script></body></html>

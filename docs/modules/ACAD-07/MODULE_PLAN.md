@@ -2,6 +2,9 @@
 Status: planned; no implementation. Applicability: Pre-K–12. Initial planning slots: 6; estimated delivery packages 5–8 (not time estimates, not full grade coverage).
 
 ## Purpose and scope
+
+Plan a private, educator-reviewed branching character and interpersonal learning scenario in the [M2 cross-subject milestone](../../master/MASTER_ROADMAP.md#m2-architecture-reuse-validation). Record choices and reflection with care and avoid behavioral rankings or virtue scores.
+
 Start with bounded commands, later blocks/text. Untrusted student code cannot access browser secrets or arbitrary network. No runtime AI required.
 
 ## Dependencies and consumers

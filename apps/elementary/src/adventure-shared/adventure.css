@@ -18,3 +18,9 @@
 
 /* Virtual camera: the mathematical world is fixed, the viewport tracks the robot. */
 .w5-camera{position:relative;overflow:hidden;min-width:0;width:100%;border-radius:.8rem;background:linear-gradient(#59b9ed,#c6f1ff);padding:.5rem 0;isolation:isolate}.w5-camera .w5-line{transition:transform .28s ease-out;will-change:transform}.w5-camera .w5-robot{transition:left .28s ease-out}.w5-camera .w5-platform{box-sizing:border-box}.w5-camera .w5-platforms{left:0}.w5-camera .w5-line{height:176px}.w5-jumps button{flex:0 0 auto}.w5-jumps .w5-actions{padding:0}.w5-camera .w5-platform.current{outline-offset:-3px}.w5-board{overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){.w5-camera .w5-line,.w5-camera .w5-robot{transition:none!important;will-change:auto}}
+
+/* R05: reserve normal message space; larger text can expand without clipping. */
+.w5-speech{min-block-size:5.5lh}.w5-live{min-block-size:2lh}.w5-instruction{min-block-size:4rem}.w5-scene[data-action-pending=true] button[aria-disabled=true]{cursor:wait}
+
+.w5-feedback-region{display:grid;align-items:start;min-block-size:6rem;min-width:0}
+@media(max-width:700px){.w5-speech{min-block-size:6lh}.w5-feedback-region{min-block-size:8rem}}

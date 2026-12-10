@@ -16,3 +16,35 @@ h1 { font-size:clamp(1.7rem,4vw,2.7rem); line-height:1.1; letter-spacing:-.025em
 button{font:inherit;cursor:pointer;} button[aria-disabled=true]{cursor:default;} .action-link{box-shadow:0 3px 0 #142b65;}.action-link:hover{background:#193878;}
 @keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.hub-hero{grid-template-columns:minmax(0,1fr);min-height:0;}.hub-guides{height:12rem;}.activity-card{grid-template-columns:minmax(0,1fr);}.activity-card img{max-width:24rem;}.header-inner{gap:.35rem;}}
+.wu06-panel,.wu06-save{padding:1rem;margin:.5rem 0 1rem;background:#fff;color:#172c50;border:2px solid #b3c5e6;border-radius:.75rem;overflow-wrap:anywhere}.wu06-panel button,.wu06-save button,.wu06-entry button{min-height:44px;padding:.5rem .8rem;border:1px solid #627aa3;border-radius:.5rem;color:#173467;background:#f5f8ff;font-weight:650}.wu06-panel button:disabled,.wu06-save button:disabled{opacity:.6;cursor:default}.wu06-entry{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem 0}.wu06-entry strong{max-width:100%;overflow-wrap:anywhere}.wu06-save p{margin:.25rem 0}.wu06-panel a{display:inline-block;margin:.5rem;padding:.4rem}.wu06-panel [role=alert],.wu06-save [role=alert]{font-weight:650;color:#8b2424}
+/* WU06 launcher and persistent learner controls: reuse established tokens and artwork. */
+.header .wu06-entry{margin:0;padding:.3rem;max-width:100%;overflow-wrap:anywhere;gap:.35rem}.header .wu06-entry strong{color:#173467}.header .wu06-entry button{font-size:.85rem}.activity-launch{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.activity-launch a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:7.5rem;box-sizing:border-box;text-align:center}.secondary-launch{padding:.5rem .9rem;border:2px solid #214a8f;border-radius:.55rem;color:#214a8f;background:#fff;font-weight:700}.wu06-profile{border:1px solid #b5c2d4;border-radius:.75rem;padding:.8rem;margin:.6rem 0}.wu06-profile strong{min-width:8rem}.wu06-entry button:disabled{opacity:.7;cursor:default}
+
+.header-accounts { display:flex; align-items:center; gap:.5rem; max-width:100%; min-width:0; }
+.header .wu06-entry { padding:0; display:flex; max-width:100%; min-width:0; }
+.header .wu06-entry > button { display:flex; align-items:center; gap:.55rem; text-align:start; padding:.4rem .65rem; max-width:100%; min-width:0; }
+.learner-trigger-copy { display:grid; min-width:0; line-height:1.3; }
+.learner-trigger-copy small { font-weight:500; color:#415675; font-size:.76rem; }
+.learner-chevron { color:#274ba0; }
+.account-icon { width:1.2rem; height:1.2rem; flex:none; }
+.learner-avatar,.manager-avatar { display:grid; place-items:center; width:2.65rem; height:2.65rem; border-radius:50%; flex:none; line-height:1; background:#e1e8f2; color:#405675; }
+.learner-avatar { font-size:1.35rem; }
+.header .learner-avatar { width:1.9rem; height:1.9rem; font-size:1.1rem; }
+.avatar-star { background:#fff0ce; color:#865c0b; }
+.avatar-rocket { background:#dce9ff; color:#23459c; }
+.avatar-blocks { background:#e1f2e9; color:#266343; }
+.account-trigger { display:grid; place-items:center; min-width:44px; min-height:44px; flex:none; padding:.15rem; background:transparent; border:0; border-radius:50%; }
+.manager-avatar { position:relative; font-size:.85rem; font-weight:750; }
+.manager-authenticated,.manager-locked { background:#397493; color:#fff; }
+.manager-lock { position:absolute; right:-.15rem; bottom:-.08rem; display:grid; place-items:center; width:1.15rem; height:1.15rem; border:1px solid #19366c; border-radius:50%; color:#19366c; background:#fff; }
+.manager-lock .account-icon { width:.8rem; height:.8rem; }
+.activity-launch a{min-height:48px;padding:.65rem 1.1rem;text-decoration:none}.activity-launch .secondary-launch:hover{background:#edf3ff;text-decoration:none}.activity-progress{display:grid;gap:.3rem;margin:.5rem 0 1rem}.activity-progress p{margin:0}.activity-progress progress{display:block;width:100%;height:.6rem;accent-color:#26734f;border:0;border-radius:1rem;overflow:hidden;background:#dce5f2}.activity-progress progress::-webkit-progress-bar{background:#dce5f2;border-radius:1rem}.activity-progress progress::-webkit-progress-value{background:#26734f;border-radius:1rem}.activity-progress progress::-moz-progress-bar{background:#26734f;border-radius:1rem}
+/* Native dialog shell: also used by future short confirmations. */
+.crx-modal{border:1px solid #bdcbe0;border-radius:1rem;padding:0;color:#17233b;background:#fff;max-width:calc(100vw - 2rem);max-height:calc(100dvh - 2rem);width:min(60rem,calc(100vw - 2rem));overflow:auto;box-shadow:0 18px 60px #10234755;overscroll-behavior:contain}.crx-modal::backdrop{background:#10213ab8}.crx-modal-small{width:min(26.25rem,calc(100vw - 2rem))}.crx-modal-medium{width:min(40rem,calc(100vw - 2rem))}.crx-modal-workspace{width:min(75rem,calc(100vw - 2rem))}body:has(.crx-modal[open]){overflow:hidden}
+@media(max-width:640px){.crx-modal{max-width:calc(100vw - 1rem);max-height:calc(100dvh - 1rem);width:calc(100vw - 1rem);border-radius:.75rem}.header .wu06-entry{max-width:100%}}
+.launch-confirm{padding:1.25rem}.launch-confirm h2{font-size:1.35rem}.launch-confirm .wu06-row{display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}.launch-confirm button{min-height:44px;border:1px solid #a9b9d1;border-radius:.5rem;background:#fff;padding:.55rem .9rem;font-weight:650;color:#173467}.launch-confirm .confirm-primary{background:#2449a0;color:#fff;border-color:#2449a0}
+
+.save-invitation{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;background:#f5f8ff;color:#192d60;border:1px solid #c9d8ee;border-radius:.8rem;padding:.8rem 1rem;margin:1rem 0}.save-invitation h2{font-size:1.15rem;margin:0}.save-invitation p{margin:.25rem 0}.save-invitation button{min-height:44px;border:1px solid #2449a0;background:#2449a0;color:white;font:inherit;font-weight:700;border-radius:.5rem;padding:.5rem 1rem;cursor:pointer}
+
+/* R05: pending actions retain geometry and focus. The session hook guards all mutations. */
+.wu06-save{min-block-size:3.5rem}.wu06-save p{min-block-size:1.5lh}.workshop[data-action-pending=true] button[aria-disabled=true],.w4-scene[data-action-pending=true] button[aria-disabled=true],.w5-scene[data-action-pending=true] button[aria-disabled=true]{cursor:wait;outline-offset:2px;box-shadow:none;color:#354965;background-color:#e1e9f5}.workshop[data-action-pending=true] button[aria-disabled=true]:focus-visible,.w4-scene[data-action-pending=true] button[aria-disabled=true]:focus-visible,.w5-scene[data-action-pending=true] button[aria-disabled=true]:focus-visible{outline:3px solid #315bb4}

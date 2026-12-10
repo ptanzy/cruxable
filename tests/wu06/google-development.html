@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>WU06 shared repository auth fixture</title>
+<pre id="result" role="status">Loading</pre>
+<script type="module">
+import { exerciseGoogleDevelopment } from './google-development-fixture.ts';
+const result = document.querySelector('#result');
+window.exerciseGoogleDevelopment = exerciseGoogleDevelopment;
+result.textContent = 'Ready';
+</script></html>

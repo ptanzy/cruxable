@@ -1,4 +1,15 @@
-# Project state — WU05 consolidated planning
+# Project state — WU06 Revision 6 engineering acceptance
+
+| Current declaration | Status | Evidence |
+|---|---|---|
+| WU01–WU05 baseline | accepted | WU05 acceptance recorded at `af4d13ac619d86fd2eb31ee4ebb1b7cfce9c6008`. |
+| WU06 | accepted | Engineering POC scope only; owner closeout and evidence in [acceptance report](docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md). Acceptance commit pending. |
+| WU06 R06 Google authentication | verified | The unified localhost Account Center uses lazy Firebase Auth and the original learner database. [Google authentication implementation evidence](docs/work_units/CRX-POC-WU06/R06_GOOGLE_AUTHENTICATION.md) and [Account Center refinement evidence](docs/work_units/CRX-POC-WU06/R06_ACCOUNT_CENTER_REFINEMENT.md). |
+| WU06 R06 strategic reconciliation | documented | [Implementation and verification report](docs/work_units/CRX-POC-WU06/R06_STRATEGIC_RECONCILIATION.md). |
+| WU06 A03 live verification | verified | Owner-reported live development walkthrough and same-account reauthentication; see [acceptance report](docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md). Production eligibility remains separate. |
+| WU07–WU11 | planned | [POC milestone plan](docs/milestones/POC/MILESTONE_PLAN.md) owns sequence and dependencies. |
+
+WU06 engineering POC accepted by the owner, with full integrated verification and live A03 recorded in the acceptance report. Spoken assistive-technology and release-device evidence remain open unless specifically recorded there. No instructional, pilot or production authorization. Dated candidate notes below are historical.
 2026-12-05/06: WU01 formally accepted and committed by the owner. Owner confirmed Git ancestry, standalone preview at 5175, baseline verification and existing third-party notices. Historical WU01 reports are preserved. The focused WU02 revision 1 source archive records clean Git HEAD `e04e0f9a2e1a9c8e262262a9af2fd61a742901a9` (planning commit, not asserted to be the WU01 acceptance SHA). Owner-provided Git log on 2026-12-07 confirms WU01 acceptance commit `1f394f9` and WU02 acceptance commit `9fda5e0961fbef6807acc07e0033707ebe507221`.
 
 ## Current milestone
@@ -62,3 +73,16 @@ See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.
 
 ## WU06 planning consolidation — 2026-12-09
 Owner-approved design direction; revision 1 planning delivery only, actual planning commit pending. Origin accepted WU05 `af4d13ac619d86fd2eb31ee4ebb1b7cfce9c6008`. See `docs/work_units/CRX-POC-WU06/WORK_REQUEST.md`, `TECHNICAL_SPEC.md`, `ACCEPTANCE_MATRIX.md`, `SECURITY_PRIVACY_RESOURCES.md`, `FIREBASE_SETUP.md`, `RECONCILIATION.md` and `FOCUSED_CONTEXT.md`. All seven activities remain accepted engineering POC; WU06 proposes local profiles, guest/self-managed mode, adult-only Firebase Auth in eligible test context, local PIN recovery, IndexedDB, typed evidence/completion, backup/restore and bounded diagnostics. No source, art, cloud learner data, analytics, reward or media implementation authorized. Google eligibility and adult origin/handoff, SDK/license/size, focused source and official baseline verification remain pending. Existing release limitations preserved.
+
+## WU06 refinement engineering candidate — 2026-12-09
+Authorized integrated work began from `827e7f070b128b4541191323c731ffc1338d3315`. Prior owner verification applied integrated r01 with the local Uint8Array salt correction; owner reported full serial browser rerun and audit passing. Manual testing exposed learner context loss on refresh and chooser opening; the cumulative refinement candidate addresses these with tab-local non-credential hints, PIN-safe re-entry, separate navigation and activity launch controls. See `docs/work_units/CRX-POC-WU06/REFINEMENT_SPEC.md` and `REFINEMENT_REPORT.md`. New source, migration and tests remain pending pinned local verification and manual acceptance; live Google eligibility/integration remains blocked, no production data. Earlier planning-only statements are historical; no acceptance or commit of WU06. Future documentation reconciled without authorizing cloud/AI or new assets.
+
+## WU06 revision 3 modal refinement candidate
+Owner approved modal-based identity UI after r02 manual screenshots. Cumulative r03 supersedes r02 implementation candidate, preserving its documentation and corrected tests. See `docs/work_units/CRX-POC-WU06/REFINEMENT_R03.md`. Actual local r03 verification, manual acceptance, eligible live provider and closeout remain pending. No acceptance or commit.
+
+## WU06 revision 4 — current status and incremental exchange
+Independent r03 official verification passed; focus containment and other audit findings remain acceptance blockers. R04 implementation candidate incorporates the audit corrections; the owner additionally approved secure incremental revision exchange to retain the verified r03 tree without a stash. The r04 incremental kit adds tooling and governance documentation only to the earlier r04 application payload. Exact checkpoint verification, migration, full Windows verify, manual review and live adult authentication remain open. WU06 is not accepted or committed.
+
+## WU06 R06 engineering POC closeout — 2026-12-10
+
+Owner-approved engineering scope only. See `docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md` for final verification, owner attestations and open release checks. The acceptance commit is to be created locally; earlier candidate statements are historical. WU07 planning is next; no WU07 implementation authorized.

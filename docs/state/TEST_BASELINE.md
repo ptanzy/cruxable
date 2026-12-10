@@ -1,4 +1,6 @@
 # WU01 test baseline — 2026-12-05
+
+For the current accepted engineering scope see [Project State](../../PROJECT_STATE.md) and the [WU06 R06 verification evidence](../work_units/CRX-POC-WU06/R06_STRATEGIC_RECONCILIATION.md#verification). The dated results below are historical.
 Owner Windows final `npm run verify` output supplied in conversation (15:24 local). All commands completed, zero failing gates. Earlier sandbox registry failures are historical and resolved locally. Owner subsequently confirmed Node v24.19.0, npm 11.21.3 and Git 2.19.1.windows.1. Chromium 156.0.8078.4 (desktop and emulated iPad gen 7 via Chromium).
 
 | Command | Observed result |
@@ -77,3 +79,24 @@ See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.
 
 ## WU06 planning
 No new runtime tests executed. Preserve WU05 accepted counts, actual graph and resource evidence. Fresh official baseline verify after planning commit, then WU06 acceptance matrix.
+
+## WU06 refinement engineering candidate — 2026-12-09
+Authorized integrated work began from `827e7f070b128b4541191323c731ffc1338d3315`. Prior owner verification applied integrated r01 with the local Uint8Array salt correction; owner reported full serial browser rerun and audit passing. Manual testing exposed learner context loss on refresh and chooser opening; the cumulative refinement candidate addresses these with tab-local non-credential hints, PIN-safe re-entry, separate navigation and activity launch controls. See `docs/work_units/CRX-POC-WU06/REFINEMENT_SPEC.md` and `REFINEMENT_REPORT.md`. New source, migration and tests remain pending pinned local verification and manual acceptance; live Google eligibility/integration remains blocked, no production data. Earlier planning-only statements are historical; no acceptance or commit of WU06. Future documentation reconciled without authorizing cloud/AI or new assets.
+
+## WU06 r02 owner evidence and r03 candidate
+Owner Windows r02 verification: typecheck passed, 76 unit and 128 tooling tests, actual graph + 28 fixtures, Vite build and resource budget, 143 package inventory; 62/64 initial E2E pass, both protected-refresh scenarios then passed after owner inserted unlock synchronization and used actual plus-button interaction. Thus all 64 scenarios passed across runs; not a single complete green run, audit not confirmed. Shell JS 206970 raw / 65651 gzip. r03 incorporates corrections and changes UI/tests; fresh full verification and manual acceptance pending.
+
+## WU06 revision 3 independent audit and r04 candidate — 2026-12-10
+R03 independent unchanged Windows verify passed 76 unit, 128 tools, 66 browser, 28 graph fixtures (298), plus actual graph, typecheck, build, budgets, licenses 143, audit zero. Shell 219175 raw / 69324 gzip, JS 208558 raw / 66029 gzip. Independent focus containment probe failed. R04 source checks only; 48 native tooling core tests, strict dependency-free TS subset, syntax checks; pinned npm restoration and Chromium navigation blocked in container. Expected 72 browser executions; no official r04 result yet. See R04_VERIFICATION.md; live A03 and manual gates open.
+
+## WU06 r04 incremental exchange tooling
+The original r04 application payload is retained. Native Linux Node 22.16.0 focused tooling run: 48 existing core + 18 new incremental tests = 66 passed. Expected full suite after adding 18 tests: 76 unit, 146 tooling, 72 browser, 28 architecture fixtures (322 counted executions); all pinned Windows gates still require execution. No new application dependencies. See secure incremental exchange governance and R04_VERIFICATION.md.
+
+## WU06 r04 actual evidence and r05 expectation
+Owner reports Windows r04 76 unit, 146 tooling, 28 graph fixtures and 72 browser executions across two runs (322 counted); full command stopped at 4 browser failures, corrected selector/cleanup focused rerun passed 4/4; audit not reported. Build/budgets/licensing passed; shell 69,747 gzip. R05 expected 76 unit, 146 tools, 28 graph fixtures, 86 browser executions (336 total); local pinned verification pending. Native focused core/incremental tooling 66/66 and strict dependency-free repository fixture subset passed in delivery environment. No final acceptance. See R04_VERIFICATION and R05_VERIFICATION.
+
+## WU06 R06 engineering POC closeout — 2026-12-10
+
+Owner-approved engineering scope only. See `docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md` for final verification, owner attestations and open release checks. The acceptance commit is to be created locally; earlier candidate statements are historical. WU07 planning is next; no WU07 implementation authorized.
+
+Owner reported successful final Windows `npm run verify` after correcting both ambiguous Number Explorer gate locators to exact accessible-name matching. 80 unit, 152 tooling, 30 architecture fixtures and 98 browser executions (360 total); typecheck, actual graph, build, budgets, auth isolation, license inventory and audit passed; zero audit vulnerabilities. Earlier failed run had 97/98 browser executions; audit not reached. Full final stdout not supplied; owner attestation and successful audit tail recorded in acceptance report.

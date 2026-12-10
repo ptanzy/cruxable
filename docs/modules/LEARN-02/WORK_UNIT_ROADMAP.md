@@ -4,8 +4,8 @@
 | Slot | Broad deliverable | Required development context | Entry dependency |
 |---|---|---|---|
 | R01 | Evidence contract and scoring | activity attempts, assistance, skill IDs, typed observation variants; related current specs, fixtures and tests | Accepted foundation / applicable upstream capability |
-| R02 | Skill graph and initial mastery | prerequisite graph, local storage, math evidence; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
-| R03 | Adaptive practice and misconception hypotheses | generators, evidence histories, confidence rules; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
+| R02 | WU07 reviewed objective map and bounded evidence interpretation | authorized versioned observations, reviewed curriculum mapping, storage and math evidence | WU06 R01, LEARN-01 and educator review |
+| R03 | WU07 optional deterministic recommendation; later adaptive practice and misconception hypotheses | generators, assistance-aware evidence, explanations and transfer | Reviewed R02, valid configuration and deterministic replay |
 | R04 | Retention and transfer | review schedules, alternate tasks, independent evidence; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R05 | Analytics and interventions | parent/teacher report contracts, aggregates, uncertainty; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R06 | Validation and assessment policy | exam/assignment policy, scoring fixtures, educator review; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |

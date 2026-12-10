@@ -23,6 +23,10 @@ function fixture(t, mutate = () => {}, prefix = '') {
     if (data.bm) write(`${b}/package.json`, data.bm);
     if (data.notice !== null) write(`${p}/LICENSE.md`, data.notice);
     if (data.binNotice !== null) write(`${b}/LICENSE`, data.binNotice);
+    if (data.firebase) {
+        write('node_modules/@firebase/auth/package.json', data.firebase.meta);
+        write('docs/state/dependency-evidence/firebase-js-sdk-LICENSE.txt', data.firebase.notice);
+    }
     const result = spawnSync(process.execPath, [script], { cwd: root, encoding: 'utf8' });
     return { ...result, inventory: JSON.parse(fs.readFileSync(path.join(root, '.exchange/dependency-inventory.json'), 'utf8')), notices: fs.readFileSync(path.join(root, '.exchange/THIRD_PARTY_NOTICES.txt'), 'utf8') };
 }
@@ -47,3 +51,31 @@ test('ordinary missing notice still fails, including stackback', t => {
 });
 test('binary with own notice needs no inherited notice', t => { const r = fixture(t, d => { d.binNotice = 'Synthetic direct notice'; }); assert.equal(r.status, 0, r.stderr); assert.equal(r.inventory.find(x => x.path.endsWith(bin)).inheritedNotice, undefined); });
 test('uninstalled optional platform remains inventoried', t => { const r = fixture(t, d => { d.bm = null; }); assert.equal(r.status, 0, r.stderr); assert.equal(r.inventory.find(x => x.path.endsWith(bin)).installed, false); });
+
+function addFirebase(d) {
+    const lock = JSON.parse(fs.readFileSync(new URL('../../package-lock.json', import.meta.url)));
+    const key = 'node_modules/@firebase/auth';
+    const entry = { ...lock.packages[key] };
+    d.packages[key] = entry;
+    d.firebase = {
+        meta: { name: '@firebase/auth', version: entry.version, license: entry.license,
+            repository: { url: 'git+https://github.com/firebase/firebase-js-sdk.git', directory: 'packages/auth' } },
+        notice: fs.readFileSync(new URL('../../docs/state/dependency-evidence/firebase-js-sdk-LICENSE.txt', import.meta.url), 'utf8'),
+    };
+    return entry;
+}
+
+test('exact Firebase tarball includes the reviewed upstream Apache license in generated evidence', t => {
+    const r = fixture(t, addFirebase);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.inventory.find(x => x.path.endsWith('@firebase/auth')).inheritedNotice.upstream, /18e9465/);
+    assert.match(r.notices, /Apache License/);
+});
+
+test('unknown Firebase tarball or altered upstream notice is rejected', t => {
+    const unknown = fixture(t, d => { addFirebase(d).integrity = 'sha512-unreviewed'; });
+    assert.match(unknown.stderr, /@firebase\/auth: missing license\/notice file/);
+    const altered = fixture(t, d => { addFirebase(d); d.firebase.notice += '\nAltered'; });
+    assert.notEqual(altered.status, 0);
+    assert.match(altered.stderr, /@firebase\/auth: missing license\/notice file/);
+});

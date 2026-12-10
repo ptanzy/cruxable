@@ -2,6 +2,9 @@
 Status: planned; no implementation. Applicability: Pre-K–12. Initial planning slots: 5; estimated delivery packages 4–7 (not time estimates, not full grade coverage).
 
 ## Purpose and scope
+
+Plan a bounded programmable robot or puzzle in the [M2 cross-subject milestone](../../master/MASTER_ROADMAP.md#m2-architecture-reuse-validation). Use constrained instructions, deterministic execution, accessible debugging and meaningful planning observations.
+
 Empathy, communication, cooperation, boundaries, conflict resolution; multiple defensible choices; real-world practice. No personality or virtue score.
 
 ## Dependencies and consumers

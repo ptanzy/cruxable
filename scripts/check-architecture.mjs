@@ -17,12 +17,14 @@ catch {
 } return { status: result.status, violations: graph.summary.violations }; }
 // JSON reporting returns zero on a successful analysis, even when rules are violated.
 // The structured rule severity, not the process status, determines policy violations.
-const actual = run(root, ['apps/elementary/src', 'packages/ui/src', 'packages/learning-foundations/src', 'tests/harness/main.tsx'], ['--ts-config', 'tsconfig.json']);
+const actual = run(root, ['apps/elementary/src', 'packages/ui/src', 'packages/learning-foundations/src', 'packages/identity/src', 'packages/learner-data/src', 'packages/diagnostics/src', 'tests/harness/main.tsx'], ['--ts-config', 'tsconfig.json']);
 if (actual.status !== 0 || actual.violations.some(v => v.rule.severity === 'error'))
     throw new Error(JSON.stringify(actual));
 const fixtures = [
     { name: 'positive', files: { 'packages/ui/src/index.tsx': 'export const ok=1;', 'apps/a/src/a.ts': "import {ok} from '../../../packages/ui/src/index.tsx'; export {ok};" } },
     { name: 'no-cycles', files: { 'apps/a/src/a.js': "import './b.js';", 'apps/a/src/b.js': "import './a.js';" } },
+    { name: 'firebase-gateway-main-only', files: { 'apps/elementary/src/App.ts': "export const load = () => import('./adult-auth/firebase');", 'apps/elementary/src/adult-auth/firebase.ts': 'export {};' } },
+    { name: 'firebase-gateway-lazy', files: { 'apps/elementary/src/main.tsx': "import './adult-auth/firebase';", 'apps/elementary/src/adult-auth/firebase.ts': 'export {};' } },
     { name: 'no-private-ui', files: { 'apps/a/src/a.js': "import '../../../packages/ui/src/private.js';", 'packages/ui/src/private.js': 'export {};' } },
     { name: 'shared-no-app', files: { 'packages/ui/src/a.js': "import '../../../apps/a/src/a.js';", 'apps/a/src/a.js': 'export {};' } },
     { name: 'domain-pure', files: { 'packages/math-domain/src/a.js': "import '../../ui/src/index.js';", 'packages/ui/src/index.js': 'export {};' } },

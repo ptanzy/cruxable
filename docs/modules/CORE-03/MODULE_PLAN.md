@@ -15,3 +15,6 @@ Independent activity tests, alternative interaction methods, no direct wallet/gr
 
 ## Inputs and next step
 Canonical product background: `docs/master/product_v3.1/09_Software_Architecture.md`. Read `WORK_UNIT_ROADMAP.md`, `IMPLEMENTATION_REFERENCES.md`, `CONTEXT_MANIFEST.json`, `MODULE_STATE.md`. At activation, research and refine current milestone slice, source selectors, dependency closure and detailed acceptance criteria. Keep unneeded future work as estimates.
+
+## Retained cross-product direction (December 2026)
+Review `docs/master/FUTURE_VISUAL_AND_BRAND_DIRECTION.md`, `docs/master/FUTURE_CLOUD_CONTINUITY.md`, `docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md` at planning. Preserve applicable compatibility; no new module slot or implementation approval. WU06 current identity/persistence refinements are separate from future cloud and AI initiatives.

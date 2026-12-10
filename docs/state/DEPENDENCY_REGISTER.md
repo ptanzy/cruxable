@@ -1,4 +1,9 @@
 # Dependency register — WU01 accepted; WU02 internal workspace delta
+## WU06 R06 adult development delta
+
+Pinned `@firebase/app@0.16.8` and `@firebase/auth@1.13.12` from the official Firebase JavaScript SDK under Apache-2.0. These modular packages add the App/Auth dependency closure for the lazy Account Center. The umbrella `firebase` npm package would install unrelated services. A hand-written OAuth exchange or an additional identity server would introduce avoidable authorization and maintenance scope. Keep both Firebase packages out of the initial learner load and the synthetic build. See [the R06 report](../work_units/CRX-POC-WU06/R06_GOOGLE_AUTHENTICATION.md) for actual closure, license and measured build results.
+
+## Historical WU01 inventory
 Authentic npm lockfile v3, SHA-256 `1291297bb32ac86f72c3cc615110d6f0356aea3c21d53c7a2293b907ed7ac09b`. Owner `npm run check:licenses` and `npm run check:audit` passed on 2026-12-05. Exact lock and archive inventory versions cross-checked: 143 external records (93 installed, 50 platform-optional not installed), 133 MIT, 5 Apache-2.0, 3 ISC, 1 BlueOak-1.0.0, 1 BSD-3-Clause. No stackback. picomatch locked at 4.0.4 and 4.0.7; dependency-cruiser 17.4.3. Inventory and actual notice evidence copied unchanged from the owner's `.exchange` output to `docs/state/dependency-evidence/`; owner reviewed and approved before WU02. Installed optional platforms must be rechecked on their own platform. No legal certification or blanket approval. Generated exchange files remain disposable; evidence copies are reviewable records.
 
 | Dependency | Locked direct | License | Scope / rationale |

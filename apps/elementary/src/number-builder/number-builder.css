@@ -38,3 +38,8 @@
 @media(prefers-reduced-motion:reduce){.workshop *{animation:none!important;transition:none!important;}}
 
 .workshop button.placed-piece{padding:.2rem;background:transparent;border:1px solid transparent;box-shadow:none;min-height:44px}.workshop .crx-piece-slot button.supply-piece{min-height:48px;padding:.15rem}.workshop button.placed-piece:hover:not(:disabled){background:#d9e6ff}.workshop .crx-piece-object{min-width:0}.workshop .crx-piece-slot .token{max-width:100%}
+
+/* R05: inactive dock occupies its natural responsive grid size, but is inert and invisible. */
+.nb-feedback-region{display:grid;grid-template-areas:"feedback";min-width:0}.nb-feedback-region>section{grid-area:feedback;min-width:0}.nb-inactive-dock,.nb-reserved-skip{visibility:hidden}.nb-feedback-region .success-panel{align-content:center}.guide-speech{min-block-size:5.5lh}.guide-speech .flavor:empty{display:block;min-block-size:1lh}.target-banner{min-block-size:5.5rem}
+
+@media(max-width:700px){.guide-speech{min-block-size:7lh}.target-banner{min-block-size:6rem}}

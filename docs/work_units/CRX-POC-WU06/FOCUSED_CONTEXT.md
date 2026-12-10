@@ -54,3 +54,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Baseline verification failed.' }
 git status --short
 ```
 If dependencies absent or lock mismatch, use pinned `npm ci`, existing pinned Chromium (`npx playwright install chromium`) as needed and report environment; do not regenerate lock. Verify baseline 71 unit,127 tooling,28 graph fixtures,58 browser executions (284) plus actual graph/typecheck/build/budgets/license/audit. No claim these ran during planning. Actual preflight must inspect archive and source, lock/config, public contracts, all seven state/event paths, auth entry/origin eligibility and data handoff, exact config shape, dependency review, PIN/backup and migration validation, graph/resource deltas, real test coverage; resolve mandatory blockers and return proposed exact scope. Owner then separately authorizes source implementation. No production code yet.
+
+## Subsequent exports
+Use the actual accepted baseline and explicitly include `docs/master/FUTURE_VISUAL_AND_BRAND_DIRECTION.md`, `docs/master/FUTURE_CLOUD_CONTINUITY.md`, `docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md` in addition to the original includes (or all of `docs/master/`). Review REFINEMENT_SPEC.md and the discussion reconciliation records. No retrospective change to the original export instructions or baseline.
+
+Revision 3 adds `REFINEMENT_R03.md` and `apps/elementary/src/learner/Modal.tsx`; retain in subsequent focused context alongside all r02 future guidance.

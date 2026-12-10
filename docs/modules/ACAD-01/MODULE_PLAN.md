@@ -17,3 +17,9 @@ Quantity conservation, valid generators, multiple legitimate strategies, keyboar
 Canonical product background: `docs/master/product_v3.1/04_Curriculum_and_Learning_Framework.md`. Read `WORK_UNIT_ROADMAP.md`, `IMPLEMENTATION_REFERENCES.md`, `CONTEXT_MANIFEST.json`, `MODULE_STATE.md`. At activation, research and refine current milestone slice, source selectors, dependency closure and detailed acceptance criteria. Keep unneeded future work as estimates.
 
 WU04 engineering POC accepted and committed at `3ce85bc05e644e66c4907320bc2307f88c1e1934`; WU05 revision 1 consolidated planning prepared, no gameplay implementation authorized. No full-module or instructional acceptance.
+
+## Retained cross-product direction (December 2026)
+Review `docs/master/FUTURE_VISUAL_AND_BRAND_DIRECTION.md`, `docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md` at planning. Preserve applicable compatibility; no new module slot or implementation approval. WU06 current identity/persistence refinements are separate from future cloud and AI initiatives.
+
+## Shared activity presentation quality (WU06 r05)
+Separate educational phase, action availability and durability; stable play area/control positions, feedback and guide framing, deliberate accessible transitions. Preserve equivalent mouse/touch/keyboard learning operations, explicit pending status and no unnecessary save-time removal. Apply resource/quality gate measurements and no fixed-height text clipping. See master visual direction and WU06 R5-01–04.

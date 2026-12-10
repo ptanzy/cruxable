@@ -19,7 +19,10 @@
     "docs/modules/CORE-03/MODULE_PLAN.md",
     "docs/modules/CORE-03/WORK_UNIT_ROADMAP.md",
     "docs/modules/CORE-03/IMPLEMENTATION_REFERENCES.md",
-    "docs/modules/CORE-03/MODULE_STATE.md"
+    "docs/modules/CORE-03/MODULE_STATE.md",
+    "docs/master/FUTURE_VISUAL_AND_BRAND_DIRECTION.md",
+    "docs/master/FUTURE_CLOUD_CONTINUITY.md",
+    "docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md"
   ],
   "upstreamModules": [
     "CORE-01"

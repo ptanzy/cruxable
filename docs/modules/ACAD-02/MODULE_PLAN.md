@@ -2,6 +2,9 @@
 Status: planned; no implementation. Applicability: Pre-K–12. Initial planning slots: 6; estimated delivery packages 5–8 (not time estimates, not full grade coverage).
 
 ## Purpose and scope
+
+Plan a reviewed foundational literacy slice in the [M2 cross-subject milestone](../../master/MASTER_ROADMAP.md#m2-architecture-reuse-validation). Use language-specific observations and rights-cleared sound–symbol or decoding content with accessible alternatives.
+
 Reading, phonics, vocabulary, grammar, composition and literature; avoid unsupported automated writing/speech assessment.
 
 ## Dependencies and consumers

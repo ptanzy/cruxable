@@ -1,4 +1,10 @@
 # Future Cruxable Media and distribution strategy — December 2026
+
+## Localized optional content packages
+
+Start with locale metadata and message keys, Intl number/currency/unit formatting, reading direction and expansion tests. Preserve stable objective IDs across translations and review regional terminology, dialect, culture and curriculum independently. Add versioned optional packages for rights-cleared audio or video, interactive stories, animations, printable/downloadable materials or school-specific resources when a subject needs them. Record rights, credits, alternative text, captions/transcripts and offline effects per package.
+
+## Earlier guidance
 Owner-approved product direction: ad-free curated learning media, external public discovery and affordable infrastructure. All features here deferred beyond WU06; provider arrangements, prices, monetization and names provisional; no service, channel, license or partner agreement established by this document.
 
 ## Catalogue and production

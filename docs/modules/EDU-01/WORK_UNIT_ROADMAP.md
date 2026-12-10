@@ -3,7 +3,7 @@
 
 | Slot | Broad deliverable | Required development context | Entry dependency |
 |---|---|---|---|
-| R01 | Local learning summary | evidence, skill graph, scoped profiles; related current specs, fixtures and tests | Accepted foundation / applicable upstream capability |
+| R01 | WU07 descriptive parent summary | versioned evidence, independent and assisted practice, objectives and scoped access | Accepted WU06 local profile and WU07 LEARN-02 interpretations |
 | R02 | Family preferences and controls | profile settings, accessibility and session options; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R03 | Connected guardian access | identity, consent/authorization, secure reports; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 | R04 | Review and usability | parent tasks, privacy and export; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |

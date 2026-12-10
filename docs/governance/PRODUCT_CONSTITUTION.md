@@ -1,6 +1,7 @@
 # Product constitution
 ## User-directed constraints
-- Character First Education; three separately licensable Pre-K–5, 6–8, 9–12 products; start with first-grade math; distinct math games teach distinct methods. Broad academics plus critical thinking, CS, finance, interpersonal and life skills; optional faith-specific material; Brain Gymnasium is genuinely recreational.
+- Cruxable — Character First Education. Start with first-grade math and distinct games for distinct methods. Plan age-appropriate Pre-K/K, elementary, middle and high school experiences, with separately licensable Pre-K–5, 6–8 and 9–12 products, and support adults and independent lifelong learners through shared infrastructure. Serve household, homeschool, Catholic and other private, public and institutional settings over time. Broad academics include critical thinking, CS, finance, interpersonal and life skills with optional faith-specific material.
+- Brain Gymnasium supports targeted educational cognitive practice. Arcade offers optional recreation and private game progression. Educational claims require appropriate evidence.
 - Teacher Builder must allow educators to create custom sections and configure activities; later design must not block it.
 - Private progression: no viewing other children's characters, worlds, XP, balances, achievements or inventory; avoid comparative status. Coins earned from learning, never purchasable for real money; no paid shortcuts.
 - Easy to implement, maintain and serve; inexpensive client and server execution. Maximize proven reusable, commercially compatible technologies where architecture and performance fit. Future modules must be considered when choosing boundaries.
@@ -8,7 +9,7 @@
 - Business direction: mission-driven for-profit initially, affordable Catholic school access, preserve future charitable/nonprofit flexibility. Prices/entity/trademark not settled.
 
 ## Governing safeguards (recommended baseline)
-Local-first/offline after installation; no mandatory runtime AI, no ads, public leaderboards, loot boxes, punitive streaks, social trading or real-time multiplayer progression. No academic access gated by coins. Separate mastery, participation, XP, coins and moral worth; support children who need help. Protect privacy, accessibility and educational correctness before performance shortcuts. No real school data until legal, security and operational review. Follow the master product decisions in `../master/product_v3.1/14_Decision_Register_and_Open_Questions.md`.
+Local-first/offline after installation; no mandatory runtime AI, no ads, public leaderboards, loot boxes, punitive streaks, social trading or real-time multiplayer progression. Academic access stays independent of currency. Separate proficiency, participation, XP, coins and moral worth. Avoid repetitive reward farming and pressure to continue playing. Protect privacy, accessibility and educational correctness before performance shortcuts. Require legal, security and operational review before real school data. See the [owner strategic decision register](../master/STRATEGIC_DECISION_REGISTER.md) and [documentation authority](DEVELOPMENT_WORKFLOW.md#documentation-authority).
 
 ## Decision hierarchy
 1. Explicit owner-approved requirements and decisions (including later recorded supersession).

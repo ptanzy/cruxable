@@ -2,6 +2,11 @@
 Status: planned; no implementation. Applicability: Authorized parents/guardians. Initial planning slots: 4; estimated delivery packages 3–6 (not time estimates, not full grade coverage).
 
 ## Purpose and scope
+
+## Initial parent reporting
+
+WU07 plans a locally authorized descriptive parent view for a selected learner. Show observed practice, distinguish independent and assisted success, and explain any suggested next step and gaps. Verify profile isolation, bounded reads and accessibility with representative records. Connected guardians and institutional views follow [identity and access](../../master/FUTURE_LEARNER_IDENTITY_AND_ACCESS.md).
+
 Local parent summary in POC, authorized connected views later. No academic comparisons or personal virtue scores.
 
 ## Dependencies and consumers
@@ -15,3 +20,6 @@ Accurate understandable evidence, profile isolation, clear limitations and appro
 
 ## Inputs and next step
 Canonical product background: `docs/master/product_v3.1/08_Educator_Tools_and_Content_Authoring.md`. Read `WORK_UNIT_ROADMAP.md`, `IMPLEMENTATION_REFERENCES.md`, `CONTEXT_MANIFEST.json`, `MODULE_STATE.md`. At activation, research and refine current milestone slice, source selectors, dependency closure and detailed acceptance criteria. Keep unneeded future work as estimates.
+
+## Retained cross-product direction (December 2026)
+Review `docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md`, `docs/master/FUTURE_LEARNER_IDENTITY_AND_ACCESS.md` at planning. Preserve applicable compatibility; no new module slot or implementation approval. WU06 current identity/persistence refinements are separate from future cloud and AI initiatives.

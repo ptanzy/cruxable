@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { applyDelivery, applyIncremental, expandIncremental, git, sha, verifyCheckpoint } from '../../tools/context/core.mjs';
+import { buildContext, scratchVerify } from '../../tools/context/export.mjs';
+const b = x => Buffer.from(x);
+const baseFiles = {'AGENTS.md':'original\n','README.md':'restore\n','ARCHITECTURE.md':'arch\n','PROJECT_STATE.md':'state\n','.gitignore':'.exchange/\ndocs/ignored/\n'};
+const id = 'CRX-POC-WU06';
+function fixture(t, extra = {}) {
+    const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'crx-checkpoint-')));
+    t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+    git(root,['init','-q']); git(root,['config','user.name','Fixture']); git(root,['config','user.email','fixture@example.invalid']); git(root,['config','core.autocrlf','false']);
+    const write=(p,v)=>{fs.mkdirSync(path.dirname(path.join(root,p)),{recursive:true});fs.writeFileSync(path.join(root,p),v);};
+    const files={...baseFiles,...extra}; for(const [p,v] of Object.entries(files)) write(p,v);
+    git(root,['add','--all']);git(root,['commit','-qm','synthetic fixture']);
+    const head=git(root,['rev-parse','HEAD']).toString().trim();
+    const archive=(revision,changes)=>{
+        const entries=new Map([['README.md',b('review')],['reports/tests.md',b('tests')],['reports/accept.md',b('pending')]]);
+        const operations=Object.entries(changes).map(([p,v])=>{
+            const old=files[p]; if(v!==null)entries.set('replacement_files/'+p,b(v));
+            return {path:p,operation:v===null?'delete':old===undefined?'add':'modify',expectedOldSha256:old===undefined?null:sha(b(old)),replacementSha256:v===null?null:sha(b(v))};
+        });
+        const m={schemaVersion:1,archiveType:'delivery',workUnit:id,revision,baselineCommit:head,files:operations,scope:operations.map(f=>f.path),reportHashes:Object.fromEntries(['README.md','reports/tests.md','reports/accept.md'].map(p=>[p,sha(entries.get(p))])),testReport:'reports/tests.md',acceptanceReport:'reports/accept.md',manualAcceptancePending:true,commitPerformed:false};
+        entries.set('DELIVERY_MANIFEST.json',b(JSON.stringify(m)));return entries;
+    };
+    const opts={workUnit:id,revision:4,scopes:['AGENTS.md','README.md','docs/'],applying:true,allowDelete:true};
+    const prior=archive(3,{'AGENTS.md':'r3\n','README.md':null,'docs/old.md':'r3 new\n','docs/keep.md':'keep\n'});
+    const next=archive(4,{'AGENTS.md':'r4\n','docs/keep.md':'keep\n','docs/new.md':'r4 new\n'});
+    applyDelivery(root,prior,{...opts,revision:3});
+    return {root,archive,prior,next,opts,write,head};
+}
+const index = root=>git(root,['ls-files','-s','-z']);
+const status = root=>git(root,['status','--porcelain=v1','-z','--untracked-files=all']);
+const read=(root,p)=>fs.readFileSync(path.join(root,p),'utf8');
+const compact=(prior,next)=>{const e=new Map(next);for(const [p,v] of next)if(p.startsWith('replacement_files/')&&prior.get(p)?.equals(v))e.delete(p);e.set('INCREMENTAL_MANIFEST.json',b(JSON.stringify({schemaVersion:1,archiveType:'incremental-delivery',checkpointManifestSha256:sha(prior.get('DELIVERY_MANIFEST.json'))})));return e;};
+const changeManifest=(e,fn)=>{const copy=new Map(e),m=JSON.parse(copy.get('DELIVERY_MANIFEST.json'));fn(m);copy.set('DELIVERY_MANIFEST.json',b(JSON.stringify(m)));return copy;};
+test('checkpoint verifies an uncommitted revision; clean mode still rejects it',t=>{const {root,prior,next,opts}=fixture(t);const s=verifyCheckpoint(root,prior);assert.equal(s.checkpoint.revision,3);assert.equal(s.dirtyPaths.length,4);assert.throws(()=>applyDelivery(root,next,opts),/clean/);});
+test('incremental preview is read-only and reports exact delta including a baseline restoration',t=>{const {root,prior,next,opts}=fixture(t);const before=status(root),idx=index(root);const result=applyIncremental(root,prior,next,{...opts,applying:false});assert.deepEqual(result.files.map(f=>[f.path,f.operation]),[['AGENTS.md','modify'],['README.md','add'],['docs/new.md','add'],['docs/old.md','delete']]);assert.deepEqual(status(root),before);assert.deepEqual(index(root),idx);verifyCheckpoint(root,prior);});
+test('compact transition preserves unchanged paths, HEAD and index and verifies next checkpoint',t=>{const {root,prior,next,opts,head}=fixture(t);const idx=index(root);const untouched=fs.statSync(path.join(root,'docs/keep.md'));const e=compact(prior,next);assert.ok(!e.has('replacement_files/docs/keep.md'));assert.equal(expandIncremental(e,prior).size,next.size);applyIncremental(root,prior,e,opts);assert.equal(read(root,'README.md'),'restore\n');assert.equal(read(root,'AGENTS.md'),'r4\n');assert.equal(read(root,'docs/new.md'),'r4 new\n');assert.ok(!fs.existsSync(path.join(root,'docs/old.md')));assert.equal(fs.statSync(path.join(root,'docs/keep.md')).mtimeMs,untouched.mtimeMs);assert.deepEqual(index(root),idx);assert.equal(git(root,['rev-parse','HEAD']).toString().trim(),head);verifyCheckpoint(root,next);});
+test('changed previously added path is a modification, and reverted modification restores baseline',t=>{const {root,prior,archive,opts}=fixture(t);const next=archive(4,{'docs/old.md':'edited\n','docs/keep.md':'keep\n','README.md':null});const result=applyIncremental(root,prior,next,opts);assert.deepEqual(result.files.map(f=>[f.path,f.operation]),[['AGENTS.md','modify'],['docs/old.md','modify']]);assert.equal(read(root,'AGENTS.md'),'original\n');assert.equal(read(root,'docs/old.md'),'edited\n');verifyCheckpoint(root,next);});
+test('unexpected modified checkpoint file rejected without overwrite',t=>{const {root,prior,next,opts,write}=fixture(t);write('docs/keep.md','local correction');assert.throws(()=>applyIncremental(root,prior,next,opts),/Checkpoint file differs/);assert.equal(read(root,'docs/keep.md'),'local correction');});
+test('unexpected tracked edit rejected',t=>{const {root,prior,next,opts,write}=fixture(t);write('ARCHITECTURE.md','local edit');assert.throws(()=>applyIncremental(root,prior,next,opts),/checkpoint status/);});
+test('unexpected untracked file rejected',t=>{const {root,prior,next,opts,write}=fixture(t);write('docs/local.md','local');assert.throws(()=>applyIncremental(root,prior,next,opts),/checkpoint status/);});
+test('staging a delivered change rejected even with matching content',t=>{const {root,prior,next,opts}=fixture(t);git(root,['add','AGENTS.md']);assert.throws(()=>applyIncremental(root,prior,next,opts),/index differs/);});
+test('assume-unchanged index flag rejected',t=>{const {root,prior,next,opts}=fixture(t);git(root,['update-index','--assume-unchanged','ARCHITECTURE.md']);assert.throws(()=>applyIncremental(root,prior,next,opts),/index flags/);});
+test('prior revision tampering and wrong target revision rejected',t=>{const {root,prior,next,opts}=fixture(t);const p=new Map(prior);p.set('replacement_files/AGENTS.md',b('tampered'));assert.throws(()=>applyIncremental(root,p,next,opts),/hash mismatch/);assert.throws(()=>applyIncremental(root,prior,changeManifest(next,m=>m.revision=5),{...opts,revision:5}),/revision or baseline/);verifyCheckpoint(root,prior);});
+test('wrong checkpoint descriptor and missing changed payload rejected',t=>{const {root,prior,next,opts}=fixture(t);const e=compact(prior,next);e.set('INCREMENTAL_MANIFEST.json',b(JSON.stringify({schemaVersion:1,archiveType:'incremental-delivery',checkpointManifestSha256:'0'.repeat(64)})));assert.throws(()=>applyIncremental(root,prior,e,opts),/Wrong incremental checkpoint/);const e2=compact(prior,next);e2.delete('replacement_files/AGENTS.md');assert.throws(()=>applyIncremental(root,prior,e2,opts),/Missing incremental payload/);});
+test('wrong scope and deletion authorization block transition',t=>{const {root,prior,next,opts}=fixture(t);assert.throws(()=>applyIncremental(root,prior,next,{...opts,scopes:['AGENTS.md']}),/authorized incremental scope/);assert.throws(()=>applyIncremental(root,prior,next,{...opts,allowDelete:false}),/Deletion requires/);verifyCheckpoint(root,prior);});
+test('rollback after injected partial failure restores exact checkpoint',t=>{const {root,prior,next,opts}=fixture(t);const idx=index(root),before=status(root);assert.throws(()=>applyIncremental(root,prior,next,opts,(stage,f)=>{if(stage==='after'&&f.path==='docs/old.md')throw new Error('injected failure');}),/injected failure/);verifyCheckpoint(root,prior);assert.deepEqual(index(root),idx);assert.deepEqual(status(root),before);});
+test('ignored existing destination blocks even preview',t=>{const {root,prior,archive,opts,write}=fixture(t);const next=archive(4,{'AGENTS.md':'r3\n','README.md':null,'docs/old.md':'r3 new\n','docs/keep.md':'keep\n','docs/ignored/existing.md':'replacement'});write('docs/ignored/existing.md','private local');assert.throws(()=>applyIncremental(root,prior,next,{...opts,applying:false}),/already exists/);assert.equal(read(root,'docs/ignored/existing.md'),'private local');});
+test('ignored new addition is rolled back instead of claiming success',t=>{const {root,prior,archive,opts}=fixture(t);const next=archive(4,{'AGENTS.md':'r3\n','README.md':null,'docs/old.md':'r3 new\n','docs/keep.md':'keep\n','docs/ignored/new.md':'new'});assert.throws(()=>applyIncremental(root,prior,next,opts),/checkpoint status/);assert.ok(!fs.existsSync(path.join(root,'docs/ignored')));verifyCheckpoint(root,prior);});
+test('hardlinked checkpoint file rejected',t=>{const {root,prior,next,opts}=fixture(t);const external=path.join(root,'.exchange','hard');fs.mkdirSync(path.dirname(external));fs.linkSync(path.join(root,'docs/keep.md'),external);assert.throws(()=>applyIncremental(root,prior,next,opts),/Unsafe file/);});
+test('Git policy changes require separate clean exchange',t=>{const {root,prior,archive,opts}=fixture(t);const next=archive(4,{'.gitignore':'changed\n','AGENTS.md':'r4\n'});assert.throws(()=>applyIncremental(root,prior,next,{...opts,scopes:[...opts.scopes,'.gitignore']}),/Git policy changes/);});
+test('checkpoint context export records explicit provenance, excludes deleted paths, and verifies',t=>{const {root,prior}=fixture(t);const entries=buildContext(root,{workUnit:id,mode:'planning',include:['docs/'],checkpointEntries:prior});const m=scratchVerify(entries);assert.equal(m.schemaVersion,2);assert.equal(m.checkpoint.revision,3);assert.equal(m.checkpoint.manifestSha256,sha(prior.get('DELIVERY_MANIFEST.json')));assert.equal(entries.get('AGENTS.md').toString(),'r3\n');assert.equal(entries.get('docs/keep.md').toString(),'keep\n');assert.ok(!entries.has('README.md'));assert.ok(m.missingRequired.includes('README.md'));assert.throws(()=>buildContext(root,{workUnit:id,mode:'planning'}),/clean/);});

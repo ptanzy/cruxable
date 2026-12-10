@@ -19,7 +19,7 @@ test('WU04 hub navigation and lazy artwork, all three routes, back and refresh',
     const urls:string[]=[],errors:string[]=[];page.on('request',r=>urls.push(r.url()));page.on('pageerror',e=>errors.push(e.message));
     await page.goto('/');await expect(page.getByRole('link',{name:'Explore math'})).toBeVisible();expect(urls.some(u=>/FactoryBuild-|FactoryBreak-|MakeTen-|factory-environment-/.test(u))).toBe(false);
     await page.getByRole('link',{name:'Explore math'}).click();await expect(page.locator('.activity-card')).toHaveCount(7);expect(urls.some(u=>/factory-environment-|boy-thinking-|girl-thinking-/.test(u))).toBe(false);
-    for(const title of ['The Factory: Build It Up','The Factory: Break It Down','Make Ten']){await page.getByRole('link',{name:`Play ${title}`,exact:true}).click();await expect(page.getByRole('heading',{level:1})).toHaveText(title);await expect(page.locator('.w4-scene')).toBeVisible();await page.reload();await expect(page.locator('.w4-scene')).toBeVisible();await page.getByRole('link',{name:'Mathematics',exact:true}).click();await expect(page.locator('.activity-card')).toHaveCount(7);}
+    for(const title of ['The Factory: Build It Up','The Factory: Break It Down','Make Ten']){await page.getByRole('link',{name:`Play Now — ${title}`,exact:true}).click();await expect(page.getByRole('heading',{level:1})).toHaveText(title);await expect(page.locator('.w4-scene')).toBeVisible();await page.reload();await expect(page.locator('.w4-scene')).toBeVisible();await page.getByRole('link',{name:'Mathematics',exact:true}).click();await expect(page.locator('.activity-card')).toHaveCount(7);}
     expect(urls.every(u=>new URL(u).origin===new URL(baseURL!).origin)).toBe(true);expect(errors).toEqual([]);
 });
 test('WU04 Build It Up actual load/return pointer and touch, cancellation, tap and keyboard alternatives',async({page},info)=>{
@@ -68,7 +68,7 @@ test('WU04 rapid activation, navigation interruption and contrast smoke',async({
     await page.getByRole('button',{name:'Check Number'}).evaluate((e:HTMLElement)=>{e.click();e.click();e.click();});
     await expect(progress(page)).toHaveAttribute('value','1');await expect(page.locator('.w4-output .w4-units i')).toHaveCount(5);
     await page.getByRole('link',{name:'Mathematics',exact:true}).click();await expect(page.locator('.activity-card')).toHaveCount(7);
-    await page.getByRole('link',{name:'Play The Factory: Build It Up',exact:true}).click();await expect(progress(page)).toHaveAttribute('value','0');await expect(equation(page)).toHaveText('0');
+    await page.getByRole('link',{name:'Play Now — The Factory: Build It Up',exact:true}).click();await expect(progress(page)).toHaveAttribute('value','0');await expect(equation(page)).toHaveText('0');
     const ratio=await page.locator('.w4-live').evaluate(e=>{const c=(s:string)=>s.match(/\d+(?:\.\d+)?/g)!.slice(0,3).map(Number).map(n=>n/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);const l=(s:string)=>{const a=c(s);return .2126*a[0]!+.7152*a[1]!+.0722*a[2]!;};const s=getComputedStyle(e),a=l(s.color),b=l(s.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);});
     expect(ratio).toBeGreaterThanOrEqual(4.5);
 });

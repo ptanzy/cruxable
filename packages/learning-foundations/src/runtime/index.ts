@@ -12,6 +12,8 @@ export interface ActivityDescriptor<C, S, A, O> extends KindDescriptor<C> {
     initial(config: C): Result<S>;
     step(state: S, action: A): Result<S>;
     complete(state: S): Result<O>;
+    /** Optional trusted semantic decoder. Initial state comes from validated content. */
+    restore?(initial: S, input: unknown): Result<S>;
 }
 export interface Registry {
     resolve(kind: unknown, version: unknown): Result<Readonly<{ kind: string; schemaVersion: number }>>;
@@ -44,7 +46,7 @@ export interface Activity<S, A, O> {
     readonly snapshot: Snapshot<S,O>;
     dispatch(command: Command<A>): Result<Activity<S,A,O>>;
 }
-export function createActivity<C,S,A,O>(registry: Registry, descriptor: ActivityDescriptor<C,S,A,O>, input: unknown): Result<Activity<S,A,O>> {
+export function createActivity<C,S,A,O>(registry: Registry, descriptor: ActivityDescriptor<C,S,A,O>, input: unknown, recovery?: unknown): Result<Activity<S,A,O>> {
     const validated = registry.validate(descriptor, descriptor.kind, descriptor.schemaVersion, input); if (!validated.ok) return validated;
     const initial = descriptor.initial(validated.value);
     const step = descriptor.step.bind(descriptor), complete = descriptor.complete.bind(descriptor); if (!initial.ok) return initial;
@@ -75,5 +77,12 @@ export function createActivity<C,S,A,O>(registry: Registry, descriptor: Activity
         } });
     }
     const initialState = initial.value;
+    if (recovery !== undefined) {
+        if (!descriptor.restore || !record(recovery) || !keys(recovery,['phase','state'],'snapshot').ok) return fail('INVALID_SNAPSHOT','snapshot');
+        if (recovery.phase !== 'active' && recovery.phase !== 'suspended' && recovery.phase !== 'completed') return fail('INVALID_SNAPSHOT','phase');
+        const restored = descriptor.restore(initialState, recovery.state); if (!restored.ok) return restored;
+        if (recovery.phase === 'completed') { const outcome = complete(restored.value); return outcome.ok ? ok(make({phase:'completed', state:restored.value, outcome:outcome.value})) : outcome; }
+        return ok(make({phase:recovery.phase, state:restored.value}));
+    }
     return ok(make({ phase: 'ready', state: initialState }));
 }

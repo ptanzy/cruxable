@@ -3,7 +3,7 @@
 |---|---|---|
 | M0 documentation | WU00, planning baseline | owner review |
 | M1 first-grade math POC | shell, seven games, evidence, parent summary, private rewards, config, offline | local verified build, educational/device review; not school-ready |
-| M2 architecture reuse validation | small Brain Gymnasium puzzle, branching interpersonal story, Robot Rescue | actual cross-type runtime/config and evidence fit, update ADRs |
+| M2 architecture reuse validation | four bounded [cross-subject prototypes](#m2-architecture-reuse-validation) | compare shared and subject-specific runtime, config and evidence needs |
 | M3 first-grade product | reviewed coverage, literacy/science/social studies, early teacher authoring | curriculum and usability review |
 | M4 Catholic school pilot | identity, tenant/roles, roster, teacher assignments/reports, sync, access | legal/security review, pilot agreement and support; no real student data before gate |
 | M5 Elementary | Pre-K–5 expansion, integrated recreational/workshop content and educator tools | reviewed coverage, accessible devices, sustainable pricing |
@@ -11,7 +11,20 @@
 | M7 High | Grades 9–12, advanced subjects, career/portfolio, PSAT/SAT/ACT/AP as warranted | reviewed subject/exam content and scoring validity |
 | M8 institutional scale | diocesan administration, access program, interoperability, support | sustainable measured costs and privacy/security operations |
 
-Order and scope provisional beyond POC. Select vertical slices across atlas modules; do not complete a full module's entire grade range before testing a product experience. No timelines or pricing approved. Current milestone plan: `../milestones/POC/MILESTONE_PLAN.md`.
+The [POC milestone plan](../milestones/POC/MILESTONE_PLAN.md) owns work-unit order. [Project State](../../PROJECT_STATE.md) owns implementation and acceptance status. Later stages convey direction and release gates. Test cross-subject reuse before significant single-subject expansion.
+
+## M2 architecture reuse validation
+
+After the mathematics POC, use four bounded prototypes to test reusable contracts for objectives, versioned configuration, accessible input, feedback and evidence. Retain activity-specific learning engines and record architecture changes through reviewed decisions.
+
+| Module | Bounded experiment | Questions to resolve |
+|---|---|---|
+| [ACAD-02 Literacy](../modules/ACAD-02/MODULE_PLAN.md) | Sound–symbol or decoding task with rights-cleared, language-specific audio and text | Foundational phonics validity, emerging-reader accessibility, observation by a qualified adult |
+| [ACAD-07 Character and interpersonal skills](../modules/ACAD-07/MODULE_PLAN.md) | Short branching story with private printable reflection | Decisions and consequences, cultural and educator review, and reflection without a virtue score. Explore honesty, responsibility, perseverance, generosity, empathy, cooperation, respect, self-discipline and conflict resolution across future scenarios. |
+| [ACAD-09 Computer science](../modules/ACAD-09/MODULE_PLAN.md) | Bounded programmable robot or puzzle | Sequencing, execution, debugging, planning and deterministic replay with accessible controls and constrained instructions |
+| [BRAIN-01 Brain Gymnasium](../modules/BRAIN-01/MODULE_PLAN.md) | One accessible, solvable cognitive-practice puzzle | Objective, observation, progression and resource cost for the targeted skill |
+
+## Historical milestone notes
 
 Owner direction (WU03 refinement): prioritize small, focused games, particularly for PK–5; prefer direct manipulation with accessible alternatives kept out of the way. Future number-sense game concepts: Break It Down (decompose), Build It Up (combine), Number Master (integrate practiced concepts). WU04 planning now replaces the monolithic Factory with The Factory: Build It Up and The Factory: Break It Down, retains Make Ten and defers Number Master. Seven-game POC; WU04 implementation subsequently authorized and verified; no timeline change.
 
@@ -28,3 +41,10 @@ See `docs/work_units/CRX-POC-WU05/ACCEPTANCE_REPORT.md`.
 
 ## WU06 planning consolidation — 2026-12-09
 Owner-approved design direction; revision 1 planning delivery only, actual planning commit pending. Origin accepted WU05 `af4d13ac619d86fd2eb31ee4ebb1b7cfce9c6008`. See `docs/work_units/CRX-POC-WU06/WORK_REQUEST.md`, `TECHNICAL_SPEC.md`, `ACCEPTANCE_MATRIX.md`, `SECURITY_PRIVACY_RESOURCES.md`, `FIREBASE_SETUP.md`, `RECONCILIATION.md` and `FOCUSED_CONTEXT.md`. All seven activities remain accepted engineering POC; WU06 proposes local profiles, guest/self-managed mode, adult-only Firebase Auth in eligible test context, local PIN recovery, IndexedDB, typed evidence/completion, backup/restore and bounded diagnostics. No source, art, cloud learner data, analytics, reward or media implementation authorized. Google eligibility and adult origin/handoff, SDK/license/size, focused source and official baseline verification remain pending. Existing release limitations preserved.
+
+## Retained future directions — December 2026
+The [owner decision register](STRATEGIC_DECISION_REGISTER.md) supersedes earlier scope and sequencing assumptions. Living guidance: [Visual and Brand Direction](FUTURE_VISUAL_AND_BRAND_DIRECTION.md), [Cloud Continuity](FUTURE_CLOUD_CONTINUITY.md), [Cruxable Intelligence](FUTURE_CRUXABLE_INTELLIGENCE.md), and [Learner Identity and Access](FUTURE_LEARNER_IDENTITY_AND_ACCESS.md).
+
+## WU06 R06 engineering POC closeout — 2026-12-10
+
+Owner-approved engineering scope only. See `docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md` for final verification, owner attestations and open release checks. The acceptance commit is to be created locally; earlier candidate statements are historical. WU07 planning is next; no WU07 implementation authorized.

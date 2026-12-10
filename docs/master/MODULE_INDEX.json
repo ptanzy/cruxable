@@ -38,7 +38,7 @@
         "CORE-01"
       ],
       "planningSlots": 5,
-      "status": "wu06-planning-only"
+      "status": "wu06-accepted-applicable-slots"
     },
     {
       "id": "CORE-08",
@@ -49,7 +49,7 @@
         "CORE-05"
       ],
       "planningSlots": 4,
-      "status": "wu06-planning-only"
+      "status": "wu06-accepted-applicable-slots"
     },
     {
       "id": "CORE-09",
@@ -82,7 +82,7 @@
         "LEARN-01"
       ],
       "planningSlots": 6,
-      "status": "wu06-planning-only"
+      "status": "wu06-accepted-applicable-slots"
     },
     {
       "id": "ACAD-01",

@@ -1,22 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { allowed, collisionCheck, ensure, git, limits, scanRepositoryFile, sha, strictJSON, tree, verifyTracked } from './core.mjs';
+import { allowed, collisionCheck, ensure, git, limits, scanRepositoryFile, sha, strictJSON, tree, verifyTracked, verifyCheckpoint } from './core.mjs';
 import { decodeArtwork, isArtwork } from './webp.mjs';
 const roots = ['AGENTS.md', 'ARCHITECTURE.md', 'PROJECT_STATE.md', 'README.md'];
 const requiredWorkspace = ['package.json', 'package-lock.json', 'tsconfig.json', 'apps/elementary/package.json', 'apps/elementary/index.html', 'apps/elementary/src/main.tsx', 'packages/ui/package.json', 'tools/context/cli.mjs', 'vitest.config.ts', 'playwright.config.ts'];
 const excludedCategories = ['secrets', 'real student data', 'node_modules', 'generated output', 'prior archives', 'unreviewed media'];
-export function buildContext(root, { workUnit, module, mode = 'full', include = [] }) {
+export function buildContext(root, { workUnit, module, mode = 'full', include = [], checkpointEntries }) {
     const id = workUnit || module;
     ensure(typeof id === 'string' && /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$/.test(id) && !(workUnit && module), 'Supply one valid work-unit or module ID');
     ensure(['planning', 'focused', 'full'].includes(mode) && (!module || mode !== 'full'), 'Invalid export scope');
-    const state = tree(root);
+    const state = checkpointEntries ? verifyCheckpoint(root, checkpointEntries) : tree(root);
     const all = [...state.files.keys()];
     const allBytes = new Map();
     const artwork = new Map();
     function bytes(p) { if (!allBytes.has(p)) {
         allowed(p);
-        const b = verifyTracked(root, p, state.files.get(p)).canonical;
+        const b = checkpointEntries ? state.snapshots.get(p).canonical : verifyTracked(root, p, state.files.get(p)).canonical;
         ensure(b.length <= limits.file, `Oversize file: ${p}`);
         scanRepositoryFile(b, p, artwork);
         allBytes.set(p, b);
@@ -48,6 +48,9 @@ export function buildContext(root, { workUnit, module, mode = 'full', include = 
     for (const prefix of ['docs/governance/', 'docs/architecture/', 'docs/state/', 'docs/milestones/POC/', 'docs/templates/'])
         addPrefix(prefix);
     for (const p of ['docs/master/MASTER_MODULE_REGISTER.md', 'docs/master/MASTER_DEPENDENCY_MAP.md', 'docs/master/MASTER_ROADMAP.md', 'docs/master/MODULE_INDEX.json', 'docs/master/FRAMEWORK_DECISIONS.md'])
+        required.add(p);
+    // Living future guidance travels with every capsule; no extra source or binary assets.
+    for (const p of all.filter(p => /^docs\/master\/(?:FUTURE_[A-Z_]+|RESOURCE_EFFICIENCY_STRATEGY)\.md$/.test(p)))
         required.add(p);
     if (mode === 'planning' && workUnit && !module) {
         for (const p of all.filter(p => /^docs\/modules\/[^/]+\/(?:MODULE_PLAN|MODULE_STATE|WORK_UNIT_ROADMAP|IMPLEMENTATION_REFERENCES)\.md$/.test(p)))
@@ -90,16 +93,21 @@ export function buildContext(root, { workUnit, module, mode = 'full', include = 
         entries.set(p, b);
     }
     decodeArtwork(artwork);
-    const manifest = { schemaVersion: 1, archiveType: module ? 'module-context' : 'work-unit-context', ...(module ? { module } : { workUnit }), baselineCommit: state.head, dirtyPaths: [], validationScope: mode, requiredDocuments: [...required].filter(p => p.endsWith('.md') || p.startsWith('docs/')).sort(), sourceSelectors: include, resolvedFiles, missingRequired: [...missing].sort(), toolchain: { node: process.version, npm: process.env.npm_config_user_agent?.match(/npm\/([^ ]+)/)?.[1] || 'not captured (direct node invocation)', git: git(root, ['--version']).toString().trim(), platform: process.platform }, fileHashes: Object.fromEntries([...entries].map(([p, b]) => [p, sha(b)])), excludedCategories };
+    const manifest = { schemaVersion: checkpointEntries ? 2 : 1, ...(checkpointEntries ? { checkpoint: state.checkpoint } : {}), archiveType: module ? 'module-context' : 'work-unit-context', ...(module ? { module } : { workUnit }), baselineCommit: state.head, dirtyPaths: checkpointEntries ? state.dirtyPaths : [], validationScope: mode, requiredDocuments: [...required].filter(p => p.endsWith('.md') || p.startsWith('docs/')).sort(), sourceSelectors: include, resolvedFiles, missingRequired: [...missing].sort(), toolchain: { node: process.version, npm: process.env.npm_config_user_agent?.match(/npm\/([^ ]+)/)?.[1] || 'not captured (direct node invocation)', git: git(root, ['--version']).toString().trim(), platform: process.platform }, fileHashes: Object.fromEntries([...entries].map(([p, b]) => [p, sha(b)])), excludedCategories };
     entries.set('CONTEXT_MANIFEST.json', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
-    ensure(tree(root).head === state.head, 'Baseline changed during export');
+    ensure((checkpointEntries ? verifyCheckpoint(root, checkpointEntries) : tree(root)).head === state.head, 'Baseline changed during export');
     return entries;
 }
 export function verifyContext(entries) {
     const b = entries.get('CONTEXT_MANIFEST.json');
     ensure(b, 'Missing context manifest');
     const m = strictJSON(b);
-    ensure(m.schemaVersion === 1 && ['module-context', 'work-unit-context'].includes(m.archiveType) && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(m.baselineCommit) && ['full', 'focused', 'planning'].includes(m.validationScope) && Array.isArray(m.dirtyPaths) && !m.dirtyPaths.length, 'Invalid context manifest');
+    ensure([1, 2].includes(m.schemaVersion) && ['module-context', 'work-unit-context'].includes(m.archiveType) && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(m.baselineCommit) && ['full', 'focused', 'planning'].includes(m.validationScope) && Array.isArray(m.dirtyPaths) && (m.schemaVersion === 2 || !m.dirtyPaths.length), 'Invalid context manifest');
+    if (m.schemaVersion === 2) {
+        ensure(m.checkpoint && /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$/.test(m.checkpoint.workUnit) && Number.isSafeInteger(m.checkpoint.revision) && m.checkpoint.revision > 0 && /^[a-f0-9]{64}$/.test(m.checkpoint.manifestSha256), 'Invalid context checkpoint');
+        collisionCheck(m.dirtyPaths);
+        for (const p of m.dirtyPaths) allowed(p);
+    } else ensure(!Object.hasOwn(m, 'checkpoint'), 'Unexpected context checkpoint');
     ensure(Array.isArray(m.resolvedFiles) && Array.isArray(m.missingRequired) && m.fileHashes && typeof m.fileHashes === 'object', 'Invalid context inventory');
     collisionCheck(m.resolvedFiles);
     ensure(m.resolvedFiles.length === entries.size - 1 && Object.keys(m.fileHashes).length === m.resolvedFiles.length, 'Context inventory mismatch');

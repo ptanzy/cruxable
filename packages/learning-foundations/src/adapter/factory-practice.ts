@@ -1,3 +1,4 @@
+import {shape,array,matches,count,uniqueInts} from './recovery-json';
 import { fail, integer, keys, ok, record } from '../result';
 import type { Result } from '../result';
 import { assembly, assemble, groupTotal, moveGroup, separate } from '../domain/number-groups';
@@ -135,11 +136,63 @@ export function transition(s:State,a:Action):Result<State>{
 }
 const skillFor=(kind:GameKind)=>kind==='factory-build'?'math.number.compose':kind==='factory-break'?'math.number.decompose':'math.number.make-ten';
 export function syntheticDefinition(kind:GameKind,config:Config){return freeze({schemaVersion:1,contentId:`crx.math.${kind}.synthetic`,contentVersion:1,activityId:`crx.math.${kind}`,kind:`math.${kind}`,generatorVersion:1,locale:'en-US',skillIds:freeze([skillFor(kind)]),provenance:freeze({origin:'original-cruxable',reviewStatus:'synthetic-only'}),instructionKey:`math.${kind}.target`,feedbackKey:`math.${kind}.feedback`,config});}
-export function createPractice(kind:GameKind,input:unknown){
-    const descriptor:ActivityDescriptor<Config,State,Action,Readonly<{completed:number;count:number}>>=freeze({kind:`math.${kind}`,schemaVersion:1,validate:(v:unknown)=>validateConfig(kind,v),initial(c:Config){const r=generate(kind,c);if(!r.ok)return r;const p=r.value[0]!;return ok(freeze({config:c,problems:r.value,index:0,completed:0,phase:'playing' as const,board:board(p),history:freeze([]),observation:observation(p),observations:freeze([]),message:startMessage(kind)}));},step:transition,complete(s:State){return s.phase==='finished'?ok(freeze({completed:s.completed,count:s.config.count})):fail('OBJECTIVE_NOT_MET','state');}});
+export function createPractice(kind:GameKind,input:unknown,recovery?:unknown){
+    const descriptor:ActivityDescriptor<Config,State,Action,Readonly<{completed:number;count:number}>>=freeze({kind:`math.${kind}`,schemaVersion:1,validate:(v:unknown)=>validateConfig(kind,v),initial(c:Config){const r=generate(kind,c);if(!r.ok)return r;const p=r.value[0]!;return ok(freeze({config:c,problems:r.value,index:0,completed:0,phase:'playing' as const,board:board(p),history:freeze([]),observation:observation(p),observations:freeze([]),message:startMessage(kind)}));},step:transition,restore:restorePractice,complete(s:State){return s.phase==='finished'?ok(freeze({completed:s.completed,count:s.config.count})):fail('OBJECTIVE_NOT_MET','state');}});
     const registry=createRegistry([descriptor]);if(!registry.ok)return registry;
     const catalog=createSkillCatalog([...skills,...factorySkills]);if(!catalog.ok)return catalog;
     const envelope=validateEnvelope(input,registry.value,descriptor,{generatorVersion:1,locales:['en-US'],instructionKeys:[`math.${kind}.target`],feedbackKeys:[`math.${kind}.feedback`],skillCatalog:catalog.value});if(!envelope.ok)return envelope;
     if(envelope.value.activityId!==`crx.math.${kind}`||envelope.value.skillIds.length!==1||envelope.value.skillIds[0]!==skillFor(kind))return fail('INVALID_ID','activity');
-    return createActivity(registry.value,descriptor,envelope.value.config);
+    return createActivity(registry.value,descriptor,envelope.value.config,recovery);
+}
+
+/** Compact semantic recovery: consumed parts are derived from the original supply,
+ * and histories retain only the mutable fields, not repeated generated content. */
+type CompactBoard=Readonly<{kind:'factory-build';loaded:readonly number[];finished:boolean}|{kind:'factory-break';boundary:number|null;checked:boolean}|{kind:'make-ten';mask:number}>;
+function compactBoard(b:Board,p:Problem):CompactBoard {
+    if(b.kind==='factory-build'&&p.kind===b.kind)return {kind:b.kind,loaded:b.assembly.finished?p.values.map((_,i)=>i).filter(i=>!b.assembly.supply.some(x=>x.id===i)):b.assembly.loaded.map(x=>x.id),finished:!!b.assembly.finished};
+    if(b.kind==='factory-break'&&p.kind===b.kind)return {kind:b.kind,boundary:b.boundary,checked:b.parts!==null};
+    if(b.kind==='make-ten'&&p.kind===b.kind)return {kind:b.kind,mask:b.frame.cells.reduce((n,v,i)=>n+(v?2**i:0),0)};
+    throw Error('INVALID_SNAPSHOT');
+}
+export function encodePracticeRecovery(s:State){const p=currentProblem(s);return {version:1,config:s.config,problems:s.problems,index:s.index,completed:s.completed,phase:s.phase,board:compactBoard(s.board,p),history:s.history.map(b=>compactBoard(b,p)),observation:s.observation,observations:s.observations};}
+function decodeBoard(v:unknown,p:Problem,checked:boolean):Board|null {
+    if(p.kind==='factory-build'&&shape(v,['kind','loaded','finished'])&&v.kind===p.kind&&typeof v.finished==='boolean'&&(!v.finished||checked)&&uniqueInts(v.loaded,0,p.values.length-1,20)){
+        let a=unwrap(assembly(p.target,p.values));for(const id of v.loaded){const next=moveGroup(a,id,true);if(!next.ok)return null;a=next.value;}
+        if(v.finished){const done=assemble(a);if(!done.ok)return null;a=done.value;}
+        return freeze({kind:p.kind,assembly:a});
+    }
+    if(p.kind==='factory-break'&&shape(v,['kind','boundary','checked'])&&v.kind===p.kind&&typeof v.checked==='boolean'&&(!v.checked||checked)&&(v.boundary===null||integer(v.boundary,1,p.target-1))){
+        if(v.checked&&v.boundary===null)return null;const parts=v.checked?unwrap(separate(p.target,v.boundary)):null;return freeze({kind:p.kind,loaded:true,boundary:v.boundary,parts});
+    }
+    if(p.kind==='make-ten'&&shape(v,['kind','mask'])&&v.kind===p.kind&&integer(v.mask,0,32767)){
+        let b=unwrap(makeTenBoard(p.given));for(let i=0;i<p.given;i++)if((v.mask&(1<<i))===0)return null;for(let i=p.given;i<15;i++)if(v.mask&(1<<i))b=unwrap(setMakeTenCell(b,i,true));return freeze({kind:p.kind,frame:b});
+    }
+    return null;
+}
+function decodeObservation(v:unknown,p:Problem,correct:boolean):Observation|null{
+    if(!shape(v,['problemId','checks','incorrect','assisted','resets'])||v.problemId!==p.id||!count(v.checks)||!count(v.incorrect)||!count(v.resets)||typeof v.assisted!=='boolean'||v.incorrect>v.checks)return null;
+    if(correct?(v.checks<1||v.incorrect<v.checks-1||(v.incorrect===v.checks&&v.checks<1000000)):v.incorrect!==v.checks)return null;
+    return freeze({problemId:p.id,checks:v.checks,incorrect:v.incorrect,assisted:v.assisted,resets:v.resets});
+}
+function adjacent(a:Board,b:Board,p:Problem):boolean {
+    const x=compactBoard(a,p),y=compactBoard(b,p);
+    if(x.kind==='factory-build'&&y.kind===x.kind)return x.loaded.filter(i=>!y.loaded.includes(i)).length+y.loaded.filter(i=>!x.loaded.includes(i)).length===1;
+    if(x.kind==='factory-break'&&y.kind===x.kind)return y.boundary!==null&&x.boundary!==y.boundary;
+    if(x.kind==='make-ten'&&y.kind===x.kind){const d=x.mask^y.mask;return d>0&&(d&(d-1))===0;}
+    return false;
+}
+function restorePractice(initial:State,v:unknown):Result<State>{
+    const invalid=()=>fail('INVALID_SNAPSHOT','snapshot');
+    if(!shape(v,['version','config','problems','index','completed','phase','board','history','observation','observations'])||v.version!==1||!matches(v.config,initial.config)||!matches(v.problems,initial.problems)||!integer(v.index,0,initial.config.count-1)||!integer(v.completed,0,initial.config.count)||!['playing','retry','success','finished'].includes(v.phase as string))return invalid();
+    const phase=v.phase as State['phase'],success=phase==='success'||phase==='finished';if(v.completed!==v.index+(success?1:0)||(phase==='finished'&&v.completed!==initial.config.count))return invalid();
+    const p=initial.problems[v.index]!;const b=decodeBoard(v.board,p,true);if(!b)return invalid();
+    const correct=b.kind==='factory-build'?!!b.assembly.finished:b.kind==='factory-break'&&p.kind===b.kind?!!b.parts&&b.parts.every((n,i)=>n===p.pair[i]||n===p.pair[1-i]):b.kind==='make-ten'&&makeTenTotal(b.frame)===10;
+    if(success&&!correct)return invalid();if(!success&&b.kind==='factory-build'&&b.assembly.finished)return invalid();
+    if(b.kind==='factory-break'&&((phase==='playing'&&b.parts!==null)||(phase==='retry'&&(!b.parts||correct))))return invalid();if(phase==='retry'&&b.kind!=='factory-break')return invalid();
+    const obs=decodeObservation(v.observation,p,success);if(!obs||(phase==='retry'&&obs.incorrect<1))return invalid();
+    if(!array(v.observations,20)||v.observations.length!==v.completed||!array(v.history,120))return invalid();
+    const observations:Observation[]=[];for(let i=0;i<v.observations.length;i++){const x=decodeObservation(v.observations[i],initial.problems[i]!,true);if(!x)return invalid();observations.push(x);}if(success&&!matches(v.observation,observations.at(-1)))return invalid();
+    const history:Board[]=[];for(const row of v.history){const x=decodeBoard(row,p,false);if(!x||(history.length&&!adjacent(history.at(-1)!,x,p)))return invalid();history.push(x);}if(history.length&&!adjacent(history.at(-1)!,b,p))return invalid();
+    const message=phase==='finished'?`You completed all ${v.completed} challenges!`:phase==='success'?'Correct! Continue when you are ready.':phase==='retry'?'Try another separation.':startMessage(p.kind);
+    return ok(freeze({...initial,index:v.index,completed:v.completed,phase,board:b,history:freeze(history),observation:obs,observations:freeze(observations),message}));
 }

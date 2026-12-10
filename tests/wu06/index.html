@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>WU06 synthetic storage fixture</title><body><h1>WU06 synthetic foundation fixture</h1><pre id="result" role="status">Running</pre><script type="module">
+import {exerciseFoundation} from './foundation-fixture.ts';
+try {const result=await exerciseFoundation();document.querySelector('#result').textContent=JSON.stringify({pass:result});}
+catch(e){document.querySelector('#result').textContent=JSON.stringify({error:e instanceof Error?e.message:'UNKNOWN'});}
+</script></body></html>

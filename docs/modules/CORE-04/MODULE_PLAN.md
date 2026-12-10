@@ -2,6 +2,11 @@
 Status: planned; no implementation. Applicability: All products and authors. Initial planning slots: 4; estimated delivery packages 3–6 (not time estimates, not full grade coverage).
 
 ## Purpose and scope
+
+## WU10 configuration slice
+
+After WU07 supplies objective metadata, WU10 plans activity-specific, versioned validation, deterministic solvability checks and preview/runtime parity across two existing activity template families. Preserve content portability and accessible previews. Use the same accepted configuration and generator in preview and runtime so reviewed behavior survives publication. Full educator publishing and approvals remain future [Teacher Builder](../EDU-03/MODULE_PLAN.md) work.
+
 Data-driven activities and skill links, original/licensed assets, later localization and authoring. No arbitrary executable teacher content.
 
 ## Dependencies and consumers
@@ -15,3 +20,6 @@ Alternate configurations run without engine changes, invalid packs rejected, rep
 
 ## Inputs and next step
 Canonical product background: `docs/master/product_v3.1/09_Software_Architecture.md`. Read `WORK_UNIT_ROADMAP.md`, `IMPLEMENTATION_REFERENCES.md`, `CONTEXT_MANIFEST.json`, `MODULE_STATE.md`. At activation, research and refine current milestone slice, source selectors, dependency closure and detailed acceptance criteria. Keep unneeded future work as estimates.
+
+## Retained cross-product direction (December 2026)
+Review `docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md` at planning. Preserve applicable compatibility; no new module slot or implementation approval. WU06 current identity/persistence refinements are separate from future cloud and AI initiatives.
