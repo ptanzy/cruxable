@@ -23,3 +23,5 @@ Canonical product background: `docs/master/product_v3.1/04_Curriculum_and_Learni
 
 ## Retained cross-product direction (December 2026)
 Review `docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md` at planning. Preserve applicable compatibility; no new module slot or implementation approval. WU06 current identity/persistence refinements are separate from future cloud and AI initiatives.
+
+Approved WU07A design mapping: stable concepts, objectives, criteria, task/evaluator versions and reviewed relation types; grade placement is not proficiency. Retain older IDs, represent unknown mapping explicitly, and do not require a database migration without separate approval. See [WU07 planning](../../work_units/CRX-POC-WU07/PLANNING_OVERVIEW.md).

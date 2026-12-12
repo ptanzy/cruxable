@@ -6,14 +6,20 @@ Curriculum frameworks → Cruxable learning objectives → activities → educat
 
 Keep internal objective IDs independent of activity, language and external framework. Version reviewed mappings to school, state, national, international and independent curricula. Record grade placement separately from proficiency. Model explicit prerequisites and related concepts with educator-reviewed meanings. Let one objective map to several activities and representations. Pin activity configurations, observation schemas and interpretation versions independently. Preserve raw observations, including assistance, route, mode and revision. Treat inferred proficiency as a separate, uncertain judgment.
 
-WU07 planning starts with stable objective mappings, scoped descriptive summaries and one optional deterministic recommendation. Use explicit joins and stable ordering to read bounded pages by authorized learner, objective, route and mode. Handle sparse, contradictory, older-version and missing evidence. Show independent and assisted success, practice history, data gaps and why a suggested activity might help. Keep observed completion independent of proficiency. Test explanation replay, access boundaries, performance and an independent transfer task. An optional printable parent practice prompt can use reviewed content.
+### Current planning refresh (December 2026)
+
+The prior approved WU07 scope was an objective map, bounded descriptive summaries and one optional reviewed deterministic recommendation. The owner approved the expanded R04 design as refined by Scope and Architecture R02 on 2026-12-11. A–C under the same WU07 umbrella supersedes the earlier single-suggestion delivery scope; implementation requires separate authorization. See the [WU07 planning overview](../work_units/CRX-POC-WU07/PLANNING_OVERVIEW.md) and [scope decision](../work_units/CRX-POC-WU07/SCOPE_RECONCILIATION.md).
+
+The approved design goes beyond completion and accuracy: distinguish conceptual, procedural, transfer and retention evidence; identify contextual limits and rival explanations; choose eligible support, check subsequent responses and abstain when evidence is inadequate. Begin with concrete examples and representations before abstract definitions, and adapt reading demand independently of subject readiness. Keep learner choice and rewards separate from educational interpretation.
+
+A builds an actual local descriptive foundation and synthetic-only protected execution proof; B demonstrates relational equality diagnosis, instruction and fresh reassessment; C demonstrates two Concept Studies and short revisable pathways. Public gameplay stays local and independent of the private service. Go 1.27.5 with standard JSON v2 is the selected protected-engine design; TypeScript remains public, Python optional research only. No remote real learner data, provider procurement, AI, or migration is authorized by this refresh.
 
 ## Development stages
 
 | Stage | Direction and boundary |
 |---|---|
-| 1. Descriptive intelligence | WU07 plans evidence summaries, independent and assisted success, practice history, an explainable deterministic suggestion and scoped parent reporting. |
-| 2. Adaptive educational intelligence | Later study prerequisite-aware selection, difficulty adaptation, spaced practice, misconception analysis, review and calibrated uncertainty. Compare lightweight statistical approaches against deterministic rules. |
+| 1. Descriptive intelligence | Approved WU07A design: versioned criteria, scoped evidence and local adult reports; synthetic protected engine and independent validation. The former single-suggestion obligation is superseded; reviewed decisions belong to B/C. |
+| 2. Adaptive educational intelligence | Approved WU07B/C design: bounded diagnostic and instructional cycles, Concept Studies and revisable paths. Later expand difficulty, spaced practice and calibrated models only after independent evidence. |
 | 3. Personalized assignments and curricula | Teachers set a common objective. Candidate activities or configurations may vary by prerequisite gaps, prior support, misconceptions, representation, review or extension. Teachers approve, edit or reject decisions and retain versioned provenance. |
 | 4. Advanced intelligence and AI assistance | Optional educator and curriculum drafting tools, constrained Ask Crux and appropriate local models. Consider hosted models only after distinct resource, safety, educational and privacy validation. |
 
@@ -22,7 +28,7 @@ Keep curriculum requirements, evidence, inferred proficiency, suggestions, learn
 ## Future design notes
 
 
-The following proposals inform later stages and require scope and release approval. Current POC planning follows the staged roadmap above.
+The following proposals inform later stages and require scope and release approval. The staged roadmap is approved; implementation and release authorization are separate.
 
 Product-wide capability supporting children, adolescents and independent adult learners, with age-appropriate presentation and permissions. Character First Education remains central. Prefer local deterministic/statistical computation before optional generative AI; no AI dependency in WU06.
 

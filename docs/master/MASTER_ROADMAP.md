@@ -48,3 +48,7 @@ The [owner decision register](STRATEGIC_DECISION_REGISTER.md) supersedes earlier
 ## WU06 R06 engineering POC closeout — 2026-12-10
 
 Owner-approved engineering scope only. See `docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md` for final verification, owner attestations and open release checks. The acceptance commit is to be created locally; earlier candidate statements are historical. WU07 planning is next; no WU07 implementation authorized.
+
+## Current WU07 planning direction
+
+Within M1, the [WU07 planning overview](../work_units/CRX-POC-WU07/PLANNING_OVERVIEW.md) defines the approved staged protected/local Intelligence, including a bounded equality cycle and two Concept Studies, without moving WU10/WU08/WU09/WU11 or M2. Owner approved the staged scope on 2026-12-11; implementation and each stage acceptance remain separate. Broader grade/subject coverage, school readiness and real learner data processing remain separate later milestones.

@@ -23,3 +23,5 @@ Canonical product background: `docs/master/product_v3.1/08_Educator_Tools_and_Co
 
 ## Retained cross-product direction (December 2026)
 Review `docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md`, `docs/master/FUTURE_LEARNER_IDENTITY_AND_ACCESS.md` at planning. Preserve applicable compatibility; no new module slot or implementation approval. WU06 current identity/persistence refinements are separate from future cloud and AI initiatives.
+
+Approved WU07A design report: lazy Learning Progress in existing adult Account Center, authorized selected learner only, explicit scope/as-of/coverage/support and limitations; clear/requery on authority or view changes. No persistent report export or network learner data in A without approval. B/C later explain reviewed next actions; preserve learner choice. See [WU07 planning](../../work_units/CRX-POC-WU07/PLANNING_OVERVIEW.md).

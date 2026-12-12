@@ -37,3 +37,6 @@ Keep mathematical domain pure. Educational phase, input availability and durable
 ## WU06 R06 engineering POC closeout — 2026-12-10
 
 Owner-approved engineering scope only. See `docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md` for final verification, owner attestations and open release checks. The acceptance commit is to be created locally; earlier candidate statements are historical. WU07 planning is next; no WU07 implementation authorized.
+
+## WU07 approved design boundary (implementation pending)
+The approved [WU07 technology plan](docs/work_units/CRX-POC-WU07/TECHNOLOGY_AND_VALIDATION.md) separates public TypeScript local learning/reporting from operator-controlled protected Go reasoning. Preserve accepted math domain, WU06 storage/authority and current build limits. Public build and exchange must not depend on or include private code, catalogs or executables. Language-neutral contracts and synthetic direct/loopback proof in A; no real learner transmission, deployment or production auth change authorized. Owner approved Scope and Architecture R02 on 2026-12-11. The design boundary governs WU07 planning; no implemented or engineering-accepted Intelligence boundary is asserted. See the WU07A work request for authorization gates.

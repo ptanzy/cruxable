@@ -11,7 +11,7 @@ The [module index](MODULE_INDEX.json) records stable IDs and upstream capabiliti
 | CORE-08 | [Security, Identity and Authorization](../modules/CORE-08/MODULE_PLAN.md) | 4 | 3–6 | CORE-01, CORE-05 | WU06 accepted local engineering slice; [passwordless direction](FUTURE_LEARNER_IDENTITY_AND_ACCESS.md#passwordless-provider-direction) |
 | CORE-09 | [Accessibility, Localization, Performance and Operations](../modules/CORE-09/MODULE_PLAN.md) | 4 | 3–6 | CORE-01 | WU01 accepted (applicable slots) |
 | LEARN-01 | [Curriculum and Standards Framework](../modules/LEARN-01/MODULE_PLAN.md) | 3 | 2–5 | CORE-04 | WU02 accepted (partial scope) |
-| LEARN-02 | [Learning Intelligence and Analytics](../modules/LEARN-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, CORE-05, LEARN-01 | WU06 accepted evidence slice; descriptive WU07 slices planned |
+| LEARN-02 | [Learning Intelligence and Analytics](../modules/LEARN-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, CORE-05, LEARN-01 | WU06 accepted evidence slice; WU07 A–C design approved; implementation pending |
 | ACAD-01 | [Mathematics](../modules/ACAD-01/MODULE_PLAN.md) | 7 | 6–9 | CORE-03, CORE-04, LEARN-01 | WU03 accepted (R02 partial); WU04 R03 accepted engineering POC; WU05 R04 engineering POC accepted (commit confirmed) |
 | ACAD-02 | [English and Literacy](../modules/ACAD-02/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
 | ACAD-03 | [Science](../modules/ACAD-03/MODULE_PLAN.md) | 6 | 5–8 | CORE-03, CORE-04, LEARN-01 | Planned |
@@ -60,3 +60,5 @@ Use the [owner decisions](STRATEGIC_DECISION_REGISTER.md) and [milestone plan](.
 ## WU06 R06 engineering POC closeout — 2026-12-10
 
 Owner-approved engineering scope only. See `docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md` for final verification, owner attestations and open release checks. The acceptance commit is to be created locally; earlier candidate statements are historical. WU07 planning is next; no WU07 implementation authorized.
+
+Current WU07 approved design scope: [planning overview](../work_units/CRX-POC-WU07/PLANNING_OVERVIEW.md). Module slots and status values are unchanged until authorized delivery and acceptance.

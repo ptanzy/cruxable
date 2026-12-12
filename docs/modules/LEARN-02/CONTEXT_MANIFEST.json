@@ -21,7 +21,15 @@
     "docs/modules/LEARN-02/IMPLEMENTATION_REFERENCES.md",
     "docs/modules/LEARN-02/MODULE_STATE.md",
     "docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md",
-    "docs/master/FUTURE_CLOUD_CONTINUITY.md"
+    "docs/master/FUTURE_CLOUD_CONTINUITY.md",
+    "docs/work_units/CRX-POC-WU07/PLANNING_OVERVIEW.md",
+    "docs/work_units/CRX-POC-WU07/SCOPE_RECONCILIATION.md",
+    "docs/work_units/CRX-POC-WU07/TECHNOLOGY_AND_VALIDATION.md",
+    "docs/work_units/CRX-POC-WU07/OWNER_DESIGN_APPROVAL.md",
+    "docs/work_units/CRX-POC-WU07A/WORK_REQUEST.md",
+    "docs/work_units/CRX-POC-WU07A/TECHNICAL_SPEC.md",
+    "docs/work_units/CRX-POC-WU07A/ACCEPTANCE_MATRIX.md",
+    "docs/work_units/CRX-POC-WU07A/FOCUSED_CONTEXT.md"
   ],
   "upstreamModules": [
     "CORE-03",
@@ -29,7 +37,7 @@
     "CORE-05",
     "LEARN-01"
   ],
-  "sourceResolution": "logical selectors; resolve from actual component registry and import graph when authorized; no source yet",
+  "sourceResolution": "Existing source inspected for planning; resolve authorized source selectors and verify exact baseline in the focused implementation context. Private engine source excluded from public context.",
   "slots": [
     {
       "slot": "R01",
@@ -44,17 +52,18 @@
     },
     {
       "slot": "R02",
-      "deliverable": "Skill graph and initial mastery",
+      "deliverable": "WU07A reviewed criteria and bounded descriptive interpretation",
       "logicalSourceAndTestSelectors": [
-        "prerequisite graph",
-        "local storage",
-        "math evidence"
+        "versioned criteria and relationship mapping",
+        "scoped local evidence reader",
+        "actual seven activity adapters and tests",
+        "coverage and uncertainty"
       ],
       "requiredValidation": "focused tests plus affected consumer integration when applicable"
     },
     {
       "slot": "R03",
-      "deliverable": "Adaptive practice and misconception hypotheses",
+      "deliverable": "WU07B/C reviewed diagnostic and instructional decisions; adaptive practice later",
       "logicalSourceAndTestSelectors": [
         "generators",
         "evidence histories",
