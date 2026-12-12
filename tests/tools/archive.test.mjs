@@ -22,3 +22,13 @@ test('ZIP traversal, drive, reserved names and symlink refused', async (t) => { 
     await assert.rejects(readZip(file));
 } fs.unlinkSync(file); await raw(file, [['link.md', b, { mode: 0o120777 }]]); await assert.rejects(readZip(file)); });
 test('oversize entry refused before stream', async (t) => { const file = temp(t); await raw(file, [['large.md', Buffer.alloc(limits.file + 1)]]); await assert.rejects(readZip(file), /limit/); });
+
+test('Google sign-in source entry has an independent 6007-byte transport ceiling', async t => {
+    const file = temp(t);
+    const name = 'apps/elementary/src/learner/google-signin-light.png';
+    const bytes = Buffer.alloc(6008);
+    await assert.rejects(writeZip(file, new Map([[name, bytes]])), /Archive limit/);
+    assert.ok(!fs.existsSync(file));
+    await raw(file, [[name, bytes]]);
+    await assert.rejects(readZip(file), /ZIP size limit/);
+});

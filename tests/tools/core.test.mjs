@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { applyDelivery, allowed, collisionCheck, git, portable, scan, sha, strictJSON, tree, validateDelivery, verifyTracked } from '../../tools/context/core.mjs';
 import { buildContext, scratchVerify, verifyContext } from '../../tools/context/export.mjs';
+import { readZip, writeZip } from '../../tools/context/archive.mjs';
 const b = s => Buffer.from(s);
 function fixture(t, extras = {}) { const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'crx repo '))); t.after(() => fs.rmSync(root, { recursive: true, force: true })); git(root, ['init', '-q']); git(root, ['config', 'user.name', 'Fixture']); git(root, ['config', 'user.email', 'fixture@example.invalid']); git(root, ['config', 'core.autocrlf', 'false']); for (const [p, body] of Object.entries({ 'AGENTS.md': 'original\n', 'README.md': 'delete me\n', '.gitignore': '.exchange/\n', 'ARCHITECTURE.md': 'arch\n', 'PROJECT_STATE.md': 'state\n', ...extras })) {
     const dest = path.join(root, p);
@@ -78,3 +79,92 @@ catch (err) {
 } git(root, ['add', 'alias.md']); git(root, ['commit', '-qm', 'link fixture']); assert.throws(() => tree(root), /Unsupported Git entry/); });
 
 test('future master guidance included automatically in planning capsules',t=>{const p='docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md';const q='docs/master/FUTURE_CLOUD_CONTINUITY.md';const r='docs/master/FUTURE_VISUAL_AND_BRAND_DIRECTION.md';const root=fixture(t,{...capsule,[p]:'# Intelligence\n',[q]:'# Continuity\n',[r]:'# Brand\n'});const entries=buildContext(root,{workUnit:'CRX-POC-WU07',mode:'planning'});const manifest=scratchVerify(entries);for(const file of [p,q,r]){assert.ok(entries.has(file));assert.ok(manifest.requiredDocuments.includes(file));assert.equal(manifest.fileHashes[file],sha(entries.get(file)));}clean(root);});
+
+const brandPath = 'apps/elementary/src/learner/google-signin-light.png';
+const brandBytes = fs.readFileSync(new URL(`../../${brandPath}`, import.meta.url));
+const brandAttributes = `${brandPath} -text -diff -merge\n`;
+
+test('focused source context round-trips the exact Google button; planning omits it', async t => {
+    const packages = {
+        '': { name: 'root', version: '1.0.0' },
+        'apps/elementary': { name: '@fixture/app', version: '1.0.0' },
+        'packages/ui': { name: '@fixture/ui', version: '1.0.0' },
+    };
+    const manifests = Object.fromEntries(Object.entries(packages).map(([dir, pkg]) => [dir ? `${dir}/package.json` : 'package.json', JSON.stringify(pkg)]));
+    const root = fixture(t, {
+        ...capsule, ...manifests, '.gitattributes': brandAttributes, [brandPath]: brandBytes,
+        'docs/modules/LEARN-02/CONTEXT_MANIFEST.json': '{}',
+        'apps/elementary/index.html': 'fixture', 'apps/elementary/src/main.tsx': 'fixture',
+        'tools/context/cli.mjs': 'fixture', 'tsconfig.json': '{}', 'vitest.config.ts': 'fixture', 'playwright.config.ts': 'fixture',
+        'package-lock.json': JSON.stringify({ lockfileVersion: 3, packages: {
+            ...packages,
+            'node_modules/@fixture/app': { link: true, resolved: 'apps/elementary' },
+            'node_modules/@fixture/ui': { link: true, resolved: 'packages/ui' },
+        } }),
+    });
+    git(root, ['config', 'core.autocrlf', 'true']);
+    git(root, ['checkout-index', '-f', '--', brandPath]);
+    assert.deepEqual(fs.readFileSync(path.join(root, brandPath)), brandBytes);
+    assert.ok(!buildContext(root, { module: 'LEARN-02', mode: 'planning' }).has(brandPath));
+    const entries = buildContext(root, { module: 'LEARN-02', mode: 'focused', include: [brandPath] });
+    fs.mkdirSync(path.join(root, '.exchange'));
+    const filename = path.join(root, '.exchange', 'context.zip');
+    await writeZip(filename, entries);
+    const restored = await readZip(filename);
+    assert.deepEqual(restored.get(brandPath), brandBytes);
+    assert.equal(restored.get(brandPath).length, 6007);
+    const manifest = scratchVerify(restored);
+    assert.equal(manifest.fileHashes[brandPath], 'fdd355abc194d6acc0837c9b5e8a3170d6ae07dfeb85a63d3eb4b7fbfc2bb63f');
+    assert.deepEqual(manifest.missingRequired, []);
+    clean(root);
+});
+
+test('context rejects altered, oversized, relocated and case-aliased branding even with matching manifest hashes', () => {
+    // Every test entry gets a matching manifest hash, independent of the policy pin.
+    function check(p, bytes, mode = 'focused') {
+        const manifest = { schemaVersion: 1, archiveType: 'module-context', module: 'LEARN-02', baselineCommit: 'a'.repeat(40),
+            validationScope: mode, dirtyPaths: [], missingRequired: [], resolvedFiles: [p], fileHashes: { [p]: sha(bytes) } };
+        return verifyContext(new Map([[p, bytes], ['CONTEXT_MANIFEST.json', b(JSON.stringify(manifest))]]));
+    }
+    const changed = Buffer.from(brandBytes);
+    changed[100] ^= 1;
+    assert.throws(() => check(brandPath, changed), /Google sign-in asset SHA-256 mismatch/);
+    assert.throws(() => check(brandPath, Buffer.concat([brandBytes, b('x')])), /Google sign-in asset size mismatch/);
+    assert.throws(() => check(brandPath, brandBytes.subarray(0, -1)), /Google sign-in asset size mismatch/);
+    const syntheticSecret = 'pass' + 'word="synthetic-test-value"';
+    changed.write(syntheticSecret, 100, 'ascii');
+    assert.throws(() => check(brandPath, changed), e => /Potential secret/.test(e.message) && !e.message.includes(syntheticSecret));
+    for (const p of ['docs/google-signin-light.png', brandPath.replace('.png', '.PNG'), brandPath.replace('learner/', 'learner/other/')])
+        assert.throws(() => check(p, brandBytes), /Unapproved file type/);
+    assert.throws(() => check(brandPath.replace('.png', '.txt'), brandBytes));
+    assert.throws(() => check(brandPath, brandBytes, 'planning'), /Unapproved file type/);
+});
+
+test('tracked branding requires binary Git attributes and is bounded before file reads', t => {
+    const textRoot = fixture(t, { '.gitattributes': `${brandPath} text\n`, [brandPath]: brandBytes });
+    assert.throws(() => tree(textRoot), /binary Git attributes/);
+    const largeRoot = fixture(t, { '.gitattributes': brandAttributes, [brandPath]: Buffer.concat([brandBytes, b('x')]) });
+    assert.throws(() => verifyTracked(largeRoot, brandPath, tree(largeRoot).files.get(brandPath)), /Oversize tracked Google sign-in asset/);
+});
+
+test('delivery cannot add the pinned PNG or change Git attributes affecting it', t => {
+    const root = fixture(t, { '.gitattributes': brandAttributes, [brandPath]: brandBytes });
+    function replacement(p, bytes, previous) {
+        const entries = delivery(root);
+        for (const key of entries.keys()) if (key.startsWith('replacement_files/')) entries.delete(key);
+        entries.set(`replacement_files/${p}`, bytes);
+        return alter(entries, m => {
+            m.scope = [p === brandPath ? 'apps/' : p];
+            m.files = [{ path: p, operation: previous ? 'modify' : 'add',
+                expectedOldSha256: previous ? sha(previous) : null, replacementSha256: sha(bytes) }];
+        });
+    }
+    const before = index(root);
+    const png = replacement(brandPath, brandBytes);
+    assert.throws(() => applyDelivery(root, png, { ...opts, scopes: ['apps/'] }), /Unapproved file type/);
+    const attrs = replacement('.gitattributes', b(`${brandPath} text\n`), b(brandAttributes));
+    assert.throws(() => applyDelivery(root, attrs, { ...opts, scopes: ['.gitattributes'], applying: true }), /separate policy review/);
+    assert.deepEqual(index(root), before);
+    assert.deepEqual(fs.readFileSync(path.join(root, brandPath)), brandBytes);
+    clean(root);
+});

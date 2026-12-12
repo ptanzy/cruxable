@@ -45,11 +45,22 @@ test('missing authority, anchors, dispositions and recommendation evidence are r
 test('missing review evidence and contradictory or premature implementation status are reported', () => {
   assert.ok(modifiedDocument(report, '| COVERAGE.md |', '| absent.md |')
     .some(error => error.includes('receipt for COVERAGE.md')));
-  assert.ok(modifiedDocument('PROJECT_STATE.md', '| WU07–WU11 | planned', '| WU07–WU11 | implemented')
+
+  assert.ok(modifiedDocument('PROJECT_STATE.md',
+    '| WU07–WU11 | planned', '| WU07–WU11 | implemented')
     .some(error => error.includes('invalid project status for WU07')));
-  assert.ok(modifiedDocument('PROJECT_STATE.md', '| WU06 | candidate', '| WU06 | accepted')
+
+  assert.ok(modifiedDocument('PROJECT_STATE.md',
+    '| WU06 R06 Google authentication | verified',
+    '| WU06 R06 Google authentication | development-built')
     .some(error => error.includes('exceeds the recorded authentication evidence')));
+
+  assert.ok(modifiedDocument('PROJECT_STATE.md',
+    '| WU06 A03 live verification | verified',
+    '| WU06 A03 live verification | open')
+    .some(error => error.includes('WU06 acceptance requires resolution of A03')));
+
   assert.ok(modifiedDocument('docs/master/MODULE_INDEX.json',
-    '"status": "wu06-candidate-partial"', '"status": "implemented"')
+    '"status": "wu06-accepted-applicable-slots"', '"status": "implemented"')
     .some(error => error.includes('module index contradicts')));
 });

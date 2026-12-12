@@ -24,3 +24,9 @@ Only the reviewed static WebP exception in `STATIC_WEBP_EXCHANGE.md` extends the
 
 ## WU03 checkpoint status
 Checkpoint A accepted and committed at `791573c8a82499b3d6e662501391ecb35943d938`; B delivery may contain exactly approved artwork under the accepted policy, using existing v1 format. Local preview and explicit apply are required; no attribute changes in B, no manual binary overlay, no acceptance or commit by applicator.
+
+## WU06 Google sign-in branding in source contexts
+
+Focused and full source contexts admit exactly `apps/elementary/src/learner/google-signin-light.png`, 6,007 original bytes, SHA-256 `fdd355abc194d6acc0837c9b5e8a3170d6ae07dfeb85a63d3eb4b7fbfc2bb63f`. This is the pre-approved Google Android + Web light sign-in PNG at 2× already embedded by the WU06 Account Center. The source pin corresponds to the asset recorded in the WU06 refinement. [WU06 provenance](../work_units/CRX-POC-WU06/R06_ACCOUNT_CENTER_REFINEMENT.md#implementation) · [Google branding guidelines](https://developers.google.com/identity/branding-guidelines#download-pre-approved-brand-icons)
+
+The exact path, encoded size and hard-coded content hash are checked independently of the archive manifest. The ZIP reader and writer enforce the path-specific ceiling in addition to the shared archive limits. Git requires a regular non-executable blob, explicit binary attributes, raw checkout bytes equal to the Git blob, and no conversion. The tool still checks visible secret markers in the bytes. The pin authorizes only previously reviewed bytes, so no PNG parser is needed. WebP retains its existing bounds and mandatory sandboxed decoder. The PNG is excluded from planning-only contexts, delivery/apply and checkpoint changes. Ancestor Git-attribute changes affecting it require separate policy review.

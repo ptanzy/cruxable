@@ -11,3 +11,6 @@ packages/**/*.json text eol=lf
 
 # Approved static Elementary artwork is exchanged as exact binary bytes.
 apps/elementary/src/assets/artwork/*.webp -text -diff -merge
+
+# Preserve the exact Google branding bytes admitted to source contexts.
+apps/elementary/src/learner/google-signin-light.png -text -diff -merge

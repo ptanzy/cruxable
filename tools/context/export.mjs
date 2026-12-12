@@ -10,15 +10,16 @@ export function buildContext(root, { workUnit, module, mode = 'full', include = 
     const id = workUnit || module;
     ensure(typeof id === 'string' && /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$/.test(id) && !(workUnit && module), 'Supply one valid work-unit or module ID');
     ensure(['planning', 'focused', 'full'].includes(mode) && (!module || mode !== 'full'), 'Invalid export scope');
+    const policy = { sourceContext: mode !== 'planning' };
     const state = checkpointEntries ? verifyCheckpoint(root, checkpointEntries) : tree(root);
     const all = [...state.files.keys()];
     const allBytes = new Map();
     const artwork = new Map();
     function bytes(p) { if (!allBytes.has(p)) {
-        allowed(p);
+        allowed(p, policy);
         const b = checkpointEntries ? state.snapshots.get(p).canonical : verifyTracked(root, p, state.files.get(p)).canonical;
         ensure(b.length <= limits.file, `Oversize file: ${p}`);
-        scanRepositoryFile(b, p, artwork);
+        scanRepositoryFile(b, p, artwork, policy);
         allBytes.set(p, b);
     } return allBytes.get(p); }
     const required = new Set(roots);
@@ -66,13 +67,13 @@ export function buildContext(root, { workUnit, module, mode = 'full', include = 
         for (const p of all)
             selected.add(p);
     for (const p of include) {
-        allowed(p.endsWith('/') ? p + 'placeholder.md' : p);
+        allowed(p.endsWith('/') ? p + 'placeholder.md' : p, policy);
         if (mode === 'planning')
             ensure(p.startsWith('docs/') || /\.md$/.test(p), 'Planning includes documentation only');
         addPrefix(p);
     }
     for (const p of required) {
-        allowed(p);
+        allowed(p, policy);
         if (state.files.has(p))
             selected.add(p);
         else
@@ -112,12 +113,13 @@ export function verifyContext(entries) {
     collisionCheck(m.resolvedFiles);
     ensure(m.resolvedFiles.length === entries.size - 1 && Object.keys(m.fileHashes).length === m.resolvedFiles.length, 'Context inventory mismatch');
     const artwork = new Map();
+    const policy = { sourceContext: m.validationScope !== 'planning' };
     for (const p of m.resolvedFiles) {
-        allowed(p);
+        allowed(p, policy);
         ensure(m.validationScope !== 'planning' || !isArtwork(p), 'Planning context cannot contain artwork');
         const bytes = entries.get(p);
         ensure(bytes && sha(bytes) === m.fileHashes[p], `Context hash mismatch: ${p}`);
-        scanRepositoryFile(bytes, p, artwork);
+        scanRepositoryFile(bytes, p, artwork, policy);
     }
     ensure(m.validationScope === 'planning' || !m.missingRequired.length, 'Incomplete executable context');
     decodeArtwork(artwork);

@@ -5,6 +5,13 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { isArtwork, inspectWebP, decodeArtwork, artworkLimits } from './webp.mjs';
 export const limits = Object.freeze({ entries: 5000, file: 25 * 1024 ** 2, total: 100 * 1024 ** 2, zip: 50 * 1024 ** 2, manifest: 2 * 1024 ** 2 });
+// Provenance is recorded in docs/governance/CONTEXT_AND_DELIVERY.md.
+export const googleSignInAsset = Object.freeze({
+    path: 'apps/elementary/src/learner/google-signin-light.png',
+    bytes: 6007,
+    sha256: 'fdd355abc194d6acc0837c9b5e8a3170d6ae07dfeb85a63d3eb4b7fbfc2bb63f',
+});
+const isBinaryAsset = p => isArtwork(p) || p === googleSignInAsset.path;
 export const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 export function ensure(condition, message) { if (!condition)
     throw new Error(message); }
@@ -26,11 +33,11 @@ export function portable(p) {
         ensure(s && s !== '.' && s !== '..' && !/[ .]$/.test(s) && !/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(s), `Unsafe path: ${p}`);
     return p;
 }
-export function allowed(p) {
+export function allowed(p, { sourceContext = false } = {}) {
     portable(p);
     const parts = p.toLowerCase().split('/');
     ensure(!parts.some(s => /^(?:\.git|\.exchange|node_modules|dist|build|coverage|\.vite|\.cache|cache|playwright-report|test-results|student[-_ ]?data|student[-_ ]?records|secrets?|credentials?|private[-_ ]?data|real[-_ ]?data|\.ssh|\.aws|\.npmrc|\.netrc|\.env(?:\..*)?)$/.test(s)), `Forbidden path: ${p}`);
-    ensure(isArtwork(p) || !/\.(?:zip|7z|tar|gz|exe|dll|bin|db|sqlite\d*|pem|key|pfx|p12|crt|cer|jks|keystore|mp4|mov|mp3|wav|jpg|jpeg|png|webp|gif)$/i.test(p), `Unapproved file type: ${p}`);
+    ensure(isArtwork(p) || (sourceContext && p === googleSignInAsset.path) || !/\.(?:zip|7z|tar|gz|exe|dll|bin|db|sqlite\d*|pem|key|pfx|p12|crt|cer|jks|keystore|mp4|mov|mp3|wav|jpg|jpeg|png|webp|gif)$/i.test(p), `Unapproved file type: ${p}`);
     ensure(/^(?:docs|apps|packages|tools|scripts|tests)\//.test(p) || /^(?:[A-Za-z0-9_.-]+\.(?:md|json|ts|mjs|js|cjs|yaml|yml|txt)|\.gitignore|\.gitattributes|\.nvmrc|\.editorconfig)$/.test(p), `Outside repository allowlist: ${p}`);
     return p;
 }
@@ -63,9 +70,15 @@ function scanSecrets(text, p) {
     ensure(!/(?:-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{30,}\b|\bsk-[A-Za-z0-9_-]{32,}\b|(?:api[_-]?key|password|client[_-]?secret|access[_-]?token)\s*[:=]\s*["'][^"'\r\n]{12,}["'])/i.test(text), `Potential secret: ${p}`);
 }
 // Only repository payloads may use the binary branch; reports and manifests stay UTF-8.
-// Collect first, then decode the exact validated bytes after manifest checks.
-export function scanRepositoryFile(bytes, p, artwork) {
-    allowed(p);
+// WebP bytes are collected for the sandboxed decoder after manifest checks.
+export function scanRepositoryFile(bytes, p, artwork, { sourceContext = false } = {}) {
+    allowed(p, { sourceContext });
+    if (p === googleSignInAsset.path) {
+        ensure(bytes.length === googleSignInAsset.bytes, `Google sign-in asset size mismatch: ${p}`);
+        scanSecrets(bytes.toString('latin1'), p);
+        ensure(sha(bytes) === googleSignInAsset.sha256, `Google sign-in asset SHA-256 mismatch: ${p}`);
+        return;
+    }
     if (!isArtwork(p)) return scan(bytes, p);
     inspectWebP(bytes);
     // Retain the heuristic for visible strings in binary streams; this is not DLP.
@@ -130,7 +143,7 @@ function readTree(root, checkpoint) {
         const p = item.slice(tab + 1);
         portable(p);
         ensure(type === 'blob' && ['100644', '100755'].includes(mode), `Unsupported Git entry: ${p}`);
-        ensure(!isArtwork(p) || mode === '100644', `Artwork must be a non-executable Git blob: ${p}`);
+        ensure(!isBinaryAsset(p) || mode === '100644', `Binary asset must be a non-executable Git blob: ${p}`);
         files.set(p, { oid, mode });
     }
     collisionCheck([...files.keys()]);
@@ -138,7 +151,7 @@ function readTree(root, checkpoint) {
     const attr = git(root, ['check-attr', '-z', '--stdin', 'filter', 'working-tree-encoding', 'ident'], Buffer.from([...files.keys()].join('\0') + '\0')).toString().split('\0');
     for (let i = 0; i < attr.length - 1; i += 3)
         ensure(['unspecified', 'unset'].includes(attr[i + 2]), `Unsupported Git attribute: ${attr[i]}`);
-    for (const p of files.keys()) if (isArtwork(p)) artworkAttributes(root, p);
+    for (const p of files.keys()) if (isBinaryAsset(p)) binaryAssetAttributes(root, p);
     if (!checkpoint) ensure(!git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignore-submodules=none']).length, 'Repository must be clean (including untracked files)');
     return { head, files };
 }
@@ -167,22 +180,24 @@ export function safeTarget(root, p, missing = true) {
 }
 function attributes(root, p) { const a = git(root, ['check-attr', '-z', 'filter', 'working-tree-encoding', 'ident', '--', p]).toString().split('\0'); for (let i = 0; i < a.length - 1; i += 3)
     ensure(['unspecified', 'unset'].includes(a[i + 2]), `Unsupported Git attribute: ${p}`); }
-function artworkAttributes(root, p) {
+function binaryAssetAttributes(root, p) {
     const a = git(root, ['check-attr', '-z', 'text', 'eol', 'crlf', '--', p]).toString().split('\0');
-    ensure(a[2] === 'unset' && ['unspecified', 'unset'].includes(a[5]) && ['unspecified', 'unset'].includes(a[8]), `Artwork requires explicit binary Git attributes: ${p}`);
+    ensure(a[2] === 'unset' && ['unspecified', 'unset'].includes(a[5]) && ['unspecified', 'unset'].includes(a[8]), `Asset requires explicit binary Git attributes: ${p}`);
 }
 export function blob(root, entry) { return git(root, ['cat-file', 'blob', entry.oid]); }
 export function verifyTracked(root, p, entry) {
     attributes(root, p);
     const target = safeTarget(root, p, false);
-    if (isArtwork(p)) {
-        artworkAttributes(root, p);
+    if (isBinaryAsset(p)) {
+        binaryAssetAttributes(root, p);
         const blobSize = Number(trim(git(root, ['cat-file', '-s', entry.oid])));
-        ensure(Number.isSafeInteger(blobSize) && blobSize <= artworkLimits.bytes && fs.statSync(target).size <= artworkLimits.bytes, `Oversize tracked artwork: ${p}`);
+        const max = p === googleSignInAsset.path ? googleSignInAsset.bytes : artworkLimits.bytes;
+        const label = p === googleSignInAsset.path ? 'Google sign-in asset' : 'artwork';
+        ensure(Number.isSafeInteger(blobSize) && blobSize <= max && fs.statSync(target).size <= max, `Oversize tracked ${label}: ${p}`);
     }
     const raw = fs.readFileSync(target);
     const canonical = blob(root, entry);
-    ensure(raw.equals(canonical) || (!isArtwork(p) && Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n')).equals(canonical)), `Worktree differs from canonical blob: ${p}`);
+    ensure(raw.equals(canonical) || (!isBinaryAsset(p) && Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n')).equals(canonical)), `Worktree differs from canonical blob: ${p}`);
     ensure(trim(git(root, ['hash-object', '--path=' + p, '--stdin'], raw)) === entry.oid, `Git clean conversion mismatch: ${p}`);
     return { raw, canonical, mode: fs.statSync(target).mode };
 }
@@ -240,9 +255,9 @@ export function validateDelivery(entries, { workUnit, revision, scopes, allowDel
 export function preflight(root, m) {
     const state = tree(root);
     ensure(state.head === m.baselineCommit, 'Wrong Git baseline');
-    // A later Git-attribute policy change affecting existing artwork needs its own reviewed policy migration.
-    const artPaths = [...state.files.keys()].filter(isArtwork);
-    ensure(!m.files.some(f => f.path.split('/').at(-1) === '.gitattributes' && artPaths.some(p => p.startsWith(f.path.slice(0, -'.gitattributes'.length)))), 'Git attribute changes affecting tracked artwork require separate policy review');
+    // A later Git-attribute change affecting a binary asset needs separate policy review.
+    const binaryPaths = [...state.files.keys()].filter(isBinaryAsset);
+    ensure(!m.files.some(f => f.path.split('/').at(-1) === '.gitattributes' && binaryPaths.some(p => p.startsWith(f.path.slice(0, -'.gitattributes'.length)))), 'Git attribute changes affecting tracked binary assets require separate policy review');
     collisionCheck([...state.files.keys(), ...m.files.filter(f => f.operation === 'add').map(f => f.path)]);
     const snapshots = new Map();
     for (const f of m.files) {
@@ -251,7 +266,7 @@ export function preflight(root, m) {
         if (f.operation === 'add') {
             ensure(!entry && !exists(target), `Addition already exists: ${f.path}`);
             attributes(root, f.path);
-            if (isArtwork(f.path)) artworkAttributes(root, f.path);
+            if (isArtwork(f.path)) binaryAssetAttributes(root, f.path);
         }
         else {
             ensure(entry, `Missing tracked file: ${f.path}`);
@@ -262,8 +277,8 @@ export function preflight(root, m) {
     }
     return snapshots;
 }
-function treeArtworkPaths(root, m) {
-    const paths = new Set(git(root, ['ls-files', '-z']).toString('utf8').split('\0').filter(isArtwork));
+function treeBinaryAssetPaths(root, m) {
+    const paths = new Set(git(root, ['ls-files', '-z']).toString('utf8').split('\0').filter(isBinaryAsset));
     for (const f of m.files) if (isArtwork(f.path)) {
         if (f.operation === 'delete') paths.delete(f.path);
         else paths.add(f.path);
@@ -353,12 +368,11 @@ function applyOperations(root, entries, options, m, checkBefore, checkAfter, fau
         ensure(trim(git(root, ['rev-parse', 'HEAD'])) === m.baselineCommit, 'HEAD changed during apply');
         ensure(git(root, ['ls-files', '-s', '-z']).equals(originalIndex), 'Git index changed during apply');
         // Recheck binary conversion policy before Git status can invoke conversion.
-        const survivingArt = [...treeArtworkPaths(root, m)];
-        for (const p of survivingArt) {
+        for (const p of treeBinaryAssetPaths(root, m)) {
             attributes(root, p);
-            artworkAttributes(root, p);
+            binaryAssetAttributes(root, p);
             const raw = fs.readFileSync(safeTarget(root, p, false));
-            ensure(git(root, ['hash-object', '--path=' + p, '--stdin'], raw).equals(git(root, ['hash-object', '--no-filters', '--stdin'], raw)), `Artwork Git conversion mismatch: ${p}`);
+            ensure(git(root, ['hash-object', '--path=' + p, '--stdin'], raw).equals(git(root, ['hash-object', '--no-filters', '--stdin'], raw)), `Binary asset Git conversion mismatch: ${p}`);
         }
         if (checkAfter) checkAfter();
         else {
@@ -439,11 +453,13 @@ function checkpointBlobs(root, state) {
     const input = Buffer.from(oids.join('\n') + (oids.length ? '\n' : ''));
     const rows = git(root, ['cat-file', '--batch-check'], input).toString().split('\n').filter(Boolean);
     ensure(rows.length === oids.length, 'Invalid baseline blob inventory');
+    const pinnedOid = state.files.get(googleSignInAsset.path)?.oid;
     let total = 0;
     for (let i = 0; i < rows.length; i++) {
         const [oid, type, length] = rows[i].split(' ');
         const size = Number(length);
         ensure(oid === oids[i] && type === 'blob' && Number.isSafeInteger(size) && size >= 0 && size <= limits.file, 'Oversize or invalid checkpoint baseline blob');
+        ensure(oid !== pinnedOid || size <= googleSignInAsset.bytes, 'Oversize checkpoint Google sign-in asset');
         total += size;
         ensure(total <= limits.total, 'Checkpoint baseline size limit');
     }
@@ -471,7 +487,7 @@ function checkpointPlan(root, m, state, blobs) {
         const old = state.files.get(f.path);
         ensure(f.operation === 'add' ? !old : !!old, `Checkpoint operation inconsistent with HEAD: ${f.path}`);
         if (old) ensure(sha(blobs.get(old.oid)) === f.expectedOldSha256, `Checkpoint old hash mismatch: ${f.path}`);
-        if (isArtwork(f.path)) artworkAttributes(root, f.path);
+        if (isArtwork(f.path)) binaryAssetAttributes(root, f.path);
     }
     return files;
 }
@@ -493,7 +509,7 @@ function verifyCheckpointState(root, m, entries) {
             continue;
         }
         const stat = exists(target);
-        const max = isArtwork(p) ? artworkLimits.bytes : limits.file;
+        const max = p === googleSignInAsset.path ? googleSignInAsset.bytes : isArtwork(p) ? artworkLimits.bytes : limits.file;
         ensure(stat && stat.size <= max, `Missing or oversized checkpoint file: ${p}`);
         if (process.platform !== 'win32') ensure(Boolean(stat.mode & 0o111) === (old?.mode === '100755'), `Checkpoint executable mode differs: ${p}`);
         const raw = fs.readFileSync(target);
@@ -501,7 +517,7 @@ function verifyCheckpointState(root, m, entries) {
         ensure(canonical.length <= max, `Oversize checkpoint canonical file: ${p}`);
         if (f) ensure(raw.equals(canonical), `Checkpoint file differs: ${p}`);
         else {
-            ensure(raw.equals(canonical) || (!isArtwork(p) && Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n')).equals(canonical)), `Worktree differs from canonical blob: ${p}`);
+            ensure(raw.equals(canonical) || (!isBinaryAsset(p) && Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n')).equals(canonical)), `Worktree differs from canonical blob: ${p}`);
             unchanged.push(p);
         }
         if (f && isArtwork(p)) ensure(git(root, ['hash-object', '--path=' + p, '--stdin'], raw).equals(git(root, ['hash-object', '--no-filters', '--stdin'], raw)), `Artwork Git conversion mismatch: ${p}`);

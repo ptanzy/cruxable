@@ -24,7 +24,7 @@ describe('WU06 isolated Google development authentication', () => {
       VITE_CRUXABLE_FIREBASE_AUTH_DOMAIN: 'cruxable-dev.firebaseapp.com',
     };
     expect(readGoogleDevelopmentConfig(env).projectId).toBe('cruxable-dev');
-    for (const invalid of [{}, { ...env, VITE_CRUXABLE_FIREBASE_API_KEY: '<placeholder>' },
+    for (const invalid of [{}, { ...env, VITE_CRUXABLE_FIREBASE_API_KEY: 'invalid' },
       { ...env, VITE_CRUXABLE_FIREBASE_PROJECT_ID: 'unrelated' },
       { ...env, VITE_CRUXABLE_FIREBASE_AUTH_DOMAIN: 'wrong.firebaseapp.com' }]) {
       expect(() => readGoogleDevelopmentConfig(invalid)).toThrow('AUTH_CONFIGURATION');
