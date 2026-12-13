@@ -1,3 +1,4 @@
+import {lazy,Suspense} from 'react';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import type {AdultAuth,AdultAccess} from '../../../../packages/identity/src/index';
 import {intelligenceViewRevision,observeIntelligenceChannel} from '../../../../packages/learner-data/src/repository';
@@ -8,6 +9,7 @@ import {criteria} from '../../../../packages/intelligence-contracts/src/catalog'
 import {describe} from './describe';
 import {localBound,runForegroundPreparation} from './report-scope';
 import {accessSignalKey} from '../learner/continuity';
+const EqualityWorkspace=lazy(()=>import('./EqualityWorkspace'));
 const evidenceSignal='cruxable.wu07a.evidence-change';
 const reasonLabels:Record<string,string>={'row-cap':'The selected records exceed the report limit.','byte-cap':'The selected records exceed the size limit.','scan-cap':'The history scan reached its limit.','deadline':'The read exceeded its time limit.','incomplete-group':'An opportunity extends outside the selected window.','unsupported-version':'Some records use an unsupported version.','invalid-record':'Some records could not be validated.','authority-change':'Access changed. Refresh only if still authorized.','availability-unknown':'Historical availability is unknown.'};
 export default function LearningProgress({repo,auth,profiles,validator}:{repo:LearnerRepository;auth:AdultAuth;profiles:readonly Profile[];validator:SemanticBackupValidator}){
@@ -73,6 +75,7 @@ export default function LearningProgress({repo,auth,profiles,validator}:{repo:Le
  },[admission,repo]);
  const result=snapshot?describe(snapshot):null;
  return <div className="identity-card" aria-busy={busy}>
+  {repo.assessmentDevelopmentEnabled&&auth.mode==='synthetic'&&<Suspense fallback={<p role="status">Loading assessment workspace…</p>}><EqualityWorkspace repo={repo} auth={auth} profiles={profiles}/></Suspense>}
   <p><strong>Synthetic technical preview.</strong> Use test learner profiles only. Educational interpretations are not reviewed or enabled for real learners.</p>
   <label>Learner<select aria-label="Learner" value={learner} onChange={e=>{clear('Select an activity and refresh.');setLearner(e.target.value);}}><option value="">Select a learner</option>{profiles.map(p=><option value={p.id} key={p.id}>{p.alias}</option>)}</select></label>
   <label>Recorded activity<select aria-label="Recorded activity" value={criterion} onChange={e=>{clear('Refresh to view the selected activity.');setCriterion(e.target.value);}}><option value="">Select an activity</option>{criteria.map(c=><option key={c.criterionId} value={c.criterionId}>{c.label}</option>)}</select></label>

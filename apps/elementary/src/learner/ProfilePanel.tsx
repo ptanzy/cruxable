@@ -4,6 +4,7 @@ import type {AccountSession} from './account-authentication';
 import type {AdultAuth} from '../../../../packages/identity/src/index';
 import type {ManagementAccessStatus} from '../../../../packages/learner-data/src/repository';
 import {LearnerRepository} from '../../../../packages/learner-data/src/repository';
+import {assessmentDatabase} from './assessment-development';
 import {readBackup} from '../../../../packages/learner-data/src/backup';
 import type {LearnerBackup,SemanticBackupValidator} from '../../../../packages/learner-data/src/backup';
 import {maxBackupBytes,validAlias} from '../../../../packages/learner-data/src/contracts';
@@ -57,6 +58,9 @@ const messages:Record<string,string> = {
   INVALID_PROFILE:'Enter a valid nickname (1–32 characters).',
   PROFILE_CHANGED:'Profile details changed in another tab. Discard your edits to load the latest details, then try again.',
   PROFILE_LIMIT:'This device has reached its profile limit.',
+  ASSESSMENT_DEVELOPMENT_ONLY:'Assessment backups are available only in the isolated operator environment.',
+  ASSESSMENT_PENDING:'Resolve or cancel the open assessment before exporting or replacing this learner.',
+  INVALID_ASSESSMENT_HISTORY:'Assessment history could not be validated. No records were replaced.',
   RESTORE_CONFLICT:'Restore conflicts with existing local records. No merge was performed.',
   STALE_RESTORE_BASELINE:'Records changed after the backup. Export a new backup before replacing.',
   DATA_TOO_LARGE:'The data exceeds the supported local size limit.',
@@ -139,7 +143,8 @@ export default function ProfilePanel({
   useEffect(()=>{
     live.current=true;
     const id=++generation.current;
-    void LearnerRepository.open(undefined,synthetic).then(r=>{
+    const assessmentDb=assessmentDatabase(synthetic);
+    void LearnerRepository.open(assessmentDb,synthetic,assessmentDb!==undefined).then(r=>{
       if(!live.current||generation.current!==id){r.close();return;}
       repo.current=r;
       setReady(true);
@@ -371,6 +376,7 @@ export default function ProfilePanel({
       if(file.size>maxBackupBytes)throw Error('DATA_TOO_LARGE');
       const text=await file.text();
       const data=await readBackup(text,validateBackupSession);
+      if(data.schemaVersion===2&&!repo.current?.assessmentDevelopmentEnabled)throw Error('ASSESSMENT_DEVELOPMENT_ONLY');
       if(live.current&&actor.current())setBackup({text,data});
     });
   }
@@ -767,7 +773,7 @@ export default function ProfilePanel({
                 }}/></label>
                 <p className="identity-muted">A checksum detects corruption, not ownership or authenticity.</p>
                 {backup&&<>
-                  <p>Validated backup: {backup.data.profile.alias} · {backup.data.sessions.length} adventures · {backup.data.evidence.length} observations · {backup.data.completions.length} completions.</p>
+                  <p>Validated backup: {backup.data.profile.alias} · {backup.data.sessions.length} adventures · {backup.data.evidence.length} observations · {backup.data.completions.length} completions{backup.data.schemaVersion===2?` · ${backup.data.assessments.length} assessment sets`:''}.</p>
                   <div className="wu06-row">
                     <button onClick={restoreLearner}>{replacement?'Confirm replacement':'Review and restore'}</button>
                     <button onClick={()=>{setBackup(null);setReplacement(undefined);}}>Cancel restore</button>

@@ -1,4 +1,4 @@
-# CRX-POC-WU07B — B0/B1 Validation Laboratory foundation
+# CRX-POC-WU07B — Validation Laboratory and educational vertical slice
 
 Owner authorized technical lab groundwork on 2026-12-12. The external R03 authorization is controlling. Public baseline e0483fbfbe96ec3f872834219423e37d7aca8603, verified by context export; actual local Git ancestry and exact scope still required for application. WU07A is closed only for synthetic technical development; A06-03 remains failed/open under the unchanged 150 ms gate and prior deferral. No real learner processing, deployment, production auth changes or new schema migration authorized.
 
@@ -8,10 +8,59 @@ One Cruxable product for adults managing children's learning and independent lea
 
 - B0: documentation and scope reconciliation. Preserve all inherited 42 CI/28 RC requirements and historical decisions. The complete original register and independent review trace remain external; no invented dispositions.
 - B1: development-only laboratory with versioned independent draft inputs/expectations, selective capability/integration/engine/product lanes, actual approved fixture adapter, controls, regression reports and future suite placeholders. Evaluate A without changing A's runtime or qualifications. Document exact technical results and incomplete lanes. No new dependencies. Do not treat draft AI-authored expectations as qualified or held out.
-- B2–B4 remain gated; no implementation from this delivery. See [technical specification](TECHNICAL_SPEC.md) and [acceptance matrix](ACCEPTANCE_MATRIX.md).
+- B2 authorized by owner 2026-12-13; see the controlling amendment below. B3–B4 remain gated. See [technical specification](TECHNICAL_SPEC.md) and [acceptance matrix](ACCEPTANCE_MATRIX.md).
 
 The existing protected registry accepts only its fixed synthetic fixtures. Preserve that boundary. Extend the protected laboratory using test-only code. Public additions are documentation and an exact mode/criterion/representation reference test. Existing public unit and Playwright regression paths remain distinct from protected engine runs. No combined runtime path is asserted.
 
-## Subsequent scope (not authorized here)
+## Original B1 subsequent scope (historical; B2 amended below)
 
 B2: one intended durable assessment ledger, migration/backup/restore/deletion/recovery and operator access amendment before implementation. Same storage implementation used in disposable environments first, real stores untouched until qualification. Preserve first deliberate response before answer feedback, set-level cue controls and exact replay. B3: independent expectations, reviewer and holdout gate before diagnostic reasoning (or separately authorized bounded engineering-only exception). One small relational equality cycle: cue-controlled check, concrete teaching bridge, guided Balance It, fresh application and distinct reassessment. Balance It shows live totals and relation; guided practice is not independent conceptual evidence. Task demands, rival explanations, useful diagnosis, evidence-attributed partial findings and explainable optional recommendations. B4: combined verification and foundational functional UI review. C extends studies/pathways and complete Intelligence/product validation. No learner release or broad educational qualification inferred.
+
+
+## B2 owner authorization — 2026-12-13
+
+Owner approved B2 implementation and the assessment storage amendment against clean accepted public `bb31379dd4c0c9b43896560621ace77f4c495bad` and protected `5ab5307da237ae384455fd2104a82085b961746f`. One intended architecture, all existing qualification/release safeguards preserved. This amendment supersedes B1's no-migration-development restriction for the B2 scope only; no actual learner database migration or release authorized.
+
+Implement one additive IndexedDB v4-to-v5 store with bounded authoritative first-response records, compatible v1/v2 backup, transactionally scoped restore/delete, no silent loss, current adult and device authority, versioned experience/task demands, one short equality teaching bridge, cue-controlled assessment, distinct application and reassessment sets, existing Balance It guided practice, minimal shared Learning Compass workflow, and selectable public technical validation lanes. Explicit fictional operator environment only; same repository, record contracts, migration and UI logic intended for later qualified deployment. Normal DB stays untouched at v4 until separate release authorization. No duplicated production schema or second product.
+
+The initial B2 candidate uses an adult-presented set and a manual handoff to the existing registered Balance It activity. B3 owns diagnostic selection and integrated learning cycle, including recorded intervention interpretation. No algorithmic diagnostic conclusions, new protected authority or learner-data deployment authorized here. The existing A/B/C educational oracle stays byte-identical. B3 qualified review/freeze and holdout prerequisites remain open. WU12 adaptive gameplay and comprehensive UI work remain deferred; no change to canonical work-unit ordering. See [B2 expectations](B2_TEST_EXPECTATIONS.md).
+
+
+## WU07B B2 technical closeout - 2026-12-13
+
+Public R02 and protected R01 accepted for technical
+development only.
+
+Independent verification passed 106 public unit tests,
+158 tooling tests and 118 browser executions.
+All 47 laboratory controls and 11 WU07A lanes retain
+successful verification.
+
+The R01 authorization defect was corrected in R02.
+Independent security regression verification passed.
+
+Owner local acceptance passed all three B2 technical
+lanes: B2-CONTRACT, B2-LEDGER and B2-WORKSPACE.
+Exit code: 0.
+
+The owner explicitly deferred manual UI acceptance.
+Existing B2 interfaces are retained as development
+testing harnesses, not approved product interfaces.
+
+Further Intelligence UI/UX development and intermediate
+UI reviews are deferred until the underlying Intelligence
+capabilities are complete. Use the Validation Laboratory
+and programmatic interfaces for subsequent development.
+Minimal test harnesses remain permissible when necessary.
+
+Preserve one production-intended architecture.
+No actual learner database migration or release is
+authorized.
+
+Qualified educational review, independent holdout
+validation, production cold-start qualification and
+A06-03 remain open. The 19 future educational validation
+lanes remain outstanding.
+
+B2 technical development is complete.
+B3 requires separate authorization.

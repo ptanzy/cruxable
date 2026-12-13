@@ -11,6 +11,9 @@ import {deadlineMs,emptySnapshot} from './intelligence/types';
 import {certificationStore,stateKey,partitionRange,buildRange,advanceState,validState,readState,stateStamp,deviceStamp,bumpDevice} from './intelligence/certification-state';
 import type {Mutation} from './intelligence/certification-state';
 import type {CertificationProgress} from './intelligence/types';
+import {assessmentStore,maxAssessments,isAssessmentLabName,checkAssessmentHistory,assessmentView,newAssessment,submitAssessment,cancelAssessment} from './assessment';
+import type {AssessmentRecord,AssessmentView,ReportedSupport} from './assessment';
+import type {AssessmentPhase,Choice} from '../../intelligence-contracts/src/assessment';
 
 type Account={id:string;provider:string;subject:string};
 type Link={learnerId:string;accountId:string;role:'manager'|'self';provisioned:boolean;epoch:number;generation:string};
@@ -23,7 +26,7 @@ export const operationTailLimit=128;
 export type ManagementAccessStatus=Readonly<{deviceAuthorized:boolean;learners:readonly {id:string;role:Link['role'];configured:boolean;effective:boolean;protected:boolean}[]}>;
 export type LearnerAccess=Readonly<{learnerId:string}>;
 type Grant={learnerId:string;accountId:string;epoch:number;deviceEpoch:number;generation:string};
-type Store='accounts'|'profiles'|'relationships'|'pins'|'device'|'sessions'|'slots'|'evidence'|'completions'|'operations'|typeof certificationStore;
+type Store='accounts'|'profiles'|'relationships'|'pins'|'device'|'sessions'|'slots'|'evidence'|'completions'|'operations'|typeof certificationStore|typeof assessmentStore;
 const stores:Store[]=['accounts','profiles','relationships','pins','device','sessions','slots','evidence','completions','operations'];
 function request<T>(r:IDBRequest<T>):Promise<T>{return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error??new Error('STORAGE_REQUEST_FAILED'));});}
 function get<T>(tx:IDBTransaction,s:Store,key:IDBValidKey):Promise<T|undefined>{return request(tx.objectStore(s).get(key));}
@@ -149,10 +152,13 @@ async function digest(v:unknown){const bytes=new TextEncoder().encode(JSON.strin
 export class LearnerRepository {
   private grants=new WeakMap<LearnerAccess,Grant>();
   private reportFences=new WeakMap<IntelligenceSnapshot,ReportFence>();
-  private constructor(private db:IDBDatabase,private intelligenceEnabled:boolean){db.onversionchange=()=>this.close();}
-  static open(name='cruxable-wu06-synthetic',intelligenceEnabled=true):Promise<LearnerRepository>{
+  private constructor(private db:IDBDatabase,private intelligenceEnabled:boolean,readonly assessmentDevelopmentEnabled:boolean){db.onversionchange=()=>this.close();}
+  static open(name='cruxable-wu06-synthetic',intelligenceEnabled=true,assessmentDevelopment=false):Promise<LearnerRepository>{
+    // Release fence: the approved v5 migration is exercised only in explicitly
+    // selected disposable databases. Ordinary accounts/DBs retain v4 until release.
+    requireThat(!assessmentDevelopment||(intelligenceEnabled&&isAssessmentLabName(name)),'ASSESSMENT_DEVELOPMENT_ONLY');
     return new Promise((resolve,reject)=>{
-      const r=indexedDB.open(name,4);let failed=false;let blockedTimer:ReturnType<typeof setTimeout>|undefined;
+      const r=indexedDB.open(name,assessmentDevelopment?5:4);let failed=false;let blockedTimer:ReturnType<typeof setTimeout>|undefined;
       const clearTimers=()=>{clearTimeout(timer);clearTimeout(blockedTimer);};
       const fail=(code:string)=>{if(failed)return;failed=true;clearTimers();try{r.transaction?.abort();}catch{/* already finished */}reject(new Error(code));};
       const timer=setTimeout(()=>fail('STORAGE_OPEN_TIMEOUT'),15000);
@@ -160,9 +166,9 @@ export class LearnerRepository {
       // its transaction. Wait on this one open request, never queue more opens.
       // A still-active old writer is refused after a bounded grace period.
       r.onblocked=()=>{if(!failed&&blockedTimer===undefined)blockedTimer=setTimeout(()=>fail('STORAGE_UPGRADE_BLOCKED'),1000);};
-      r.onupgradeneeded=event=>{clearTimeout(blockedTimer);if(failed){r.transaction?.abort();return;}try{if(event.oldVersion===0)createSchema(r.result);else if(event.oldVersion===1||event.oldVersion===2)upgradeToV3(r.result,r.transaction!,event.oldVersion);else if(event.oldVersion!==3){fail('STORAGE_OPEN_FAILED');return;}r.result.createObjectStore(certificationStore,{keyPath:'key'});}catch{fail('STORAGE_OPEN_FAILED');}};
+      r.onupgradeneeded=event=>{clearTimeout(blockedTimer);if(failed){r.transaction?.abort();return;}try{if(event.oldVersion===0)createSchema(r.result);else if(event.oldVersion===1||event.oldVersion===2)upgradeToV3(r.result,r.transaction!,event.oldVersion);else if(event.oldVersion!==3&&event.oldVersion!==4){fail('STORAGE_OPEN_FAILED');return;}if(event.oldVersion<4)r.result.createObjectStore(certificationStore,{keyPath:'key'});if(assessmentDevelopment&&event.oldVersion<5)r.result.createObjectStore(assessmentStore,{keyPath:'assignmentId'}).createIndex('learner','learnerId');}catch{fail('STORAGE_OPEN_FAILED');}};
       r.onerror=()=>{clearTimers();if(!failed){failed=true;reject(r.error??new Error('STORAGE_OPEN_FAILED'));}};
-      r.onsuccess=()=>{clearTimers();if(failed){r.result.close();return;}resolve(new LearnerRepository(r.result,intelligenceEnabled));};
+      r.onsuccess=()=>{clearTimers();if(failed){r.result.close();return;}resolve(new LearnerRepository(r.result,intelligenceEnabled,assessmentDevelopment));};
     });
   }
   close(){this.grants=new WeakMap();this.reportFences=new WeakMap();this.db.close();}
@@ -170,7 +176,7 @@ export class LearnerRepository {
     const synthetic = identity.provider==='synthetic-wu06' &&
       (identity.subject==='adult-a'||identity.subject==='adult-b');
     const google = identity.provider===googleDevelopmentProvider && isGoogleDevelopmentSubject(identity.subject);
-    requireThat(synthetic||google,'UNSUPPORTED_PROVIDER');
+    requireThat(synthetic||(!this.assessmentDevelopmentEnabled&&google),'UNSUPPORTED_PROVIDER');
   }
   private async run<T>(names:Store[],mode:IDBTransactionMode,work:(tx:IDBTransaction)=>Promise<T>,timeoutMs=15000,signal?:AbortSignal):Promise<T>{
     const track=mode==='readwrite'&&names.some(s=>trackedStores.has(s));
@@ -469,30 +475,81 @@ export class LearnerRepository {
     },500,signal);}catch{return false;}
   }
 
+  // Assessment operations are adult-presented in B2. No learner or guest grant
+  // can invoke them. The same ledger/schema is intended for later qualified use.
+  private assessmentGate(actor:AdultAccess){requireThat(this.assessmentDevelopmentEnabled&&actor.identity.provider==='synthetic-wu06'&&actor.current(),'ASSESSMENT_DEVELOPMENT_ONLY');}
+  // A new import has no learner grant yet, but must have an active adult device.
+  private async assessmentDeviceAuthority(tx:IDBTransaction,actor:AdultAccess):Promise<void>{
+    this.assessmentGate(actor);const account=await this.account(tx,actor);const device=await get<Device>(tx,'device','device');requireThat(device?.accountId===account.id&&actor.current(),'ACCESS_DENIED');
+  }
+  private async assessmentAuthority(tx:IDBTransaction,actor:AdultAccess,id:string):Promise<Grant>{
+    this.assessmentGate(actor);requireThat(validId(id),'INVALID_LEARNER');const link=await this.owner(tx,actor,id);const grant=await this.deviceGrant(tx,id);requireThat(link.accountId===grant.accountId&&actor.current()&&await get(tx,'profiles',id),'ACCESS_DENIED');return grant;
+  }
+  private async assessmentRows(tx:IDBTransaction,id:string):Promise<AssessmentRecord[]>{
+    const rows:unknown=await request(tx.objectStore(assessmentStore).index('learner').getAll(id,maxAssessments+1));return checkAssessmentHistory(rows,id);
+  }
+  private async assessmentRun<T>(actor:AdultAccess,id:string,mode:IDBTransactionMode,work:(tx:IDBTransaction,history:AssessmentRecord[])=>Promise<T>):Promise<T>{
+    this.assessmentGate(actor);const result=await this.run(['accounts','device','relationships','profiles',assessmentStore],mode,async tx=>{
+      await this.assessmentAuthority(tx,actor,id);const rows=await this.assessmentRows(tx,id);const result=await work(tx,rows);await this.assessmentAuthority(tx,actor,id);return result;
+    });requireThat(actor.current(),'AUTH_REQUIRED');return result;
+  }
+  async listAssessments(actor:AdultAccess,id:string):Promise<AssessmentView[]>{
+    return this.assessmentRun(actor,id,'readonly',async(_tx,rows)=>rows.map(assessmentView));
+  }
+  async startAssessment(actor:AdultAccess,id:string,assignmentId:string,phase:AssessmentPhase,priorId:string|null):Promise<AssessmentView>{
+    return this.assessmentRun(actor,id,'readwrite',async(tx,rows)=>{
+      const prior=rows.find(r=>r.assignmentId===assignmentId);
+      if(prior){requireThat(prior.phase===phase&&prior.priorId===priorId,'ASSESSMENT_ASSIGNMENT_CONFLICT');return assessmentView(prior);}
+      requireThat(rows.length<maxAssessments,'ASSESSMENT_LIMIT');requireThat(!rows.some(r=>r.status==='active'),'ASSESSMENT_PENDING');
+      const next=newAssessment(id,assignmentId,phase,priorId,rows,Date.now());await add(tx,assessmentStore,next);return assessmentView(next);
+    });
+  }
+  async answerAssessment(actor:AdultAccess,id:string,assignmentId:string,taskId:string,choice:Choice,support:ReportedSupport):Promise<AssessmentView>{
+    return this.assessmentRun(actor,id,'readwrite',async(tx,rows)=>{
+      const row=rows.find(r=>r.assignmentId===assignmentId);requireThat(row,'ASSESSMENT_UNAVAILABLE');
+      const next=submitAssessment(row,taskId,choice,support,Date.now());if(next!==row){checkAssessmentHistory(rows.map(r=>r===row?next:r),id);await put(tx,assessmentStore,next);}return assessmentView(next);
+    });
+  }
+  async cancelAssessment(actor:AdultAccess,id:string,assignmentId:string):Promise<AssessmentView>{
+    return this.assessmentRun(actor,id,'readwrite',async(tx,rows)=>{
+      const row=rows.find(r=>r.assignmentId===assignmentId);requireThat(row,'ASSESSMENT_UNAVAILABLE');const next=cancelAssessment(row,Date.now());if(next!==row)await put(tx,assessmentStore,next);return assessmentView(next);
+    });
+  }
+  private learnerStores():Store[]{return this.assessmentDevelopmentEnabled?[...stores,assessmentStore]:stores;}
   async exportProfile(actor:AdultAccess,id:string):Promise<BackupEnvelope>{
     requireThat(actor.consumeFresh(),'REAUTH_REQUIRED');
-    const payload=await this.run(['accounts','relationships','profiles','sessions','evidence','completions'],'readonly',async tx=>{
-      await this.owner(tx,actor,id);const profile=await get<Profile>(tx,'profiles',id);requireThat(profile,'INVALID_PROFILE');checkProfile(profile);let records=0,bytes=0;
+    let assessmentGrant:Grant|undefined;
+    const payload=await this.run(['accounts','relationships','profiles','sessions','evidence','completions',...(this.assessmentDevelopmentEnabled?['device',assessmentStore] as const:[])],'readonly',async tx=>{
+      await this.owner(tx,actor,id);if(this.assessmentDevelopmentEnabled)assessmentGrant=await this.assessmentAuthority(tx,actor,id);const profile=await get<Profile>(tx,'profiles',id);requireThat(profile,'INVALID_PROFILE');checkProfile(profile);let records=0,bytes=0;
       async function readRows<T>(store:'sessions'|'evidence'|'completions'):Promise<T[]>{return new Promise((resolve,reject)=>{const out:T[]=[];const cursor=tx.objectStore(store).index('learner').openCursor(IDBKeyRange.only(id));cursor.onerror=()=>reject(cursor.error??Error('STORAGE_CURSOR_FAILED'));cursor.onsuccess=()=>{try{const row=cursor.result;if(!row){resolve(out);return;}bytes+=new TextEncoder().encode(JSON.stringify(row.value)).length;requireThat(++records<=maxBackupRecords&&bytes<=maxBackupBytes&&actor.current(),'BACKUP_LIMIT_OR_AUTH');out.push(row.value as T);row.continue();}catch(error){reject(error);}};});}
-      const sessions=await readRows<Session>('sessions'),evidence=await readRows<Evidence>('evidence'),completions=await readRows<Completion>('completions');requireThat(actor.current(),'AUTH_REQUIRED');const b:LearnerBackup={format:'cruxable-learner-backup',schemaVersion:1,profile,sessions,evidence,completions};return b;
-    });const result=await makeBackup(payload);requireThat(actor.current(),'AUTH_REQUIRED');return result;
+      const sessions=await readRows<Session>('sessions'),evidence=await readRows<Evidence>('evidence'),completions=await readRows<Completion>('completions');requireThat(actor.current(),'AUTH_REQUIRED');const base={format:'cruxable-learner-backup' as const,profile,sessions,evidence,completions};
+      if(this.assessmentDevelopmentEnabled){const assessments=await this.assessmentRows(tx,id);requireThat(!assessments.some(r=>r.status==='active'),'ASSESSMENT_PENDING');checkAssessmentHistory(assessments,id,false);await this.assessmentAuthority(tx,actor,id);return {...base,schemaVersion:2 as const,assessments};}
+      return {...base,schemaVersion:1 as const};
+    });const result=await makeBackup(payload);
+    // Backup validation/checksum is asynchronous outside IndexedDB. Recheck the
+    // same grant before returning the envelope, including intervening lock/revoke.
+    if(this.assessmentDevelopmentEnabled)await this.run(['accounts','device','relationships','profiles'],'readonly',async tx=>{
+      const current=await this.assessmentAuthority(tx,actor,id);requireThat(assessmentGrant&&this.sameGrant(assessmentGrant,current),'ACCESS_DENIED');
+    });
+    requireThat(actor.current(),'AUTH_REQUIRED');return result;
   }
   /** Restores only a validated backup, never a merge. The app must supply the trusted
    * activity validators and explicit user confirmation; the local POC is not a trust boundary against hostile same-origin code. */
   async restoreProfile(actor:AdultAccess,text:string,semantic:SemanticBackupValidator,options:{replace:boolean;confirmUnprotected:true;replacementBaseline?:LearnerBackup}):Promise<Profile>{
-    requireThat(options.confirmUnprotected===true&&actor.consumeFresh(),'REAUTH_REQUIRED');const b=await readBackup(text,semantic);requireThat(actor.current(),'AUTH_REQUIRED');const id=b.profile.id;
-    return this.run(stores,'readwrite',async tx=>{const account=await this.account(tx,actor);const old=await get<Profile>(tx,'profiles',id),link=await singleLink(tx,id);
-      if(old||link){requireThat(options.replace&&old&&link?.accountId===account.id&&options.replacementBaseline,'RESTORE_CONFLICT');const prior=validateBackupPayload(options.replacementBaseline);requireThat(prior.profile.id===id&&JSON.stringify(prior.profile)===JSON.stringify(old),'STALE_RESTORE_BASELINE');
+    requireThat(options.confirmUnprotected===true&&actor.consumeFresh(),'REAUTH_REQUIRED');const b=await readBackup(text,semantic);requireThat(actor.current(),'AUTH_REQUIRED');if(this.assessmentDevelopmentEnabled)this.assessmentGate(actor);else requireThat(b.schemaVersion===1,'ASSESSMENT_DEVELOPMENT_ONLY');const id=b.profile.id;
+    return this.run(this.learnerStores(),'readwrite',async tx=>{const account=await this.account(tx,actor);if(this.assessmentDevelopmentEnabled)await this.assessmentDeviceAuthority(tx,actor);const old=await get<Profile>(tx,'profiles',id),link=await singleLink(tx,id);
+      if(old||link){requireThat(options.replace&&old&&link?.accountId===account.id&&options.replacementBaseline,'RESTORE_CONFLICT');if(this.assessmentDevelopmentEnabled)await this.assessmentAuthority(tx,actor,id);const prior=validateBackupPayload(options.replacementBaseline);requireThat(prior.profile.id===id&&JSON.stringify(prior.profile)===JSON.stringify(old),'STALE_RESTORE_BASELINE');
         // Recovery export must still describe the exact current records; any concurrent write requires another export.
         for(const name of ['sessions','evidence','completions'] as const){const expected=new Map(prior[name].map(row=>[row.id,JSON.stringify(row)]));const current=tx.objectStore(name).index('learner');requireThat(await request(current.count(id))===expected.size,'STALE_RESTORE_BASELINE');for(const [key,value] of expected){const row=await request(tx.objectStore(name).get(key));requireThat(row&&JSON.stringify(row)===value,'STALE_RESTORE_BASELINE');}}
+        if(this.assessmentDevelopmentEnabled){const rows=await this.assessmentRows(tx,id);requireThat(!rows.some(r=>r.status==='active'),'ASSESSMENT_PENDING');checkAssessmentHistory(rows,id,false);const expected=new Map((prior.schemaVersion===2?prior.assessments:[]).map(r=>[r.assignmentId,JSON.stringify(r)]));requireThat(rows.length===expected.size&&rows.every(r=>expected.get(r.assignmentId)===JSON.stringify(r)),'STALE_RESTORE_BASELINE');await this.assessmentAuthority(tx,actor,id);await removeLearnerRows(tx,assessmentStore,id);}
         for(const name of ['sessions','slots','evidence','completions','operations'] as const)await removeLearnerRows(tx,name,id);await del(tx,'pins',id);}
       else {requireThat(!options.replace,'RESTORE_CONFLICT');const count=await request(tx.objectStore('relationships').index('account').count(account.id));requireThat(count<100,'PROFILE_LIMIT');}
-      requireThat(actor.current(),'AUTH_REQUIRED');const device=await get<Device>(tx,'device','device');if(device?.trustedLearnerId===id)await put(tx,'device',{id:device.id,accountId:device.accountId,epoch:device.epoch});await put(tx,'profiles',b.profile);await put(tx,'relationships',{learnerId:id,accountId:account.id,role:link?.role??'manager',provisioned:false,epoch:(link?.epoch??0)+1,generation:crypto.randomUUID()});
+      if(this.assessmentDevelopmentEnabled)await this.assessmentDeviceAuthority(tx,actor);requireThat(actor.current(),'AUTH_REQUIRED');const device=await get<Device>(tx,'device','device');if(device?.trustedLearnerId===id)await put(tx,'device',{id:device.id,accountId:device.accountId,epoch:device.epoch});await put(tx,'profiles',b.profile);await put(tx,'relationships',{learnerId:id,accountId:account.id,role:link?.role??'manager',provisioned:false,epoch:(link?.epoch??0)+1,generation:crypto.randomUUID()});
       for(const session of b.sessions){await add(tx,'sessions',session);if(session.status==='active')await add(tx,'slots',{learnerId:id,activity:session.activity,sessionId:session.id});}
-      for(const e of b.evidence)await add(tx,'evidence',e);for(const c of b.completions)await add(tx,'completions',c);requireThat(actor.current(),'AUTH_REQUIRED');return b.profile;
+      for(const e of b.evidence)await add(tx,'evidence',e);for(const c of b.completions)await add(tx,'completions',c);if(b.schemaVersion===2)for(const r of b.assessments)await add(tx,assessmentStore,r);if(this.assessmentDevelopmentEnabled)await this.assessmentDeviceAuthority(tx,actor);requireThat(actor.current(),'AUTH_REQUIRED');return b.profile;
     });
   }
   async deleteProfile(actor:AdultAccess,id:string){
-    requireThat(actor.consumeFresh(),'REAUTH_REQUIRED');return this.run(stores,'readwrite',async tx=>{await this.owner(tx,actor,id);for(const name of ['sessions','slots','evidence','completions','operations'] as const)await removeLearnerRows(tx,name,id);requireThat(actor.current(),'AUTH_REQUIRED');await removeLearnerRows(tx,'relationships',id);for(const name of ['pins','profiles'] as const)await del(tx,name,id);const d=await get<Device>(tx,'device','device');if(d?.trustedLearnerId===id)await put(tx,'device',{id:d.id,accountId:d.accountId,epoch:d.epoch});});
+    requireThat(actor.consumeFresh(),'REAUTH_REQUIRED');return this.run(this.learnerStores(),'readwrite',async tx=>{await this.owner(tx,actor,id);if(this.assessmentDevelopmentEnabled){await this.assessmentAuthority(tx,actor,id);await removeLearnerRows(tx,assessmentStore,id);}for(const name of ['sessions','slots','evidence','completions','operations'] as const)await removeLearnerRows(tx,name,id);if(this.assessmentDevelopmentEnabled)await this.assessmentAuthority(tx,actor,id);requireThat(actor.current(),'AUTH_REQUIRED');await removeLearnerRows(tx,'relationships',id);for(const name of ['pins','profiles'] as const)await del(tx,name,id);const d=await get<Device>(tx,'device','device');if(d?.trustedLearnerId===id)await put(tx,'device',{id:d.id,accountId:d.accountId,epoch:d.epoch});if(this.assessmentDevelopmentEnabled)await this.assessmentDeviceAuthority(tx,actor);});
   }
 }

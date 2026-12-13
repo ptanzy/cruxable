@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>B2 disposable assessment ledger</title><main id="result">running</main><script type="module">
+import {exerciseLedger} from './ledger.ts';
+try{document.querySelector('#result').textContent=JSON.stringify(await exerciseLedger());}catch(e){document.querySelector('#result').textContent='FAIL '+String(e);}
+</script></html>

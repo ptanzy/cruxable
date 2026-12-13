@@ -127,3 +127,48 @@ open. No learner release is authorized.
 
 B1 technical development is complete. B2-B4 require
 separate authorization.
+
+
+## WU07B B2 — authorized candidate, 2026-12-13
+
+B1 accepted commits: public `bb31379dd4c0c9b43896560621ace77f4c495bad`, protected `5ab5307da237ae384455fd2104a82085b961746f`. B2 owner approved the single intended assessment storage migration and educational vertical slice. Candidate R01: one additive v5 ledger in explicitly isolated operator development environment, versioned equality experiences, durable first responses, scoped backups/recovery/deletion, minimal shared adult workspace, B2 public technical lanes. Ordinary learner DB remains v4 until qualification and separate release authorization. No adaptive gameplay, no protected diagnostic logic, no comprehensive UI work. See `docs/work_units/CRX-POC-WU07B/WORK_REQUEST.md` and acceptance matrix. Native independent review and owner acceptance pending; B3-B4, qualified education/accessibility and holdout, deferred A performance and release gates remain open.
+
+
+## WU07B B2 technical closeout - 2026-12-13
+
+Public R02 and protected R01 accepted for technical
+development only.
+
+Independent verification passed 106 public unit tests,
+158 tooling tests and 118 browser executions.
+All 47 laboratory controls and 11 WU07A lanes retain
+successful verification.
+
+The R01 authorization defect was corrected in R02.
+Independent security regression verification passed.
+
+Owner local acceptance passed all three B2 technical
+lanes: B2-CONTRACT, B2-LEDGER and B2-WORKSPACE.
+Exit code: 0.
+
+The owner explicitly deferred manual UI acceptance.
+Existing B2 interfaces are retained as development
+testing harnesses, not approved product interfaces.
+
+Further Intelligence UI/UX development and intermediate
+UI reviews are deferred until the underlying Intelligence
+capabilities are complete. Use the Validation Laboratory
+and programmatic interfaces for subsequent development.
+Minimal test harnesses remain permissible when necessary.
+
+Preserve one production-intended architecture.
+No actual learner database migration or release is
+authorized.
+
+Qualified educational review, independent holdout
+validation, production cold-start qualification and
+A06-03 remain open. The 19 future educational validation
+lanes remain outstanding.
+
+B2 technical development is complete.
+B3 requires separate authorization.
