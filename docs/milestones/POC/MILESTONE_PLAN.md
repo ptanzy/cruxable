@@ -57,3 +57,6 @@ Authorized integrated work began from `827e7f070b128b4541191323c731ffc1338d3315`
 ## WU06 R06 engineering POC closeout — 2026-12-10
 
 Owner-approved engineering scope only. See `docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md` for final verification, owner attestations and open release checks. The acceptance commit is to be created locally; earlier candidate statements are historical. WU07 planning is next; no WU07 implementation authorized.
+
+## WU07B validation-first checkpoint
+B0/B1 lab foundation authorized; B2–B4 gated, C later. See [B1 work request](../../work_units/CRX-POC-WU07B/WORK_REQUEST.md). WU12 Adaptive Challenge and Instructional Scaffolding is a proposed future WU (suggested after WU10, before rewards); not an approved change to the canonical order. Restore relevant help at each harder challenge, fade according to readiness, preserve accessibility, separate game progression from educational evidence.

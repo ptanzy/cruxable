@@ -98,3 +98,32 @@ Owner approved all nine Scope and Architecture R02 decisions, including explicit
 ## WU07A R06 synthetic technical closeout - 2026-12-12
 
 Owner-approved synthetic engineering checkpoint: public R06 paired with protected R03. See [technical closeout](docs/work_units/CRX-POC-WU07A/TECHNICAL_CLOSEOUT.md) for owner-reported local checks, exact independent evidence, performance deferral and remaining qualification. A06-03 remains failed/open against the unchanged 150 ms target. Earlier WU07A candidate HOLD statements are historical with respect to this technical checkpoint only. Full WU07 and release qualification remain open. WU07B feasibility/planning is next; implementation requires separate authorization. Approved future UI terminology: Learning Compass and Learning Map; internal Intelligence naming unchanged. Foundational Intelligence UI/UX reviews after WU07B and WU07C, broader polish after integrated POC.
+
+## WU07B B0/B1 technical candidate — pending independent verification
+Owner authorized lab foundation; context receipts match the reported accepted A baseline. See [B1 scope](docs/work_units/CRX-POC-WU07B/WORK_REQUEST.md) and [acceptance matrix](docs/work_units/CRX-POC-WU07B/ACCEPTANCE_MATRIX.md). Candidate docs and public reference test only; protected lab separately delivered. Python lab controls passed in development; exact pinned Go and browser verification pending. A06-03 unchanged. No B2–B4/C, real learner access, migration, UI redesign, release or acceptance authorization.
+
+
+## WU07B B1 technical closeout - 2026-12-13
+
+Public R01 and protected R02 accepted for technical
+development only. Independent verification passed all
+41 laboratory controls and 11 implemented A lanes.
+
+Owner local acceptance passed 108 semantic predicates.
+The initial local run passed 10 of 11 lanes. A-READER
+encountered an internal deadline during development-server
+module loading. A controlled preload diagnostic passed
+both browser projects. The test-only fixture correction
+was retained and the focused A-READER lane passed.
+
+All 11 implemented lanes passed across the initial run
+and focused rerun. Production deadlines, reasoning,
+authorization and persistence remain unchanged.
+
+19 future B/C lanes remain unimplemented. Qualified
+educational review, independent holdout validation,
+production cold-start qualification and A06-03 remain
+open. No learner release is authorized.
+
+B1 technical development is complete. B2-B4 require
+separate authorization.

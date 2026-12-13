@@ -1,0 +1,3 @@
+# B1 focused context and delivery
+
+The original public export used supported LEARN-02 focused mode because this work request was not tracked yet. 333 public and 34 protected files were checked against their context manifests and external archive receipts. Local exporter independently attested exact Git blobs and clean baseline. This delivery changes only explicit documentation and tests in the public lane; protected development tools and cases ship separately. No exchange-policy modifications. The public delivery manifest and independent operator scope specify exact paths, original raw hashes and new hashes. Apply only from approved clean HEAD using existing applicator and review before write. No commit or push included.

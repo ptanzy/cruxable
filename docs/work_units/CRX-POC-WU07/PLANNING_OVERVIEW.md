@@ -22,3 +22,6 @@ Do not call intrinsic visible totals, guided completion, alternate compositions,
 
 ## Source authority
 Detailed research artifacts retained outside this public repository candidate: Intelligence Master Framework R04, Requirements Register R01 (42 CI identifiers), Protected Hybrid R03, Validation Laboratory R03, Learning Support R03, Delivery Roadmap R01, Decision Register R01, Engineering Feasibility R01, Go Preparation R01, Codex Go preflight, WU07A Planning Draft R01 and Source Review R02. They contain candidate methods and private research; classify before any future exchange. The 28 reconciliation dispositions are preserved in those originals; the original 106 identifier wording and standalone adversarial artifact remain missing, not reconstructed. Current overview does not replace full requirements or grant release authority.
+
+## Later owner-approved B0/B1 scope
+The [WU07B work request](../CRX-POC-WU07B/WORK_REQUEST.md) supersedes earlier product/implementation sequencing assumptions where necessary. Lab foundation first: A baseline, B independent draft expectations and C suite extensibility. One shared adult product; controlled fictional data, no second storage implementation. B2–B4/C remain gated. Existing A qualification and performance conditions remain open.
