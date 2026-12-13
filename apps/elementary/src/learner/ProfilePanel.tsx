@@ -1,4 +1,4 @@
-import {useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {lazy,Suspense,useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import type {AccountSession} from './account-authentication';
 import type {AdultAuth} from '../../../../packages/identity/src/index';
@@ -36,7 +36,8 @@ type Props = {
 type Provisioned = Awaited<ReturnType<LearnerRepository['listProvisioned']>>[number];
 type LearnerDraft = {kind:'guided'|'add'; details:LearnerDetails; role:'manager'|'self'; pin:string; trust:boolean}
   | {kind:'edit'; details:LearnerDetails; base:Profile};
-const sections = {overview:'Overview',learners:'Learner profiles',device:'Device access',security:'Security',backups:'Data & backups',health:'System health'};
+const LearningProgress=lazy(()=>import('../intelligence/LearningProgress'));
+const sections = {overview:'Overview',learners:'Learner profiles',device:'Device access',security:'Security',backups:'Data & backups',progress:'Learning Progress',health:'System health'};
 type Section = keyof typeof sections;
 const messages:Record<string,string> = {
   STORAGE_UPGRADE_BLOCKED:'Close other Cruxable tabs, then reopen learner access. You can still play as guest.',
@@ -138,7 +139,7 @@ export default function ProfilePanel({
   useEffect(()=>{
     live.current=true;
     const id=++generation.current;
-    void LearnerRepository.open().then(r=>{
+    void LearnerRepository.open(undefined,synthetic).then(r=>{
       if(!live.current||generation.current!==id){r.close();return;}
       repo.current=r;
       setReady(true);
@@ -636,7 +637,7 @@ export default function ProfilePanel({
               <ManagerAvatar status="authenticated"/><div><strong>Account manager</strong><small>{adultStatus}</small></div>
             </div>
             <nav className="account-nav" aria-label="Account Center sections">
-              {(Object.keys(sections) as Section[]).map(key=>
+              {(Object.keys(sections) as Section[]).filter(key=>key!=='progress'||synthetic).map(key=>
                 <button key={key} disabled={busy} aria-current={section===key?'page':undefined} onClick={()=>navigateSection(key)}>
                   <AccountIcon name={key}/>{sections[key]}
                 </button>)}
@@ -788,6 +789,10 @@ export default function ProfilePanel({
               </div>
             </section>}
 
+            {section==='progress'&&synthetic&&<section>
+              <SectionHeading title="Learning Progress" description="Local, provisional observations from checked activities." headingRef={headingRef}/>
+              {repo.current&&auth.current&&<Suspense fallback={<p role="status">Loading learning progress…</p>}><LearningProgress key={account} repo={repo.current} auth={auth.current} profiles={profiles} validator={validateBackupSession}/></Suspense>}
+            </section>}
             {section==='health'&&<section>
               <SectionHeading title="System health" description="Review local diagnostics for troubleshooting." headingRef={headingRef}/>
               <div className="identity-columns">

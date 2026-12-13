@@ -1,11 +1,16 @@
 import type {AdultAccess, Identity} from '../../identity/src/index';
 import {googleDevelopmentProvider,isGoogleDevelopmentSubject} from '../../identity/src/index';
 import {checkCompletion,checkEvidence,checkProfile,checkSession,sameVersions,requireThat,validActivity,validId,maxBackupBytes,maxBackupRecords} from './contracts';
-import type {ActivityId,Change,ContentVersion,Evidence,Json,Profile,Session,Completion} from './contracts';
+import type {ActivityId,Change,ContentVersion,Evidence,Json,Profile,Session,Completion,IntelligenceProofValidator} from './contracts';
 import {canAttempt,checkPinRecord,comparePin,makePin,recordAttempt,validPin} from './pin';
 import type {Pin} from './pin';
 import {makeBackup,readBackup,validateBackupPayload} from './backup';
 import type {BackupEnvelope,LearnerBackup,SemanticBackupValidator} from './backup';
+import type {IntelligenceQuery,IntelligenceSnapshot} from './intelligence/types';
+import {deadlineMs,emptySnapshot} from './intelligence/types';
+import {certificationStore,stateKey,partitionRange,buildRange,advanceState,validState,readState,stateStamp,deviceStamp,bumpDevice} from './intelligence/certification-state';
+import type {Mutation} from './intelligence/certification-state';
+import type {CertificationProgress} from './intelligence/types';
 
 type Account={id:string;provider:string;subject:string};
 type Link={learnerId:string;accountId:string;role:'manager'|'self';provisioned:boolean;epoch:number;generation:string};
@@ -18,19 +23,59 @@ export const operationTailLimit=128;
 export type ManagementAccessStatus=Readonly<{deviceAuthorized:boolean;learners:readonly {id:string;role:Link['role'];configured:boolean;effective:boolean;protected:boolean}[]}>;
 export type LearnerAccess=Readonly<{learnerId:string}>;
 type Grant={learnerId:string;accountId:string;epoch:number;deviceEpoch:number;generation:string};
-type Store='accounts'|'profiles'|'relationships'|'pins'|'device'|'sessions'|'slots'|'evidence'|'completions'|'operations';
+type Store='accounts'|'profiles'|'relationships'|'pins'|'device'|'sessions'|'slots'|'evidence'|'completions'|'operations'|typeof certificationStore;
 const stores:Store[]=['accounts','profiles','relationships','pins','device','sessions','slots','evidence','completions','operations'];
 function request<T>(r:IDBRequest<T>):Promise<T>{return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error??new Error('STORAGE_REQUEST_FAILED'));});}
 function get<T>(tx:IDBTransaction,s:Store,key:IDBValidKey):Promise<T|undefined>{return request(tx.objectStore(s).get(key));}
 function indexGet<T>(tx:IDBTransaction,s:Store,index:string,key:IDBValidKey):Promise<T|undefined>{return request(tx.objectStore(s).index(index).get(key));}
-function put(tx:IDBTransaction,s:Store,value:unknown){return request(tx.objectStore(s).put(value));}
-function add(tx:IDBTransaction,s:Store,value:unknown){return request(tx.objectStore(s).add(value));}
-function del(tx:IDBTransaction,s:Store,key:IDBValidKey){return request(tx.objectStore(s).delete(key));}
+// Collect actual mutations inside the transaction. Metadata maintenance must
+// finish before the transaction commits; notifications are post-commit only.
+type MutationBatch={learners:Map<string,Mutation>;device:boolean;notify:boolean};
+const mutations=new WeakMap<IDBTransaction,MutationBatch>();
+const trackedStores=new Set<Store>(['profiles','relationships','device','sessions','evidence','completions']);
+function note(tx:IDBTransaction,s:Store,value:unknown,operation:'put'|'add'|'delete'|'bulk',learner?:string){
+ const batch=mutations.get(tx);if(!batch||!trackedStores.has(s))return;
+ if(s==='device'){batch.device=true;batch.notify=true;return;}
+ const row=value as {id?:string;learnerId?:string;sessionId?:string;status?:string}|null;
+ const id=learner??(s==='profiles'?(operation==='delete'?value:row?.id):row?.learnerId);
+ requireThat(validId(id),'INVALID_CERTIFICATION_SCOPE');
+ let m=batch.learners.get(id);if(!m){m={report:false,history:false,reset:false,erase:false,dirty:new Set()};batch.learners.set(id,m);}
+ if(operation==='bulk'||s==='profiles'&&operation==='delete'){m.reset=true;m.history=true;}
+ if(s==='profiles'&&operation==='delete')m.erase=true;
+ if(s==='sessions'){
+  m.history=true;
+  if(operation==='add'||row?.status==='abandoned'){if(validId(row?.id))m.dirty.add(row.id);else m.reset=true;m.report=true;}
+ }else if(s==='evidence'||s==='completions'){
+  m.history=true;m.report=true;if(validId(row?.sessionId))m.dirty.add(row.sessionId);else m.reset=true;
+ }else m.report=true;
+ if(operation==='bulk')m.report=true;
+ batch.notify ||= m.report;
+}
+function put(tx:IDBTransaction,s:Store,value:unknown){note(tx,s,value,'put');return request(tx.objectStore(s).put(value));}
+function add(tx:IDBTransaction,s:Store,value:unknown){note(tx,s,value,'add');return request(tx.objectStore(s).add(value));}
+function del(tx:IDBTransaction,s:Store,key:IDBValidKey){note(tx,s,key,'delete');return request(tx.objectStore(s).delete(key));}
+async function maintainCertification(tx:IDBTransaction,batch:MutationBatch,enabled:boolean){
+ const store=tx.objectStore(certificationStore);
+ if(batch.device)await bumpDevice(tx);
+ for(const [id,m] of batch.learners){
+  const key=stateKey(id);
+  if(m.erase){await request(store.delete(partitionRange(id)));await request(store.delete(key));continue;}
+  const raw:unknown=await request(store.get(key));
+  // Non-synthetic operation never creates a learner certificate. It still
+  // invalidates any pre-existing metadata if the same local DB is reopened.
+  if(raw===undefined&&(!enabled||!m.report))continue;
+  // Ordinary checkpoints do not rewrite completed/absent certifications.
+  // In-flight initial/dirty proofs still get a durable history fence.
+  if(!m.report&&!m.reset&&validState(raw,id)&&(!raw.build||raw.build.complete))continue;
+  if(m.reset)await request(store.delete(partitionRange(id)));
+  await request(store.put(advanceState(raw,id,m)));
+ }
+}
 async function removeLearnerRows(tx:IDBTransaction,s:Store,id:string){
   await new Promise<void>((resolve,reject)=>{
-    const store=tx.objectStore(s);const cursor=store.index('learner').openKeyCursor(IDBKeyRange.only(id));
+    const store=tx.objectStore(s);const cursor=store.index('learner').openKeyCursor(IDBKeyRange.only(id));let noted=false;
     cursor.onerror=()=>reject(cursor.error??new Error('STORAGE_CURSOR_FAILED'));
-    cursor.onsuccess=()=>{const row=cursor.result;if(!row){resolve();return;}const deletion=store.delete(row.primaryKey);deletion.onerror=()=>reject(deletion.error??new Error('STORAGE_DELETE_FAILED'));deletion.onsuccess=()=>row.continue();};
+    cursor.onsuccess=()=>{const row=cursor.result;if(!row){resolve();return;}if(!noted){try{note(tx,s,null,'bulk',id);noted=true;}catch(e){reject(e);return;}}const deletion=store.delete(row.primaryKey);deletion.onerror=()=>reject(deletion.error??new Error('STORAGE_DELETE_FAILED'));deletion.onsuccess=()=>row.continue();};
   });
 }
 function createSchema(db:IDBDatabase){
@@ -77,34 +122,67 @@ async function recordOperation(tx:IDBTransaction,op:Omit<Operation,'order'>){
   let excess=await request(index.count(range))-operationTailLimit;
   while(excess-->0){const oldest=await request(index.openKeyCursor(range));requireThat(oldest,'INVALID_OPERATION_HISTORY');await del(tx,'operations',oldest.primaryKey);}
 }
+const intelligenceSignal='cruxable.wu07a.evidence-change';
+// No identity, learner ID or data crosses this advisory transport. A receiver
+// always rechecks durable local state; no notification is an authorization.
+let intelligenceRevision=0;
+let intelligenceSender:string|undefined;
+function senderRef(){return intelligenceSender??=crypto.randomUUID();}
+export function intelligenceViewRevision(){return intelligenceRevision;}
+function signalIntelligenceChange(){
+ intelligenceRevision++;
+ // Local notification must not depend on storage availability.
+ try{globalThis.dispatchEvent?.(new Event(intelligenceSignal));}catch{/* observer failure */}
+ try{globalThis.localStorage?.setItem(intelligenceSignal,crypto.randomUUID());}catch{/* advisory storage signal */}
+ // The channel is independent of storage and has no permanent publisher.
+ if(typeof window!=='undefined'&&typeof BroadcastChannel!=='undefined'){
+  let channel:BroadcastChannel|undefined;try{channel=new BroadcastChannel(intelligenceSignal);channel.postMessage(senderRef());}catch{/* advisory channel */}finally{channel?.close();}
+ }
+}
+export function observeIntelligenceChannel(invalidate:()=>void):()=>void{
+ let channel:BroadcastChannel|undefined;
+ try{if(typeof BroadcastChannel!=='undefined'){channel=new BroadcastChannel(intelligenceSignal);const local=senderRef();channel.onmessage=e=>{if(e.data!==local)invalidate();};channel.onmessageerror=invalidate;}}catch{/* durable fallback remains active */}
+ return()=>channel?.close();
+}
+type ReportFence={actor:AdultAccess;profile:string;device:string;stamp:string;deviceStamp:string;certified:boolean;evidenceCount:number|null;completionCount:number|null};
 async function digest(v:unknown){const bytes=new TextEncoder().encode(JSON.stringify(v));return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
 export class LearnerRepository {
   private grants=new WeakMap<LearnerAccess,Grant>();
-  private constructor(private db:IDBDatabase){db.onversionchange=()=>this.close();}
-  static open(name='cruxable-wu06-synthetic'):Promise<LearnerRepository>{
+  private reportFences=new WeakMap<IntelligenceSnapshot,ReportFence>();
+  private constructor(private db:IDBDatabase,private intelligenceEnabled:boolean){db.onversionchange=()=>this.close();}
+  static open(name='cruxable-wu06-synthetic',intelligenceEnabled=true):Promise<LearnerRepository>{
     return new Promise((resolve,reject)=>{
-      const r=indexedDB.open(name,3);let failed=false;const timer=setTimeout(()=>{failed=true;try{r.transaction?.abort();}catch{/* already finished */}reject(new Error('STORAGE_OPEN_TIMEOUT'));},15000);
-      r.onupgradeneeded=event=>{if(failed){r.transaction?.abort();return;}if(event.oldVersion===0)createSchema(r.result);else if(event.oldVersion===1||event.oldVersion===2)upgradeToV3(r.result,r.transaction!,event.oldVersion);else r.transaction?.abort();};
-      r.onblocked=()=>{clearTimeout(timer);failed=true;reject(new Error('STORAGE_UPGRADE_BLOCKED'));};
-      r.onerror=()=>{clearTimeout(timer);reject(r.error??new Error('STORAGE_OPEN_FAILED'));};
-      r.onsuccess=()=>{clearTimeout(timer);if(failed){r.result.close();return;}resolve(new LearnerRepository(r.result));};
+      const r=indexedDB.open(name,4);let failed=false;let blockedTimer:ReturnType<typeof setTimeout>|undefined;
+      const clearTimers=()=>{clearTimeout(timer);clearTimeout(blockedTimer);};
+      const fail=(code:string)=>{if(failed)return;failed=true;clearTimers();try{r.transaction?.abort();}catch{/* already finished */}reject(new Error(code));};
+      const timer=setTimeout(()=>fail('STORAGE_OPEN_TIMEOUT'),15000);
+      // A blocked event can be transient while a close-pending connection drains
+      // its transaction. Wait on this one open request, never queue more opens.
+      // A still-active old writer is refused after a bounded grace period.
+      r.onblocked=()=>{if(!failed&&blockedTimer===undefined)blockedTimer=setTimeout(()=>fail('STORAGE_UPGRADE_BLOCKED'),1000);};
+      r.onupgradeneeded=event=>{clearTimeout(blockedTimer);if(failed){r.transaction?.abort();return;}try{if(event.oldVersion===0)createSchema(r.result);else if(event.oldVersion===1||event.oldVersion===2)upgradeToV3(r.result,r.transaction!,event.oldVersion);else if(event.oldVersion!==3){fail('STORAGE_OPEN_FAILED');return;}r.result.createObjectStore(certificationStore,{keyPath:'key'});}catch{fail('STORAGE_OPEN_FAILED');}};
+      r.onerror=()=>{clearTimers();if(!failed){failed=true;reject(r.error??new Error('STORAGE_OPEN_FAILED'));}};
+      r.onsuccess=()=>{clearTimers();if(failed){r.result.close();return;}resolve(new LearnerRepository(r.result,intelligenceEnabled));};
     });
   }
-  close(){this.grants=new WeakMap();this.db.close();}
+  close(){this.grants=new WeakMap();this.reportFences=new WeakMap();this.db.close();}
   private validateIdentity(identity:Identity){
     const synthetic = identity.provider==='synthetic-wu06' &&
       (identity.subject==='adult-a'||identity.subject==='adult-b');
     const google = identity.provider===googleDevelopmentProvider && isGoogleDevelopmentSubject(identity.subject);
     requireThat(synthetic||google,'UNSUPPORTED_PROVIDER');
   }
-  private async run<T>(names:Store[],mode:IDBTransactionMode,work:(tx:IDBTransaction)=>Promise<T>):Promise<T>{
-    const tx=this.db.transaction(names,mode);
-    const timer=setTimeout(()=>{try{tx.abort();}catch{/* already finished */}},15000);
+  private async run<T>(names:Store[],mode:IDBTransactionMode,work:(tx:IDBTransaction)=>Promise<T>,timeoutMs=15000,signal?:AbortSignal):Promise<T>{
+    const track=mode==='readwrite'&&names.some(s=>trackedStores.has(s));
+    const tx=this.db.transaction(track&&!names.includes(certificationStore)?[...names,certificationStore]:names,mode);
+    const batch:MutationBatch={learners:new Map(),device:false,notify:false};if(track)mutations.set(tx,batch);
+    const cancel=()=>{try{tx.abort();}catch{/* already finished */}};
+    const timer=setTimeout(cancel,timeoutMs);signal?.addEventListener('abort',cancel,{once:true});if(signal?.aborted)cancel();
     const done=new Promise<void>((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error??new Error('STORAGE_ABORTED'));});
     // Attach rejection handler immediately; await the original promise before reporting success.
     void done.catch(()=>{});
-    try {const [value]=await Promise.all([work(tx),done]);return value;}
-    catch(error){try{tx.abort();}catch{/* already finished */}await done.catch(()=>{});throw error;}finally{clearTimeout(timer);}
+    try {const [value]=await Promise.all([(async()=>{const value=await work(tx);if(track&&(batch.device||batch.learners.size))await maintainCertification(tx,batch,this.intelligenceEnabled);return value;})(),done]);if(this.intelligenceEnabled&&batch.notify)signalIntelligenceChange();return value;}
+    catch(error){try{tx.abort();}catch{/* already finished */}await done.catch(()=>{});throw error;}finally{mutations.delete(tx);clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
   }
   private async account(tx:IDBTransaction,actor:AdultAccess):Promise<Account>{
     requireThat(actor.current(),'AUTH_REQUIRED');this.validateIdentity(actor.identity);
@@ -163,7 +241,7 @@ export class LearnerRepository {
     requireThat(actor.consumeFresh(),'REAUTH_REQUIRED');return this.run(['accounts','device','relationships','pins'],'readwrite',async tx=>{
       const account=await this.account(tx,actor),d=await get<Device>(tx,'device','device');requireThat(d?.accountId===account.id,'DEVICE_LOCKED');
       if(id){const link=await this.owner(tx,actor,id);const links:Link[]=await request(tx.objectStore('relationships').index('account').getAll(account.id,101));requireThat(links.length<=100&&links.filter(l=>l.provisioned).length===1&&link.provisioned&&!await get(tx,'pins',id),'INVALID_TRUST_PREFERENCE');}
-      requireThat(actor.current(),'AUTH_REQUIRED');await put(tx,'device',{id:d.id,accountId:d.accountId,epoch:d.epoch,...(id?{trustedLearnerId:id}:{})});
+      requireThat(actor.current(),'AUTH_REQUIRED');if((d.trustedLearnerId??null)===id)return;await put(tx,'device',{id:d.id,accountId:d.accountId,epoch:d.epoch,...(id?{trustedLearnerId:id}:{})});
     });
   }
   async listManaged(actor:AdultAccess):Promise<Profile[]>{
@@ -252,7 +330,7 @@ export class LearnerRepository {
     for(const c of change.completions??[]){checkCompletion(c,s);requireThat(c.scope==='challenge'?change.evidence?.outcome==='correct'&&change.evidence.challengeId===c.challengeId:s.status==='completed'&&c.challengeId==='activity','INVALID_COMPLETION');}
     if(s.status==='completed')requireThat(change.completions?.some(c=>c.scope==='activity'),'MISSING_COMPLETION');
     const fingerprint=await digest(change);
-    return this.run(['device','relationships','slots','sessions','evidence','completions','operations'],'readwrite',async tx=>{
+    const revision=await this.run(['device','relationships','slots','sessions','evidence','completions','operations'],'readwrite',async tx=>{
       const g=await this.checkGrant(tx,access);requireThat(g.learnerId===s.learnerId,'ACCESS_DENIED');
       const retry=await get<Operation>(tx,'operations',change.operationId);if(retry){requireThat(retry.learnerId===g.learnerId&&retry.sessionId===s.id&&retry.digest===fingerprint,'OPERATION_CONFLICT');return retry.revision;}
       const slot=await get<Slot>(tx,'slots',[g.learnerId,s.activity]);const old=await get<Session>(tx,'sessions',s.id);
@@ -262,10 +340,135 @@ export class LearnerRepository {
       await put(tx,'sessions',s);if(s.status==='completed')await del(tx,'slots',[g.learnerId,s.activity]);
       await recordOperation(tx,{id:change.operationId,learnerId:g.learnerId,sessionId:s.id,digest:fingerprint,revision:s.revision});return s.revision;
     });
+    return revision;
   }
   async readEvidence(actor:AdultAccess,id:string,limit=100,afterId?:string):Promise<Evidence[]>{
     requireThat(Number.isInteger(limit)&&limit>=1&&limit<=100&&(afterId===undefined||validId(afterId)),'INVALID_LIMIT');return this.run(['accounts','relationships','evidence','sessions'],'readonly',async tx=>{await this.owner(tx,actor,id);const rows:Evidence[]=await request(tx.objectStore('evidence').index('learnerPage').getAll(IDBKeyRange.bound([id,afterId??''],[id,'\uffff'],afterId!==undefined,false),limit));for(const e of rows){const session=await get<Session>(tx,'sessions',e.sessionId);requireThat(session&&session.learnerId===id,'INVALID_EVIDENCE');checkSession(session);checkEvidence(e,session);}requireThat(actor.current(),'AUTH_REQUIRED');return rows;});
   }
+  /** One bounded, explicitly requested certification step. Partial progress
+   * is durable; no proof payload is retained and no real-provider build exists. */
+  async prepareIntelligenceHistory(actor:AdultAccess,id:string,validator:IntelligenceProofValidator,signal?:AbortSignal,rebuild=false):Promise<CertificationProgress>{
+    const unavailable:CertificationProgress={status:'unavailable',checked:0,total:null};
+    if(!this.intelligenceEnabled||actor.identity.provider!=='synthetic-wu06'||!actor.current()||!validId(id)||signal?.aborted)return unavailable;
+    const started=performance.now(),controller=new AbortController();const remaining=()=>deadlineMs-(performance.now()-started);
+    const current=()=>actor.current()&&!signal?.aborted&&!controller.signal.aborted;
+    let timer:ReturnType<typeof setTimeout>|undefined;let external=()=>{};
+    const stopped=new Promise<CertificationProgress>(resolve=>{external=()=>{controller.abort();resolve(unavailable);};signal?.addEventListener('abort',external,{once:true});timer=setTimeout(()=>{controller.abort();resolve({status:'limited',checked:0,total:null});},Math.max(1,remaining()));if(signal?.aborted)external();});
+    const names:Store[]=['accounts','relationships','profiles','device','sessions','evidence','completions',certificationStore];
+    const work=async():Promise<CertificationProgress>=>{
+      try{
+        const cert=await import('./intelligence/certification');
+        const guard=()=>{requireThat(current()&&remaining()>0,'CERTIFICATION_STOPPED');};guard();
+        const prepared=await this.run(names,'readwrite',async tx=>{
+          const link=await this.owner(tx,actor,id);guard();
+          const [profile,device]=await Promise.all([get<Profile>(tx,'profiles',id),deviceStamp(tx)]);
+          requireThat(profile,'INVALID_PROFILE');checkProfile(profile);guard();
+          const step=await cert.prepareStep(tx,id,guard,rebuild);guard();return {link,device,step};
+        },Math.max(1,remaining()),controller.signal);
+        guard();const {step,link,device}=prepared;
+        if(step.kind==='ready')return step.progress;
+        await validator(step.proof.session,step.proof.events,step.proof.completions,controller.signal);guard();
+        const checkAuthority=async(tx:IDBTransaction)=>{const final=await this.owner(tx,actor,id);requireThat(final.generation===link.generation&&final.epoch===link.epoch&&await deviceStamp(tx)===device,'STALE_ACCESS');guard();};
+        try{return await this.run(names,'readwrite',async tx=>{
+          await checkAuthority(tx);const result=await cert.commitStep(tx,id,step,guard);guard();return result;
+        },Math.max(1,remaining()),controller.signal);}catch(error){
+          // The failed commit transaction has rolled back. Repair only the exact
+          // failed derived build, never a concurrent replacement or source data.
+          if(!cert.recoverableCertificationError(error))throw error;guard();
+          return await this.run(names,'readwrite',async tx=>{await checkAuthority(tx);const latest=await readState(tx,id);requireThat(latest&&JSON.stringify(latest)===JSON.stringify(step.state),'STALE_CERTIFICATION');return cert.resetCertification(tx,id,guard);},Math.max(1,remaining()),controller.signal);
+        }
+      }catch(error){if(remaining()<=0)return {status:'limited',checked:0,total:null};const code=error instanceof Error?error.message:'';return !current()||['AUTH_REQUIRED','ACCESS_DENIED','STALE_ACCESS','UNSUPPORTED_PROVIDER','UNSUPPORTED_RELATIONSHIP_POLICY'].includes(code)?unavailable:{status:'limited',checked:0,total:null};}
+    };
+    try{return await Promise.race([work(),stopped]);}finally{clearTimeout(timer);signal?.removeEventListener('abort',external);controller.abort();}
+  }
+
+  /** Synthetic-only local descriptive slice. Existing adult ownership remains the
+   * authority; a learner grant or PIN alone is never sufficient. The validator
+   * is the existing trusted activity proof adapter, not caller-supplied data. */
+  async readIntelligenceEvidence(actor:AdultAccess,id:string,query:IntelligenceQuery,signal?:AbortSignal,validator?:IntelligenceProofValidator):Promise<IntelligenceSnapshot>{
+    const started=performance.now();
+    const unavailable=()=>emptySnapshot(query,'authority-change');
+    const deadline=()=>emptySnapshot(query,'deadline');
+    if(!this.intelligenceEnabled||actor.identity.provider!=='synthetic-wu06'||!actor.current()||signal?.aborted)return unavailable();
+    const viewRevision=intelligenceViewRevision();
+    const controller=new AbortController();const current=()=>actor.current()&&!signal?.aborted&&!controller.signal.aborted;
+    const remaining=()=>deadlineMs-(performance.now()-started);
+    if(remaining()<=0)return deadline();
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    let cancelExternal:()=>void=()=>{};
+    const stop=new Promise<IntelligenceSnapshot>(resolve=>{
+      cancelExternal=()=>{controller.abort();resolve(unavailable());};signal?.addEventListener('abort',cancelExternal,{once:true});
+      timer=setTimeout(()=>{controller.abort();resolve(deadline());},remaining());if(signal?.aborted)cancelExternal();
+    });
+    const work=async():Promise<IntelligenceSnapshot>=>{
+      try{
+        const reader=await import('./intelligence/reader');
+        if(remaining()<=0)return deadline();if(!current()||!reader.validQuery(query,id))return unavailable();
+        const {draft,profile,device,stamp,deviceRevision}=await this.run(['accounts','relationships','profiles','device','sessions','evidence','completions',certificationStore],'readonly',async tx=>{
+          const link=await this.owner(tx,actor,id);requireThat(current(),'AUTH_REQUIRED');
+          const [p,deviceRecord,state,deviceRevision]=await Promise.all([
+            get<Profile>(tx,'profiles',id),get<Device>(tx,'device','device'),readState(tx,id),deviceStamp(tx)
+          ]);requireThat(current(),'AUTH_REQUIRED');requireThat(p,'INVALID_PROFILE');checkProfile(p);
+          const device=JSON.stringify(deviceRecord??null),stamp=stateStamp(state);
+          const result=state?.build?.complete?await reader.collectCertified(tx,query,link,state,current,controller.signal,started):await reader.collect(tx,query,link,current,controller.signal,started);
+          const final=await this.owner(tx,actor,id);requireThat(current()&&final.generation===link.generation&&final.epoch===link.epoch,'STALE_ACCESS');return {draft:result,profile:JSON.stringify(p),device,stamp,deviceRevision};
+        },Math.max(1,remaining()),controller.signal);
+        const snapshot=await reader.verifyDraft(draft,query,validator,started,current,controller.signal);
+        if(remaining()<=0)return deadline();if(snapshot.status==='unavailable'||!current())return unavailable();
+        const fresh=await this.run(['accounts','relationships','profiles','device','sessions','evidence','completions',certificationStore],'readonly',async tx=>{
+          const link=await this.owner(tx,actor,id);if(link.generation!==snapshot.generation||link.epoch!==snapshot.authorityEpoch)return false;
+          const [profileRecord,deviceRecord,latest,latestDeviceRevision]=await Promise.all([
+            get<Profile>(tx,'profiles',id),get<Device>(tx,'device','device'),readState(tx,id),deviceStamp(tx)
+          ]);
+          if(!current()||JSON.stringify(profileRecord)!==profile||JSON.stringify(deviceRecord??null)!==device||
+             stateStamp(latest)!==stamp||latestDeviceRevision!==deviceRevision)return false;
+          const fence=draft.fence;
+          if(snapshot.coverage.status==='complete-selected-slice'){
+            if(!fence)return false;
+            // Both paths must independently reconcile the final transaction's
+            // inventory, but never repeat equivalent count queries in it.
+            const total=fence.sessionCount!==undefined
+              ? latest?.build?.complete?await reader.certifiedTotals(tx,id,latest,()=>requireThat(current()&&remaining()>0,'CERTIFICATION_STOPPED')):null
+              : await reader.inventory(tx,id,()=>requireThat(current()&&remaining()>0,'CERTIFICATION_STOPPED'));
+            if(!total||total.sessions!==(fence.sessionCount??fence.sessions.length)||total.evidence!==fence.evidenceCount||total.completions!==fence.completionCount)return false;
+            // Issue bounded selected-session checks concurrently in this same
+            // readonly snapshot. A trusted write changes the durable fence.
+            const selected=await Promise.all(fence.sessions.map(async proof=>{const session=await get<Session>(tx,'sessions',proof.id);return !!session&&session.learnerId===id&&session.revision===proof.revision;}));if(selected.some(ok=>!ok))return false;
+          }
+          return current();
+        },Math.max(1,remaining()),controller.signal);
+        if(remaining()<=0)return deadline();if(!fresh||!current()||viewRevision!==intelligenceViewRevision())return unavailable();
+        const f=snapshot.coverage.status==='complete-selected-slice'?draft.fence:undefined;
+        this.reportFences.set(snapshot,{actor,profile,device,stamp,deviceStamp:deviceRevision,certified:f?.sessionCount!==undefined,evidenceCount:f?.evidenceCount??null,completionCount:f?.completionCount??null});return snapshot;
+      }catch{return remaining()<=0?deadline():unavailable();}
+    };
+    try{return await Promise.race([work(),stop]);}finally{clearTimeout(timer);signal?.removeEventListener('abort',cancelExternal);controller.abort();}
+  }
+
+  /** A short periodic check while a synthetic report is visible. Repository
+   * writes append evidence/completions or replace them with a new generation.
+   * Durable per-learner revision and device stamp complement advisory signals.
+   * Not instantaneous or a defense against hostile same-origin raw replacement. */
+  async intelligenceSnapshotCurrent(actor:AdultAccess,snapshot:IntelligenceSnapshot,signal?:AbortSignal):Promise<boolean>{
+    const fence=this.reportFences.get(snapshot);if(!fence||fence.actor!==actor||!this.intelligenceEnabled||actor.identity.provider!=='synthetic-wu06'||!actor.current()||signal?.aborted)return false;
+    try{return await this.run(['accounts','relationships','profiles','device','evidence','completions',certificationStore],'readonly',async tx=>{
+      const link=await this.owner(tx,actor,snapshot.learnerId);
+      if(link.generation!==snapshot.generation||link.epoch!==snapshot.authorityEpoch)return false;
+      const [profileRecord,deviceRecord,state,revision]=await Promise.all([
+        get<Profile>(tx,'profiles',snapshot.learnerId),get<Device>(tx,'device','device'),readState(tx,snapshot.learnerId),deviceStamp(tx)
+      ]);
+      if(!actor.current()||signal?.aborted||JSON.stringify(profileRecord)!==fence.profile||
+         JSON.stringify(deviceRecord??null)!==fence.device||stateStamp(state)!==fence.stamp||revision!==fence.deviceStamp)return false;
+      const checks:Promise<boolean>[]=[];
+      if(fence.certified){const build=state?.build,store=tx.objectStore(certificationStore);if(!build?.complete)return false;checks.push(Promise.all([request(store.count(partitionRange(snapshot.learnerId))),request(store.count(buildRange(snapshot.learnerId,build.id)))]).then(([all,current])=>all===build.total.sessions&&current===build.total.sessions));}
+      for(const [name,expected] of [['evidence',fence.evidenceCount],['completions',fence.completionCount]] as const){
+        if(expected===null)continue;const store=tx.objectStore(name),idx=store.index('learner');
+        checks.push(Promise.all([request(store.count()),request(idx.count()),request(idx.count(snapshot.learnerId))]).then(([all,indexed,scoped])=>all===indexed&&scoped===expected));
+      }
+      return (await Promise.all(checks)).every(Boolean)&&actor.current()&&!signal?.aborted;
+    },500,signal);}catch{return false;}
+  }
+
   async exportProfile(actor:AdultAccess,id:string):Promise<BackupEnvelope>{
     requireThat(actor.consumeFresh(),'REAUTH_REQUIRED');
     const payload=await this.run(['accounts','relationships','profiles','sessions','evidence','completions'],'readonly',async tx=>{

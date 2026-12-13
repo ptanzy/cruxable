@@ -17,10 +17,15 @@ catch {
 } return { status: result.status, violations: graph.summary.violations }; }
 // JSON reporting returns zero on a successful analysis, even when rules are violated.
 // The structured rule severity, not the process status, determines policy violations.
-const actual = run(root, ['apps/elementary/src', 'packages/ui/src', 'packages/learning-foundations/src', 'packages/identity/src', 'packages/learner-data/src', 'packages/diagnostics/src', 'tests/harness/main.tsx'], ['--ts-config', 'tsconfig.json']);
+const actual = run(root, ['apps/elementary/src', 'packages/ui/src', 'packages/learning-foundations/src', 'packages/identity/src', 'packages/learner-data/src', 'packages/diagnostics/src', 'packages/intelligence-contracts/src', 'tests/harness/main.tsx'], ['--ts-config', 'tsconfig.json']);
 if (actual.status !== 0 || actual.violations.some(v => v.rule.severity === 'error'))
     throw new Error(JSON.stringify(actual));
 const fixtures = [
+    { name:'intelligence-contract-pure', files:{'packages/intelligence-contracts/src/a.js':"import '../../learner-data/src/a.js';",'packages/learner-data/src/a.js':'export {};'} },
+    { name:'intelligence-report-lazy', files:{'apps/elementary/src/a.js':"import './intelligence/a.js';",'apps/elementary/src/intelligence/a.js':'export {};'} },
+    { name:'intelligence-reader-lazy', files:{'packages/learner-data/src/a.ts':"import './intelligence/reader.ts';",'packages/learner-data/src/intelligence/reader.ts':'export {};'} },
+    { name:'intelligence-certification-lazy', files:{'packages/learner-data/src/a.ts':"import './intelligence/certification.ts';",'packages/learner-data/src/intelligence/certification.ts':'export {};'} },
+    { name:'no-protected-intelligence', files:{'apps/elementary/src/a.js':"import '../../../private-intelligence/a.js';",'private-intelligence/a.js':'export {};'} },
     { name: 'positive', files: { 'packages/ui/src/index.tsx': 'export const ok=1;', 'apps/a/src/a.ts': "import {ok} from '../../../packages/ui/src/index.tsx'; export {ok};" } },
     { name: 'no-cycles', files: { 'apps/a/src/a.js': "import './b.js';", 'apps/a/src/b.js': "import './a.js';" } },
     { name: 'firebase-gateway-main-only', files: { 'apps/elementary/src/App.ts': "export const load = () => import('./adult-auth/firebase');", 'apps/elementary/src/adult-auth/firebase.ts': 'export {};' } },

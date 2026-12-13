@@ -1,7 +1,7 @@
 import type {Profile} from '../../../../packages/learner-data/src/contracts';
 import type {ManagementAccessStatus} from '../../../../packages/learner-data/src/repository';
 /** Small original SVG set, no external assets or icon dependency. */
-const paths={overview:'M3 10l9-7 9 7v11H3z M9 21v-7h6v7',learners:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21v-3a8 8 0 0 1 16 0v3',device:'M4 4h16v13H4z M2 20h20',security:'M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z M8 12l3 3 5-6',backups:'M4 5h16v15H4z M12 8v8m-3-3 3 3 3-3',health:'M3 12h4l3-7 4 14 3-7h4'};
+const paths={overview:'M3 10l9-7 9 7v11H3z M9 21v-7h6v7',learners:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21v-3a8 8 0 0 1 16 0v3',device:'M4 4h16v13H4z M2 20h20',security:'M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z M8 12l3 3 5-6',backups:'M4 5h16v15H4z M12 8v8m-3-3 3 3 3-3',progress:'M4 20V4 M4 20h16 M7 15l4-4 4 2 5-6',health:'M3 12h4l3-7 4 14 3-7h4'};
 export function AccountIcon({name}:{name:keyof typeof paths}){return <svg className="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>;}
 export function LearnerAccessControl({profile,status,deviceAuthorized,busy,onChange}:{profile:Profile;status:ManagementAccessStatus['learners'][number]|undefined;deviceAuthorized:boolean;busy:boolean;onChange:(enabled:boolean)=>void}){
  const configured=status?.configured??false;

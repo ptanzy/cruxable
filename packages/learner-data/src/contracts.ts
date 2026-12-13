@@ -57,3 +57,7 @@ export function checkCompletion(c:Completion,s:Session) {
   exact(c,['id','learnerId','sessionId','challengeId','scope']);
   requireThat(validId(c.id)&&c.learnerId===s.learnerId&&c.sessionId===s.id&&validId(c.challengeId)&&['challenge','activity'].includes(c.scope),'INVALID_COMPLETION');
 }
+export type {IntelligenceQuery,IntelligenceSnapshot} from './intelligence/types';
+
+/** A proof may cooperatively cancel; synchronous legacy codecs remain valid. */
+export type IntelligenceProofValidator=(session:Session,evidence:readonly Evidence[],completions:readonly Completion[],signal:AbortSignal)=>void|Promise<void>;

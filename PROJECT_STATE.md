@@ -93,3 +93,8 @@ Owner supplied complete local `npm run verify` output: 80 unit, 157 tooling, 30 
 
 ## WU07 design approval and planning closeout — 2026-12-11
 Owner approved all nine Scope and Architecture R02 decisions, including explicit supersession, separate private Go repository, public local reporting, synthetic-only private execution, existing-index-first and preserved future boundaries. See [approval record](docs/work_units/CRX-POC-WU07/OWNER_DESIGN_APPROVAL.md) and [WU07A work request](docs/work_units/CRX-POC-WU07A/WORK_REQUEST.md). WU07–WU11 remain planned. The design is approved, not implemented, accepted or released. Documentation closeout prepared against reported stabilization commit `0cb0e55f2aa09945daee44c820f7bb781278f69c`; local apply/commit, exact clean implementation baseline, private bootstrap, reviewer readiness and separate A implementation authorization remain gates.
+
+
+## WU07A R06 synthetic technical closeout - 2026-12-12
+
+Owner-approved synthetic engineering checkpoint: public R06 paired with protected R03. See [technical closeout](docs/work_units/CRX-POC-WU07A/TECHNICAL_CLOSEOUT.md) for owner-reported local checks, exact independent evidence, performance deferral and remaining qualification. A06-03 remains failed/open against the unchanged 150 ms target. Earlier WU07A candidate HOLD statements are historical with respect to this technical checkpoint only. Full WU07 and release qualification remain open. WU07B feasibility/planning is next; implementation requires separate authorization. Approved future UI terminology: Learning Compass and Learning Map; internal Intelligence naming unchanged. Foundational Intelligence UI/UX reviews after WU07B and WU07C, broader polish after integrated POC.

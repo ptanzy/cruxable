@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>WU07A certification laboratory</title><main id="result">running</main><script type="module">
+import {exerciseCertification} from './certification.ts';
+try {const size=Number(new URLSearchParams(location.search).get('size')??20);document.querySelector('#result').textContent=JSON.stringify(await exerciseCertification(size));}catch(e){document.querySelector('#result').textContent='FAIL '+String(e)+' '+(e?.stack??'');}
+</script></html>

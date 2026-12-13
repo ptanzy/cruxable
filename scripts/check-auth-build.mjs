@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +10,7 @@ function build(folder) {
     if (!path.startsWith(root + sep)) throw new Error('Invalid authentication artifact path');
     return readFileSync(path);
   };
-  return { read, manifest: JSON.parse(read('.vite/manifest.json')) };
+  return { root, read, manifest: JSON.parse(read('.vite/manifest.json')) };
 }
 
 function closure(manifest, entry, onlyJs = false) {
@@ -32,7 +32,21 @@ function closure(manifest, entry, onlyJs = false) {
 
 const providerEndpoint = /(?:identitytoolkit|securetoken)\.googleapis\.com/;
 const synthetic = process.argv.includes('--synthetic');
-const { read, manifest } = build(synthetic ? 'dist-synthetic' : 'dist');
+const { root, read, manifest } = build(synthetic ? 'dist-synthetic' : 'dist');
+// Protect the public build boundary. This is a marker/path gate plus graph
+// checks, not proof that arbitrary obfuscated private code is absent.
+if(existsSync(resolve(root,'../src/intelligence/LearningProgress.tsx'))){
+    const marker=/(?:CRUXABLE_PROTECTED_CANARY_V1|cruxable\.local\/intelligence|(?:^|[\/\\])cruxable-intelligence(?:[\/\\]|$)|fixture-grant-[0-9]+)/;
+    for(const id of Object.keys(manifest))if(marker.test(id))throw new Error('Protected Intelligence manifest contamination');
+    for(const file of readdirSync(root,{recursive:true,withFileTypes:true})){
+        if(file.isSymbolicLink())throw new Error('Unexpected linked build artifact');
+        if(file.isFile()){
+            const full=resolve(file.parentPath??file.path,file.name);
+            if(!full.startsWith(root+sep)||marker.test(full)||marker.test(readFileSync(full).toString('utf8')))throw new Error('Protected Intelligence build contamination');
+        }
+    }
+    console.log('WU07A protected-source marker check passed');
+}
 const providerChunks = Object.values(manifest).filter(chunk =>
   /\.m?js$/.test(chunk.file) && providerEndpoint.test(read(chunk.file).toString()));
 if (synthetic) {

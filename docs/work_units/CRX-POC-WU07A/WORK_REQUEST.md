@@ -1,4 +1,7 @@
 # CRX-POC-WU07A — Trustworthy Intelligence Foundation | Consolidated work request R01
+
+**R04 narrow owner-approved amendment:** [Scoped storage amendment R01](SCOPED_STORAGE_AMENDMENT_R01.md) supersedes only the original no-migration restriction for the synthetic-only additive v3→v4 `intelligenceMeta` store and associated exact changes. Original R01 planning language is retained as history. No new index, dependency, release authority or acceptance-gate waiver.
+
 **Design approved 2026-12-11 (SD-10); implementation NOT authorized.** Owner approval covers WU07 R02 scope/architecture and planning documents only. Origin engineering baseline reported by owner: `0cb0e55f2aa09945daee44c820f7bb781278f69c`; actual implementation baseline will be the clean committed documentation closeout descendant, verified by focused context and owner ancestry. No fabricated future SHA. Prior accepted WU06 scope remains binding. [Approved program](../CRX-POC-WU07/PLANNING_OVERVIEW.md) · [owner decision](../CRX-POC-WU07/OWNER_DESIGN_APPROVAL.md).
 
 ## Objective and boundaries

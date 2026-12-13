@@ -65,7 +65,7 @@ export function App({authentication}:{authentication:AccountAuthentication}) {
     function closePanel(){if(checking)return;const scope=currentScope.current;if(!scope){if(startupChooser.current){rememberGuestChoice();startupChooser.current=false;}setProfiles(null);return;}
         const token=++validation.current;setChecking(true);void scope.repository.currentProfile(scope.access).then(p=>{if(token!==validation.current||currentScope.current!==scope)return;scope.alias=p.alias;scope.icon=p.icon;setRegistered(scope);},()=>{if(token===validation.current&&currentScope.current===scope)invalidate(scope);}).finally(()=>{if(token===validation.current){setChecking(false);setProfiles(null);}});}
     useEffect(()=>{const hint=initialHint.current;if(!hint&&!returning.current)return;let live=true;
-        void import('../../../packages/learner-data/src/repository').then(async({LearnerRepository})=>{const repository=await LearnerRepository.open();let retained=false;try{const rows=await repository.listProvisioned();if(!live)return;
+        void import('../../../packages/learner-data/src/repository').then(async({LearnerRepository})=>{const repository=await LearnerRepository.open(undefined,authentication.kind==='synthetic');let retained=false;try{const rows=await repository.listProvisioned();if(!live)return;
             const preferred=hint??await repository.trustedStartupLearner();if(!live)return;const p=rows.find(row=>row.id===preferred);
             if(hint&&(!p||p.protected||rememberedLocked())){setLocked(hint);setProfiles('choose');return;}
             if(!p){if(rows.length){startupChooser.current=true;setProfiles('choose');}return;}

@@ -70,3 +70,21 @@ if(activity){
     if(Object.values(routeArtworkBytes).some(n=>n>1000000))throw new Error('Route artwork budget exceeded');
     console.log(JSON.stringify({lazyJsGzip:jsByRoute.numberBuilder,jsByRoute,artworkBytes:all,routeArtworkBytes},null,2));
 }
+if(fs.existsSync('apps/elementary/src/intelligence/LearningProgress.tsx')){
+    if(jsGzip>67554+5*1024)throw new Error('WU07A essential JS delta exceeded');
+    const report=entryFor('src/intelligence/LearningProgress.tsx');
+    if(!report||!report[1].isDynamicEntry||files.has(report[1].file))throw new Error('WU07A report must be lazy');
+    const account=entryFor('src/learner/ProfilePanel.tsx');
+    if(!account)throw new Error('WU07A Account Center entry missing');
+    const base=new Set([...files,...closure(account[0])]);
+    // Dynamic reader chunk can be reached only by report invocation; include it
+    // separately without charging already-loaded shell or Account Center chunks.
+    const reader=Object.entries(manifest).find(([k])=>k.endsWith('/learner-data/src/intelligence/reader.ts'));
+    if(!reader||base.has(reader[1].file))throw new Error('WU07A reader must be lazy');
+    const cert=Object.entries(manifest).find(([k])=>k.endsWith('/learner-data/src/intelligence/certification.ts'));
+    if(!cert||base.has(cert[1].file))throw new Error('WU07A certification must be lazy');
+    const lazy=new Set([...closure(report[0]),...closure(reader[0]),...closure(cert[0])]);
+    const incremental=[...lazy].filter(f=>!base.has(f)&&/\.m?js$/.test(f)).reduce((n,f)=>n+gzipSync(read(f)).length,0);
+    if(incremental>40*1024)throw new Error('WU07A lazy reporting budget exceeded');
+    console.log(JSON.stringify({wu07aEssentialDelta:jsGzip-67554,wu07aLazyReportGzip:incremental}));
+}

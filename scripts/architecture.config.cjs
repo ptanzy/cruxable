@@ -1,5 +1,10 @@
 module.exports = {
     forbidden: [
+        { name: 'intelligence-contract-pure', severity: 'error', from: { path: '^packages/intelligence-contracts/src/' }, to: { path: '^(apps/|packages/(?!intelligence-contracts/)|node_modules/|node:)' } },
+        { name: 'intelligence-report-lazy', severity: 'error', from: { path: '^apps/elementary/src/(?!intelligence/)' }, to: { path: '^apps/elementary/src/intelligence/', dynamic: false } },
+        { name: 'intelligence-reader-lazy', severity: 'error', from: { path: '^packages/learner-data/src/(?!intelligence/)' }, to: { path: '^packages/learner-data/src/intelligence/reader\\.ts$', dynamic: false } },
+        { name: 'intelligence-certification-lazy', severity: 'error', from: { path: '^packages/learner-data/src/(?!intelligence/)' }, to: { path: '^packages/learner-data/src/intelligence/certification\\.ts$', dynamic: false } },
+        { name: 'no-protected-intelligence', severity: 'error', from: { path: '^(apps/|packages/)' }, to: { path: '(?:^|/)cruxable-intelligence/|(?:^|/)private-intelligence/' } },
         { name: 'no-cycles', severity: 'error', from: {}, to: { circular: true } },
         { name: 'resolved-imports', severity: 'error', from: {}, to: { couldNotResolve: true } },
         { name: 'shared-no-app', severity: 'error', from: { path: '^packages/' }, to: { path: '^apps/' } },

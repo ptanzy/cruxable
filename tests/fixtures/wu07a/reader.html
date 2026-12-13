@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>WU07A synthetic reader laboratory</title><main id="result">running</main><script type="module">
+import {exerciseReader} from './reader.ts';
+try { document.querySelector('#result').textContent=JSON.stringify(await exerciseReader()); } catch(e) {document.querySelector('#result').textContent='FAIL '+String(e);}
+</script></html>

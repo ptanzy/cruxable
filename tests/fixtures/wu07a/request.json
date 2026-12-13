@@ -1,0 +1,111 @@
+{
+  "schema": "crx.intelligence.analysis.v1",
+  "requestId": "fixture-request-1",
+  "learnerRef": "fixture-learner-1",
+  "purpose": "synthetic-descriptive",
+  "generation": 1,
+  "authorityEpoch": 1,
+  "queryRevision": 1,
+  "expiresAt": 2000000000000,
+  "asOf": 1700000000000,
+  "mappingVersion": 1,
+  "catalogVersion": 1,
+  "evaluatorVersion": 1,
+  "policyVersion": 1,
+  "scope": {
+    "criterionIds": [
+      "math.observed.make-ten.ten-frame"
+    ],
+    "fromCreated": null,
+    "toCreated": null
+  },
+  "coverage": {
+    "status": "complete-selected-slice",
+    "visited": 2,
+    "omitted": 0,
+    "unsupported": 0,
+    "invalid": 0,
+    "reasons": [
+      "availability-unknown"
+    ]
+  },
+  "groups": [
+    {
+      "groupRef": "fixture-group-1",
+      "criterionId": "math.observed.make-ten.ten-frame",
+      "complete": true,
+      "rowRefs": [
+        "fixture-row-1",
+        "fixture-row-2"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "rowRef": "fixture-row-1",
+      "sessionRef": "fixture-session-1",
+      "groupRef": "fixture-group-1",
+      "criterionId": "math.observed.make-ten.ten-frame",
+      "taskRef": "fixture-task-1",
+      "activity": "make-ten",
+      "mode": "ten-frame",
+      "representation": "ten-frame",
+      "versions": {
+        "contentId": "crx.math.make-ten.synthetic",
+        "contentVersion": 1,
+        "generatorVersion": 1,
+        "adapterVersion": 1,
+        "configVersion": 1
+      },
+      "ordinal": 1,
+      "created": 1699999999000,
+      "availableAt": null,
+      "outcome": "incorrect",
+      "role": "required",
+      "support": {
+        "recordedAssisted": false,
+        "hintExposed": false,
+        "priorIncorrectFeedback": false,
+        "priorCorrectFeedback": null,
+        "intrinsicCue": "visible"
+      },
+      "responsePresent": true,
+      "novelty": "unknown",
+      "accessContext": "unknown",
+      "comparabilityRef": "math.observed.make-ten.ten-frame"
+    },
+    {
+      "rowRef": "fixture-row-2",
+      "sessionRef": "fixture-session-1",
+      "groupRef": "fixture-group-1",
+      "criterionId": "math.observed.make-ten.ten-frame",
+      "taskRef": "fixture-task-1",
+      "activity": "make-ten",
+      "mode": "ten-frame",
+      "representation": "ten-frame",
+      "versions": {
+        "contentId": "crx.math.make-ten.synthetic",
+        "contentVersion": 1,
+        "generatorVersion": 1,
+        "adapterVersion": 1,
+        "configVersion": 1
+      },
+      "ordinal": 2,
+      "created": 1699999999001,
+      "availableAt": null,
+      "outcome": "correct",
+      "role": "required",
+      "support": {
+        "recordedAssisted": true,
+        "hintExposed": false,
+        "priorIncorrectFeedback": true,
+        "priorCorrectFeedback": null,
+        "intrinsicCue": "visible"
+      },
+      "responsePresent": true,
+      "novelty": "unknown",
+      "accessContext": "unknown",
+      "comparabilityRef": "math.observed.make-ten.ten-frame"
+    }
+  ]
+}

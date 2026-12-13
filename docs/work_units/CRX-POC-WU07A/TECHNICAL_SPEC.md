@@ -1,4 +1,7 @@
 # WU07A technical specification R01 — public contracts and integration
+
+**R04 narrow owner-approved amendment:** [Scoped storage amendment R01](SCOPED_STORAGE_AMENDMENT_R01.md) supersedes only the original no-migration restriction for the synthetic-only additive v3→v4 `intelligenceMeta` store and associated exact changes. Original R01 planning language is retained as history. No new index, dependency, release authority or acceptance-gate waiver.
+
 Design approved; proposed implementation specifics in this consolidated request require explicit implementation authorization. This is a public-safe document; private catalog and inference policy remain in the operator companion. Actual source inspected from WU06 archive, exact implementation preimages to be verified at A00. TypeScript public / Go 1.27.5 standard JSON v2 private / optional Python 3.12.3 standard library development. No third-party package by default. Public app builds when private repo and Go/Python absent.
 
 ## 1. Actual sources and mapping boundaries
