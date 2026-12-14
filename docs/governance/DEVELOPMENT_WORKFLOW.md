@@ -11,9 +11,10 @@
 | Module capabilities and applicable slices | Linked module plans and provisional roadmaps |
 | Accepted technical boundaries | [Architecture](../../ARCHITECTURE.md) and applicable accepted decisions |
 | Accepted baseline and candidate status | [Project State](../../PROJECT_STATE.md) |
-| Implementation authorization | Applicable [work request](../work_units/CRX-POC-WU06/WORK_REQUEST.md) and explicit owner-approved revisions |
-| Mandatory verification | Applicable [acceptance matrix](../work_units/CRX-POC-WU06/ACCEPTANCE_MATRIX.md) and [Quality Gates](QUALITY_GATES.md) |
-| Executed evidence | Dated [verification reports](../work_units/CRX-POC-WU06/R06_STRATEGIC_RECONCILIATION.md) tied to commands, environment and candidate |
+| Implementation authorization | Current [WU07B work request](../work_units/CRX-POC-WU07B/WORK_REQUEST.md) and explicit owner-approved revisions; historical WU06 [work request](../work_units/CRX-POC-WU06/WORK_REQUEST.md) |
+| Mandatory verification | Current [WU07B acceptance matrix](../work_units/CRX-POC-WU07B/ACCEPTANCE_MATRIX.md) and [Quality Gates](QUALITY_GATES.md); historical WU06 [acceptance matrix](../work_units/CRX-POC-WU06/ACCEPTANCE_MATRIX.md) |
+| Executed evidence | Current WU07B evidence disposition in [acceptance matrix](../work_units/CRX-POC-WU07B/ACCEPTANCE_MATRIX.md), exact private independent receipts held outside public source; historical WU06 dated [verification reports](../work_units/CRX-POC-WU06/R06_STRATEGIC_RECONCILIATION.md) tied to commands, environment and candidate |
+| Current exchange route | [WU07B focused context](../work_units/CRX-POC-WU07B/FOCUSED_CONTEXT.md#current-b3-delivery-route) and [machine-readable candidate](../work_units/CRX-POC-WU07B/CURRENT_B3_DELIVERY.json); exact package scope and manifest verification still required |
 | Independent review | Preserved historical reports, including findings and recommendations |
 
 Follow permanent constraints and explicit owner decisions. An approved delta supersedes earlier planning within its stated scope. Accepted architecture and active work requests govern their respective boundaries. Resolve genuine conflicts with the owner and continue independent scope. Use links for mutable status, order and contracts. Mark outdated planning as historical and preserve source evidence unchanged. Keep expected results, executed results, manual evidence and formal acceptance distinct.
@@ -40,3 +41,15 @@ Record owner decisions, observed defects, suggested enhancements and deferred re
 
 ## Verified intermediate revisions (owner-approved during WU06 r04)
 Retain the working tree at a verified engineering checkpoint rather than stashing each revision. Use the optional checkpoint-based incremental exchange documented in `docs/governance/SECURE_INCREMENTAL_EXCHANGE.md`. Keep cumulative recovery packages; do not change HEAD/index or formally accept a work unit until all required gates pass. Export focused/planning context from an exact reviewed checkpoint when necessary. An unexpected edit must block exchange and be reconciled explicitly.
+
+## Documentation acceptance gate — owner-approved during WU07B R06
+
+For material architecture, contract, educational, security or capability changes, map affected living documents to the actual implementation and revised gates. Record decisions, alternatives, trade-offs, deferred work and explicit owner authorization; retain historical receipts. Run documentation/link checks in a complete checkout and report missing context or other limitations. Verify consistency before technical acceptance; do not postpone material reconciliation until a later release. Keep private reasoning and oracle materials outside public repository documentation.
+
+## Operational and semantic documentation checks — WU07B R07
+
+For every material candidate revision, distinguish (1) structural existence/link validation, (2) operational consistency, including current applicability, baselines, revisions, scope and authorization, and (3) semantic reconciliation against actual behavior and deferred obligations. Maintain an authoritative current exchange record and cross-check the readable route, manifest and exact scope receipts; label superseded operator instructions historical. The [current B3 route](../work_units/CRX-POC-WU07B/FOCUSED_CONTEXT.md#current-b3-delivery-route), [work request](../work_units/CRX-POC-WU07B/WORK_REQUEST.md) and [acceptance matrix](../work_units/CRX-POC-WU07B/ACCEPTANCE_MATRIX.md) govern this work unit. [B3 R08 engineering acceptance](../work_units/CRX-POC-WU07B/B3_ENGINEERING_ACCEPTANCE.md) records the accepted state. Retain WU06 links as historical authorities. Automated checks of route consistency supplement, never substitute for, independent semantic review and explicit owner approval. No private reasoning or oracle in public documentation.
+
+## B3 R08 guard and verification profile
+
+The WU07B work request and acceptance matrix establish engineering scope. The manifest-bound exchange route records the delivery before approval. [B3 R08 engineering acceptance](../work_units/CRX-POC-WU07B/B3_ENGINEERING_ACCEPTANCE.md) records the final owner disposition. R08 distinguishes native engine results, guard mutation controls, documented provisional policy checks and educational qualification. The current resource-controlled full public profile is specified in [Quality gates](QUALITY_GATES.md#resource-controlled-b3-verification-profile-r08); preserve the earlier failing integrated receipts and the distinction between full and focused execution. Documentation changes are independently reviewed for structure, operational identity and semantics before acceptance.

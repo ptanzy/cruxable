@@ -70,9 +70,60 @@ function anchors(markdown) {
   return result;
 }
 
+const b3Root = 'docs/work_units/CRX-POC-WU07B/';
+const b3Guide = b3Root + 'FOCUSED_CONTEXT.md';
+const b3Route = b3Root + 'CURRENT_B3_DELIVERY.json';
+
+// The machine-readable route is the current parameter authority; the outer
+// delivery verification additionally binds it to actual archive manifests.
+// This check never opens protected material in the public checkout.
+export function checkB3OperationalRoute({ read, exists }) {
+  const errors = [];
+  const candidate = read(state).match(/Current candidate: B3 (R[0-9]+), engineering only, technical acceptance pending/);
+  if (!candidate && !exists(b3Route)) return errors;
+  if (!exists(b3Route) || !exists(b3Guide)) return ['Missing current B3 operational route'];
+  let route;
+  try { route = JSON.parse(read(b3Route)); } catch { return ['Invalid current B3 operational record']; }
+  const fields = ['workUnit', 'candidate', 'publicApplicatorRevision', 'publicBaseline', 'protectedBaseline', 'publicPaths', 'protectedPaths', 'applicationStatus'];
+  if (!route || typeof route !== 'object' || Array.isArray(route) ||
+      Object.keys(route).length !== fields.length || fields.some(field => !Object.hasOwn(route, field)) ||
+      route.workUnit !== 'CRX-POC-WU07B' || !/^R[0-9]+$/.test(route.candidate ?? '') ||
+      (candidate && route.candidate !== candidate[1]) ||
+      !['pending-owner-approval'].includes(route.applicationStatus) ||
+      !['publicBaseline','protectedBaseline'].every(key => typeof route[key] === 'string' && /^[a-f0-9]{40}$/.test(route[key])) ||
+      !['publicApplicatorRevision','publicPaths','protectedPaths'].every(key => Number.isSafeInteger(route[key]) && route[key] > 0)) {
+    return ['Invalid or contradictory current B3 operational record'];
+  }
+  const guide = read(b3Guide);
+  const parts = guide.split('\n## Current B3 delivery route\n');
+  if (parts.length !== 2 || !/^## B3 context and delivery[^\n]*historical R01/m.test(parts[0])) {
+    errors.push('Missing current B3 route or historical R01 label');
+  } else {
+    const activeRows = rows(parts[1]);
+    for (const key of fields) {
+      const matching = activeRows.filter(row => row[0] === key);
+      if (matching.length !== 1 || matching[0][1] !== '`' + String(route[key]) + '`') errors.push(`Current B3 route disagrees with operational record: ${key}`);
+    }
+    if (!links(parts[1]).some(link => localTarget(b3Guide, link)[0] === b3Route)) errors.push('Current B3 guide lacks operational record reference');
+  }
+  const workflowRows = rows(read(workflow));
+  const expected = new Map([
+    ['Implementation authorization', [b3Root + 'WORK_REQUEST.md']],
+    ['Mandatory verification', [b3Root + 'ACCEPTANCE_MATRIX.md']],
+    ['Executed evidence', [b3Root + 'ACCEPTANCE_MATRIX.md']],
+    ['Current exchange route', [b3Guide, b3Route]],
+  ]);
+  for (const [label, targets] of expected) {
+    const matches = workflowRows.filter(row => row[0] === label);
+    if (matches.length !== 1 || !targets.every(target => links(matches[0][1]).some(link => localTarget(workflow, link)[0] === target)) ||
+        (label !== 'Current exchange route' && !matches[0][1].includes('historical WU06'))) errors.push(`Missing current B3 governance authority: ${label}`);
+  }
+  return errors;
+}
+
 // Read-only. Structured tables define scope; historical prose and references do not affect status.
 export function checkDocumentation({ read, exists }) {
-  const errors = [];
+  const errors = checkB3OperationalRoute({ read, exists });
   const scheduleText = read(milestone);
   const schedule = rows(scheduleText).filter(([id]) => /^WU\d{2}$/.test(id));
   const ids = schedule.map(([id]) => id);
@@ -181,6 +232,7 @@ export function checkDocumentation({ read, exists }) {
   const matrixPaths = reportRows.flatMap(row => /^(Created|Modified)$/.test(row[1] ?? '')
     ? links(row[0]).map(link => localTarget(report, link)[0]) : []);
   const docs = new Set([milestone, workflow, decisions, state, report, ...matrixPaths]);
+  if (exists(b3Route)) for (const name of ['FOCUSED_CONTEXT.md','WORK_REQUEST.md','ACCEPTANCE_MATRIX.md','TECHNICAL_SPEC.md','B3_TECHNICAL_CONTRACT.md']) docs.add(b3Root + name);
   for (const source of docs) {
     if (!source.endsWith('.md') || !exists(source)) continue;
     for (const link of links(read(source))) {

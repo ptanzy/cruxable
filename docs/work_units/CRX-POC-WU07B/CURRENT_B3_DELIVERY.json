@@ -1,0 +1,10 @@
+{
+  "workUnit": "CRX-POC-WU07B",
+  "candidate": "R08",
+  "publicApplicatorRevision": 6,
+  "publicBaseline": "e7d66a53c55e3fbc038e671420375d691425272b",
+  "protectedBaseline": "02730eac9363042348aec702156519a7e7bf660c",
+  "publicPaths": 33,
+  "protectedPaths": 56,
+  "applicationStatus": "pending-owner-approval"
+}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { checkDocumentation, repositoryDocuments } from '../../scripts/check-documentation.mjs';
+import { checkDocumentation, checkB3OperationalRoute, repositoryDocuments } from '../../scripts/check-documentation.mjs';
 
 const repository = repositoryDocuments(fileURLToPath(new URL('../..', import.meta.url)));
 const milestone = 'docs/milestones/POC/MILESTONE_PLAN.md';
@@ -63,4 +63,29 @@ test('missing review evidence and contradictory or premature implementation stat
   assert.ok(modifiedDocument('docs/master/MODULE_INDEX.json',
     '"status": "wu06-accepted-applicable-slots"', '"status": "implemented"')
     .some(error => error.includes('module index contradicts')));
+});
+
+
+const b3Guide = 'docs/work_units/CRX-POC-WU07B/FOCUSED_CONTEXT.md';
+const b3Route = 'docs/work_units/CRX-POC-WU07B/CURRENT_B3_DELIVERY.json';
+const workflow = 'docs/governance/DEVELOPMENT_WORKFLOW.md';
+function routeMutation(path, from, to) {
+  const original = repository.read(path);
+  assert.ok(original.includes(from));
+  return checkB3OperationalRoute({ ...repository, read: file => file === path ? original.replace(from, to) : repository.read(file) });
+}
+
+test('current B3 route and governance are consistent', () => {
+  assert.deepEqual(checkB3OperationalRoute(repository), []);
+  const route = JSON.parse(repository.read(b3Route));
+  assert.ok(routeMutation(b3Guide, '| publicApplicatorRevision | `' + route.publicApplicatorRevision + '` |', '| publicApplicatorRevision | `3` |')
+    .some(error => error.includes('publicApplicatorRevision')));
+  assert.ok(routeMutation(b3Guide, '| protectedPaths | `' + route.protectedPaths + '` |', '| protectedPaths | `1` |')
+    .some(error => error.includes('protectedPaths')));
+  assert.ok(routeMutation(b3Guide, 'historical R01', 'operative R01').some(error => error.includes('historical R01')));
+  assert.ok(routeMutation(workflow, '../work_units/CRX-POC-WU07B/WORK_REQUEST.md', '../work_units/CRX-POC-WU06/WORK_REQUEST.md')
+    .some(error => error.includes('Implementation authorization')));
+  assert.ok(routeMutation(b3Route, 'pending-owner-approval', 'accepted').some(error => error.includes('operational record')));
+  assert.ok(checkB3OperationalRoute({...repository,exists: file => file === b3Route ? false : repository.exists(file)})
+    .some(error => error.includes('Missing current B3')));
 });

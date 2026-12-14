@@ -29,7 +29,8 @@
     "check:audit": "npm audit --audit-level=high",
     "verify": "npm run typecheck && npm test && npm run build && npm run check:budget && npm run check:auth-build && npm run check:licenses && npm run test:e2e && npm run check:audit",
     "context:export": "node tools/context/cli.mjs export",
-    "context:apply": "node tools/context/cli.mjs apply"
+    "context:apply": "node tools/context/cli.mjs apply",
+    "verify:serial": "npm run typecheck && npm run test:unit -- --maxWorkers=1 && npm run test:tools && npm run test:architecture && npm run build && npm run check:budget && npm run check:auth-build && npm run check:licenses && npm run test:e2e -- --workers=1 && npm run check:audit"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",

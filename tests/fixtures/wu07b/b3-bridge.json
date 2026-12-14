@@ -1,0 +1,168 @@
+{
+  "schema": "crx.intelligence.reasoning.v1",
+  "coverage": "complete",
+  "objectives": [
+    "math.number.equality"
+  ],
+  "observations": [
+    {
+      "id": "assessment-1-c1",
+      "sequence": 1,
+      "objective": "math.number.equality",
+      "aspect": "same-value",
+      "representation": "concrete",
+      "task": "equality-v1-c1",
+      "family": "same-value",
+      "opportunity": "assessment-1-c1",
+      "version": 1,
+      "demands": [
+        "quantity-comparison"
+      ],
+      "outcome": "difficulty",
+      "support": "reported-clear",
+      "exposure": "unknown",
+      "purpose": "assessment",
+      "response": "no",
+      "contrast": "affirmative",
+      "access": "unknown",
+      "comparison": "equality-v1-same-value"
+    },
+    {
+      "id": "assessment-1-c2",
+      "sequence": 2,
+      "objective": "math.number.equality",
+      "aspect": "same-value",
+      "representation": "concrete",
+      "task": "equality-v1-c2",
+      "family": "same-value",
+      "opportunity": "assessment-1-c2",
+      "version": 1,
+      "demands": [
+        "quantity-comparison"
+      ],
+      "outcome": "demonstrated",
+      "support": "supported",
+      "exposure": "unknown",
+      "purpose": "assessment",
+      "response": "no",
+      "contrast": "negative",
+      "access": "unknown",
+      "comparison": "equality-v1-same-value"
+    },
+    {
+      "id": "assessment-1-c3",
+      "sequence": 3,
+      "objective": "math.number.equality",
+      "aspect": "symmetry",
+      "representation": "symbolic",
+      "task": "equality-v1-c3",
+      "family": "symmetry",
+      "opportunity": "assessment-1-c3",
+      "version": 1,
+      "demands": [
+        "addition",
+        "symbol-recognition"
+      ],
+      "outcome": "demonstrated",
+      "support": "unknown",
+      "exposure": "unknown",
+      "purpose": "assessment",
+      "response": "yes",
+      "contrast": "affirmative",
+      "access": "unknown",
+      "comparison": "equality-v1-symmetry"
+    },
+    {
+      "id": "assessment-1-c4",
+      "sequence": 4,
+      "objective": "math.number.equality",
+      "aspect": "symmetry",
+      "representation": "symbolic",
+      "task": "equality-v1-c4",
+      "family": "symmetry",
+      "opportunity": "assessment-1-c4",
+      "version": 1,
+      "demands": [
+        "addition",
+        "symbol-recognition"
+      ],
+      "outcome": "demonstrated",
+      "support": "reported-clear",
+      "exposure": "unknown",
+      "purpose": "assessment",
+      "response": "no",
+      "contrast": "negative",
+      "access": "unknown",
+      "comparison": "equality-v1-symmetry"
+    },
+    {
+      "id": "assessment-1-c5",
+      "sequence": 5,
+      "objective": "math.number.equality",
+      "aspect": "equivalent-expressions",
+      "representation": "symbolic",
+      "task": "equality-v1-c5",
+      "family": "equivalent-expressions",
+      "opportunity": "assessment-1-c5",
+      "version": 1,
+      "demands": [
+        "addition",
+        "symbol-recognition"
+      ],
+      "outcome": "difficulty",
+      "support": "reported-clear",
+      "exposure": "unknown",
+      "purpose": "assessment",
+      "response": "yes",
+      "contrast": "negative",
+      "access": "unknown",
+      "comparison": "equality-v1-equivalent-expressions"
+    },
+    {
+      "id": "assessment-1-c6",
+      "sequence": 6,
+      "objective": "math.number.equality",
+      "aspect": "equivalent-expressions",
+      "representation": "symbolic",
+      "task": "equality-v1-c6",
+      "family": "equivalent-expressions",
+      "opportunity": "assessment-1-c6",
+      "version": 1,
+      "demands": [
+        "addition",
+        "symbol-recognition"
+      ],
+      "outcome": "demonstrated",
+      "support": "reported-clear",
+      "exposure": "unknown",
+      "purpose": "assessment",
+      "response": "yes",
+      "contrast": "affirmative",
+      "access": "unknown",
+      "comparison": "equality-v1-equivalent-expressions"
+    },
+    {
+      "id": "practice-7",
+      "sequence": 7,
+      "objective": "math.number.equality",
+      "aspect": "balance-match",
+      "representation": "balance",
+      "task": "balance-task-1",
+      "family": "balance-match",
+      "opportunity": "balance-opportunity-1",
+      "version": 1,
+      "demands": [
+        "quantity-comparison"
+      ],
+      "outcome": "demonstrated",
+      "support": "supported",
+      "exposure": "unknown",
+      "purpose": "practice",
+      "response": "submitted",
+      "contrast": "none",
+      "access": "unknown",
+      "comparison": "balance-v1-match"
+    }
+  ],
+  "catalog": []
+}

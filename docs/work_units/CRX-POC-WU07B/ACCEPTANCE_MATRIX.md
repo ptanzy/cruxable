@@ -1,5 +1,7 @@
 # B0/B1 candidate acceptance matrix
 
+**B3 R08 is accepted for engineering.** [B3 R08 engineering acceptance](B3_ENGINEERING_ACCEPTANCE.md) records the owner disposition and evidence. Earlier revision records describe their status at the time. The R06 provenance architecture and R07 reasoning corrections remain in force. Qualification and release gates remain open.
+
 Technical development only; actual local verification and owner acceptance pending. Historical A status and all inherited CI/RC gates unchanged. Full source/requirement trace is maintained in the external review package; this is a scoped delta, not a replacement.
 
 | Gate | Required result | Candidate status |
@@ -103,3 +105,62 @@ lanes remain outstanding.
 
 B2 technical development is complete.
 B3 requires separate authorization.
+
+## B3 R01 candidate acceptance (engineering only)
+
+| Gate | Required result | Candidate status |
+|---|---|---|
+| B3-0 | Approved exact B2 baselines and bounded exception | Owner authorized; context checked; local native previews pending |
+| B3-1 | Subject-neutral contract and conservative existing-evidence projection | Eight focused public checks passed with available TypeScript/Node; pinned Vitest/full verification pending |
+| B3-2 | Frozen independent provisional expectations; unchanged original A/B/C and B2 pins | Original pins unchanged; separate pre-code B3 drafts frozen; qualified review/custody still open |
+| B3-3 | Positive, partial, contrary and supported scoped findings; no overclaim or blanket abstention | New protected reasoning scenarios executed with available compatibility compiler; pinned Go pending |
+| B3-4 | Evidence requirements independent of available catalog; no unsuitable recommendations | Focused tests passed with available compatibility compiler; pinned and independent review pending |
+| B3-5 | Multidisciplinary, chronological reasoning and actual public/protected contract compatibility | 22 provisional scenarios and one direct fictional bridge input passed locally; pinned bridge lane pending |
+| B3-6 | Strict input/response bounds, reproducibility, authority isolation, privacy and regression verification | Targeted checks and 67 lab controls passed; full pinned native verification and independent review pending |
+| B3-7 | Qualified educational and accessibility review, externally controlled holdout, actual live authority and release | Open; engineering-only exception is not a waiver |
+| A06-03 and inherited gates | Retain existing performance requirements, platform and release safeguards | Unchanged; no learner deployment |
+
+Original paper-case entries remain historical and are not relabeled as passes. New executable projections are reported separately. The original combined diagnostic/cycle/product and C lanes are not accepted by isolated fixture passes. No new manual UI acceptance requirement; user deferred UI/UX until Intelligence completion. B4 and C require separate authorization.
+
+## B3 R06 engineering acceptance supplement (historical candidate, gates retained)
+
+The R01 candidate results above are historical, not R06 verification receipts. Existing B3-0 through B3-7 and inherited gates remain mandatory. R06 additionally requires:
+
+| Gate | Required result | Current state |
+|---|---|---|
+| B3-R06A | Preserve all historical expectations and correct contradictory comparable legacy score admission; verify earlier findings and related combinations | Local engineering candidate; independent review pending |
+| B3-R06B | Explicit fictional event/evaluation links, independent chronology, conservative malformed/incomplete history and correction handling; no inferred legacy lineage | Implemented for programmatic engineering; no producer authority |
+| B3-R06C | Shared reasoning core, criterion-level attribution and catalog independence; positive delayed-evaluation and retry controls; legacy and explicit provenance validation | Local targeted verification; pinned full native and independent review pending |
+| B3-R06D | Reconcile ADR, current architecture, contract, roadmap, work request, validation and documentation governance; preserve historical decisions and private boundaries | Candidate documentation revised; full-checkout link/consistency verification pending |
+| B3-R06E | Both cumulative archives against accepted B2, unchanged exchange tools, full public and protected pinned native verification, actual public bridge, exact historical and new invariant checks, independent review | Pending independent native verification and owner acceptance |
+
+B4 retains actual authority-bound integrated validation, trustworthy event and evaluator provenance, recovery/replay/mixed-history policy, separately authorized persistence and existing qualification requirements. No production v2 endpoint or database migration. All-stage historical unimplemented lanes remain open; technical fixture passes are not qualified educational conclusions. Existing educational, accessibility, holdout, performance, cold-start and release gates are not waived.
+
+## B3 R07 historical engineering acceptance supplement
+
+R06 independent native public/protected and pinned Lab runs passed their original inventories, but two material findings held application: assessment priority depended on evaluation scheduling and superseded evidence; current exchange/governance routes were obsolete. Earlier R06 candidate verification statements are historical. All existing B3 and R06 gates remain binding.
+
+| Gate | Required result | Status |
+|---|---|---|
+| B3-R07A | Superseded evaluations retained for audit, excluded from active findings used for inference, hypotheses, changes, requirements and matching; preserve inherited evidence | Candidate, independent review pending |
+| B3-R07B | Target justified unresolved criteria; objective-level scope without arbitrary priority; existing joint semantics and catalog-independent requirements; preserve appropriate closure | Candidate, independent review pending |
+| B3-R07C | Invariance under evaluator/ingestion/array order and audit-only correction; genuine active correction may change result; independent guard rejects exact erroneous historical outputs | Candidate, independent review pending |
+| B3-R07D | Current operational route, exact cumulative manifests/scopes, governance authority and full-checkout structural/operational/semantic documentation reconciliation | Candidate, independent review pending |
+| B3-R07E | Fresh full pinned public and protected native verification, actual bridge, secure preview/apply in disposable exact-B2 checkouts, all historical and expanded regressions, explicit owner acceptance | Pending |
+
+Use [CURRENT_B3_DELIVERY.json](CURRENT_B3_DELIVERY.json) and [focused context](FOCUSED_CONTEXT.md#current-b3-delivery-route) for candidate parameters, not historical instructions. The R06 architecture remains the approved engineering design. Qualified educational/accessibility review, independent holdout, actual B4 authority/replay/recovery/persistence and existing release safeguards remain open.
+
+## B3 R08 engineering acceptance
+
+R07 native reasoning and documentation verification passed in the tested scope. R07 application remains held: two guard defects and no end-to-end passing default public verify receipt. R08 passed independent engineering verification and received final owner engineering acceptance on 2026-12-14. See [B3 R08 engineering acceptance](B3_ENGINEERING_ACCEPTANCE.md).
+
+| Gate | Required result | Current state |
+|---|---|---|
+| B3-R08A | Validate all criterion needs, including those unrelated to a valid hypothesis; accept only justified policy coverage and preserve subject-specific probes. Exact R07 missing-criterion negative refused. | Verified by independent R08 review |
+| B3-R08B | Refuse unjustified limited results; preserve declared limited coverage, 64-finding cap and exact encoded output cap. Check 65,535/65,536/65,537-byte outputs for both versions. | Verified by independent R08 review |
+| B3-R08C | All inherited pins/expectations unchanged; exact R07 positive/negative controls plus new response omission, unsupported witness, matching, audit, chronology and closure mutations. Distinguish guard controls from native engine lanes. | Verified by independent R08 review |
+| B3-R08D | Review R07 timeout receipts; execute full `npm run verify:serial` with unchanged test assertions/timeouts and same stage inventory; confirm worker-only change and preserve prior failing default receipts. Assess cause/stability without unsupported claims. | Independent integrated serial and owner-reported public serial/docs passed. Profile approved for B3. |
+| B3-R08E | Current operational parameters and semantic documentation, validation policy, historical results, and remaining B4 obligations reconciled. | Independent semantic and operational checks passed. Closeout documentation checked separately. |
+| B3-R08F | Native Go pinned full verify/race/bounds; 160 original lanes/889 predicates, actual eight-test bridge, 96 Lab controls, seven historical drivers (105 checks), 16 new native boundary cases; exact cumulative secure preview/application in disposable B2 copies. Explicit owner application/acceptance. | Independent pinned verification accepted after exact-byte recheck. Owner confirmed and authorized engineering closeout. |
+
+Qualified educational and accessibility review, external holdout, A06-03, authority-bound B4, formal performance and all release safeguards remain binding. R08 gate evidence must not be conflated with independent educational qualification.

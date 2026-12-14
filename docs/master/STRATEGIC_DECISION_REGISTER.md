@@ -89,3 +89,16 @@ The owner explicitly approved the nine decisions in [WU07 scope reconciliation](
 
 ## WU07B owner clarification — 2026-12-12
 One unified product, one production-intended architecture and shared adult Learning Compass. Independently authored validation expectations across A/B/C, before implementing new reasoning; tests at capability, integration, complete engine and complete product levels. Fictional test data only for controlled development; no real-learner authorization. See [B0/B1 work request](../work_units/CRX-POC-WU07B/WORK_REQUEST.md). Proposed WU12 adaptive challenge/scaffolding placement remains unapproved; canonical schedule unchanged.
+
+## WU07B R06 owner decisions (2026-12-13)
+
+Owner approved bringing the explicit response-attempt provenance contract and fictional shared-engine integration into B3, preserving legacy conservative interpretation and leaving real authority, persistence and integrated qualification in B4. See [ADR-006](../architecture/decisions/ADR-006-intelligence-evidence-provenance.md). Owner also made living-documentation reconciliation mandatory before technical acceptance for material architecture, contract, education, security or capability changes; see [Product Constitution](../governance/PRODUCT_CONSTITUTION.md). Prior decisions and execution order remain intact. No new release authorization.
+
+
+## Historical B3 R07 corrective engineering update
+
+R06 was independently verified but remains held. R07 preserves its provenance architecture and corrects active-evidence inference and criterion selection without expanding runtime or B4 scope. Current status and exchange parameters are governed by the [current B3 delivery route](../work_units/CRX-POC-WU07B/FOCUSED_CONTEXT.md#current-b3-delivery-route); see the B3 technical contract and acceptance matrix there. Historical results are not current acceptance evidence.
+
+## B3 R08 verification-only supplement
+
+R07 remains historical and unaccepted: native reasoning checks and semantic documentation review passed in the tested scope, but two independent response-guard weaknesses blocked acceptance. Owner approved R08 verification hardening. The R06 provenance architecture and R07 shared reasoner remain unchanged. Independent verification must detect omitted unresolved criteria beside a valid hypothesis and unjustified limited results, while preserving legitimate coverage/resource bounds, appropriate closure, catalog independence and audit separation. The owner approved the full serial profile and documentation checker for B3 engineering. The native verification and owner disposition are recorded in [B3 R08 engineering acceptance](../work_units/CRX-POC-WU07B/B3_ENGINEERING_ACCEPTANCE.md). No B4 authority/persistence, actual learner processing, migration, UI or release qualification is established.

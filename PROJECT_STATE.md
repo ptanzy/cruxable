@@ -1,5 +1,7 @@
 # Project state — WU06 Revision 6 engineering acceptance
 
+**B3 R08 is accepted for engineering.** [B3 R08 engineering acceptance](docs/work_units/CRX-POC-WU07B/B3_ENGINEERING_ACCEPTANCE.md) records the owner disposition and evidence. Earlier revision records describe their status at the time. The R06 provenance architecture and R07 reasoning corrections remain in force. Qualification and release gates remain open.
+
 | Current declaration | Status | Evidence |
 |---|---|---|
 | WU01–WU05 baseline | accepted | WU05 acceptance recorded at `af4d13ac619d86fd2eb31ee4ebb1b7cfce9c6008`. |
@@ -172,3 +174,23 @@ lanes remain outstanding.
 
 B2 technical development is complete.
 B3 requires separate authorization.
+
+## WU07B B3 candidate — 2026-12-13
+
+Owner authorized B3 bounded engineering-only reasoning work against accepted B2. Subject-independent reasoning, evidence-attributed partial findings, competing explanations, follow-up requirements and catalog matching; mathematics first, multidisciplinary fictional fixtures; no further product UI until Intelligence is complete. Public pure contracts/projection and protected reasoning/laboratory candidate R01 prepared. Original oracle and B2 pins unchanged. Candidate is not accepted; independent pinned native verification, qualified educational review, external holdout custody, B4/C integrated verification, A06-03 and remaining release prerequisites remain open. No actual learner migration, processing or deployment.
+
+## Historical WU07B B3 R06 engineering candidate (2026-12-13)
+
+Accepted B2 baselines unchanged. R01–R05 candidates were held following independent findings. R06 is authorized to address legacy evidence attribution and add explicit response-attempt provenance for fictional programmatic evaluation through the same protected reasoning engine. Public contract types and living documentation are revised; no production UI, migration, endpoint, authority or actual learner processing. Native independent verification and separate owner application/acceptance remain pending. B4 retains authority-bound integrated validation and any separately authorized persistence work. See the WU07B acceptance matrix and ADR-006; all existing qualification and release gates remain open.
+
+## Historical WU07B B3 R07 engineering candidate
+
+R06 independent verification passed its original test inventories and full-checkout structural documentation checks but held application on an ordering-sensitive educational requirement and obsolete documentation routes. Owner authorized R07 corrective implementation. Exact accepted B2 baselines and the current candidate route are in [CURRENT_B3_DELIVERY.json](docs/work_units/CRX-POC-WU07B/CURRENT_B3_DELIVERY.json) and [focused context](docs/work_units/CRX-POC-WU07B/FOCUSED_CONTEXT.md#current-b3-delivery-route). R07 remains unaccepted pending independent verification and explicit owner application and technical acceptance. B4 and all qualification and release gates remain open. No actual learner processing, UI, migration or production authority changes.
+
+## WU07B B3 R08 engineering closeout — 2026-12-14
+
+The archived exchange used this status before owner authorization. Retain the original declaration so documentation checks still require the manifest-bound R08 route.
+
+> **Current candidate: B3 R08, engineering only, technical acceptance pending.**
+
+R07 independent review found no new native reasoning defect in its tested scope and passed semantic documentation reconciliation. Owner application remains held because the Lab accepted an omitted criterion need beside a hypothesis and an unjustified limited result on a complete small history. R07 default public verification also did not finish green; a complete one-worker browser rerun passed. R08 addresses verification, not the provenance or inference architecture. Go reasoning source and all inherited frozen educational expectations remain unchanged. Independent native and full public verification, the actual projection bridge and documentation reconciliation passed. The owner confirmed the local public serial and documentation checks and accepted the exact-byte independent protected and cross-repository receipts. The R08 delivery route records the original exchange. See [B3 R08 engineering acceptance](docs/work_units/CRX-POC-WU07B/B3_ENGINEERING_ACCEPTANCE.md) for final engineering disposition and the B4 boundary. No actual learner processing, migration, production authority, endpoint or UI work is authorized.
