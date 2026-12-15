@@ -26,7 +26,22 @@
     "docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md",
     "docs/master/EDUCATIONAL_EXPANSION_MASTER_SPECIFICATION.md",
     "docs/master/FUTURE_ARCADE_AND_ECONOMY.md",
-    "docs/master/STRATEGIC_DECISION_REGISTER.md"
+    "docs/master/STRATEGIC_DECISION_REGISTER.md",
+    "docs/master/MASTER_ROADMAP.md",
+    "docs/work_units/CRX-G1-01/README_FIRST.md",
+    "docs/work_units/CRX-G1-01/FEASIBILITY_REPORT.md",
+    "docs/work_units/CRX-G1-01/WORK_REQUEST.md",
+    "docs/work_units/CRX-G1-01/TECHNICAL_SPECIFICATION.md",
+    "docs/work_units/CRX-G1-01/ACCEPTANCE_MATRIX.md",
+    "docs/work_units/CRX-G1-01/PROPOSED_ROADMAP_AMENDMENT.md",
+    "docs/modules/EDU-03/MODULE_PLAN.md",
+    "docs/modules/EDU-03/WORK_UNIT_ROADMAP.md",
+    "docs/modules/PROG-01/MODULE_PLAN.md",
+    "docs/modules/PROG-01/WORK_UNIT_ROADMAP.md",
+    "docs/work_units/CRX-POC-WU06/TECHNICAL_SPEC.md",
+    "docs/work_units/CRX-POC-WU06/ACCEPTANCE_REPORT.md",
+    "docs/work_units/CRX-POC-WU07B/B3_TECHNICAL_CONTRACT.md",
+    "docs/work_units/CRX-POC-WU07B/B3_ENGINEERING_ACCEPTANCE.md"
   ],
   "upstreamModules": [
     "CORE-03",

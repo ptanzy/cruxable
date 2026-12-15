@@ -18,3 +18,7 @@ R04 WU05 consolidated planning: `docs/work_units/CRX-POC-WU05/WORK_REQUEST.md`. 
 ## Future expansion mapping — 2026-12-15
 
 See the [Educational Expansion Master Specification](../../master/EDUCATIONAL_EXPANSION_MASTER_SPECIFICATION.md), §12. G1-01 foundations spans R01/R05 and accepted WU10; G1-02 and G1-03 extend the accepted numerical foundations within future R05 scope (R02–R04 remain historical accepted slices, not reopened); G1-04–07 map to R06; G1-08 is integrated Grade 1 review across R05/R06. R07 remains later-grade planning. These mappings are provisional, not extra slots or revised delivery estimates. Preserve M1/M2 gates and require separate work requests; no parallel lesson engine or live Intelligence integration.
+
+## G1-01 R02 scheduling clarification (2026-12-15)
+
+[SD-12](../../master/STRATEGIC_DECISION_REGISTER.md#sd-12--parallel-g1-01-educational-development-2026-12-15) authorizes parallel standalone development timing for G1-01 only, subject to documentation acceptance, fresh context, preflight and separate implementation authorization. The R01/R05 mapping above is unchanged; “accepted WU10” is an integration/preview parity boundary, not a standalone prerequisite. Use the [G1-01 R02 work request](../../work_units/CRX-G1-01/WORK_REQUEST.md) and its [44-gate acceptance matrix](../../work_units/CRX-G1-01/ACCEPTANCE_MATRIX.md). Preserve M1 canonical ordering, M2 integrated qualification, existing slots and later package review. Do not create a competing authoring framework.
