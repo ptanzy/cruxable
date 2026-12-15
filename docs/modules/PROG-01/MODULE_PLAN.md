@@ -23,3 +23,7 @@ Canonical product background: `docs/master/product_v3.1/07_Personal_Adventures_a
 
 ## Retained cross-product direction (December 2026)
 Review `docs/master/FUTURE_CLOUD_CONTINUITY.md`, `docs/master/FUTURE_VISUAL_AND_BRAND_DIRECTION.md` at planning. Preserve applicable compatibility; no new module slot or implementation approval. WU06 current identity/persistence refinements are separate from future cloud and AI initiatives.
+
+## Future economy direction — 2026-12-15
+
+The [future economy authority](../../master/FUTURE_ARCADE_AND_ECONOMY.md#owner-direction--2026-12-15) establishes academic Learn/Explore/Play → Crux Coins → Brain Gymnasium play → Crux Gold → Crux World purchases. The [Educational Expansion Master Specification](../../master/EDUCATIONAL_EXPANSION_MASTER_SPECIFICATION.md), §9, defines the expansion context; the economy authority governs conflicting historical future assignments. Potential extra challenge gold, fees, rates, session/resume policy, Arcade currency rules and purchase inventory are open. No changes to current WU08/WU09 scope, contracts, guest persistence or private earned-only safeguards; no academic gating, direct exchange or real-money purchases. Integration requires a separately authorized work request.

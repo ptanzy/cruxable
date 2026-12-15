@@ -13,3 +13,7 @@
 | R08 | Age themes and integration | private profile state, accessibility, device benchmarks; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 
 Before drafting the selected work request, inspect references relevant to its deliverable, actual registry and affected consumers. Require a future compatibility check and scope-appropriate build/reuse evaluation. Module acceptance: Exactly-once reward per eligible event, nonnegative balance, atomic purchase, reload, owned items only, no grade effects or peer exposure.
+
+## Future expansion mapping — 2026-12-15
+
+Review the [future economy authority](../../master/FUTURE_ARCADE_AND_ECONOMY.md#owner-direction--2026-12-15) and [Educational Expansion Master Specification](../../master/EDUCATIONAL_EXPANSION_MASTER_SPECIFICATION.md), §9, before designing future two-currency transactions. R02/R04 provide prospective ledger and purchase seams, R06 personal-world presentation and R07/R08 goals/integration; these are mapping references, not changes to WU08/WU09 POC scope or slot count. Keep Crux Coins and Crux Gold separate from mastery and XP. No fees, rewards, exchange, Arcade rules or Crux World catalog approved; separately review fairness, replay, recovery and atomicity before integration.

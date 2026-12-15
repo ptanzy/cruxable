@@ -102,3 +102,24 @@ R06 was independently verified but remains held. R07 preserves its provenance ar
 ## B3 R08 verification-only supplement
 
 R07 remains historical and unaccepted: native reasoning checks and semantic documentation review passed in the tested scope, but two independent response-guard weaknesses blocked acceptance. Owner approved R08 verification hardening. The R06 provenance architecture and R07 shared reasoner remain unchanged. Independent verification must detect omitted unresolved criteria beside a valid hypothesis and unjustified limited results, while preserving legitimate coverage/resource bounds, appropriate closure, catalog independence and audit separation. The owner approved the full serial profile and documentation checker for B3 engineering. The native verification and owner disposition are recorded in [B3 R08 engineering acceptance](../work_units/CRX-POC-WU07B/B3_ENGINEERING_ACCEPTANCE.md). No B4 authority/persistence, actual learner processing, migration, UI or release qualification is established.
+
+## SD-11 — Educational expansion planning direction (2026-12-15)
+
+Owner authorized CRX-EXP-DOC-R01 on the separate `math/grade1-expansion` branch against public B3 R08 baseline `1871bb1e9d3b61a003c0496021ebdeac31cd024d`. Admit [CRX-EXP-MASTER-R01](EDUCATIONAL_EXPANSION_MASTER_SPECIFICATION.md) as the living expansion planning reference; its original bytes and established/proposed/open distinction are retained. This is documentation-only authority, not acceptance of implementation, technical limits, release or a new canonical WU. Its status header describes the research candidate; this dated entry records its admission for planning, subject to owner acceptance of the documentation delta.
+
+| Direction | Adopted boundary |
+|---|---|
+| DIR-01 | Grade 1 mathematics only for academic expansion; retain future PK–12 scope. |
+| DIR-02 | Guided Learn, open-ended Explore with meaningful discoveries, distinct Play games. |
+| DIR-03 | Concrete examples before formal definitions, brief age-appropriate language, separate reading from mathematical demand. |
+| DIR-04 | Distinct original game mechanics, shared tools rather than cloned games. |
+| DIR-05 | Lawful black-box study, independent implementation, review rights/security/dependencies before reuse. |
+| DIR-06 | Lean client-first, offline-compatible, low-end computer and tablet design. |
+| DIR-07 | Prospective Intelligence compatibility only; actual integration after WU07 completion, acceptance and separate authorization. Preserve existing seven-game integration. |
+| DIR-08 | Age-independent Brain Gymnasium; Block World and Shape Forge each Free Build and Challenges, final two game packages of this set. |
+| DIR-09 | Academics earn Crux Coins; spend Crux Coins to play Brain Gymnasium; play earns Crux Gold; Crux Gold purchases Crux World items. Challenge bonus is tentative. [Economy authority](FUTURE_ARCADE_AND_ECONOMY.md#owner-direction--2026-12-15). |
+| DIR-10 | Earned-only private rewards, no real-money purchases or peer comparison; completion, rewards and evidence separate. |
+| DIR-11 | Number Chart mode: 1–100 grid and selectors 1–10 highlight all multiples of the selected number. |
+| DIR-12 | Preserve accepted POC, security, architecture, delivery and release gates. |
+
+The proposed 54 topics, 19 tools, 19 games, resource bounds and provisional G1/BG packages are not implementation approval. Preserve M1 and M2 gates; see [roadmap](MASTER_ROADMAP.md). Correct the swapped M2 ACAD-07/09 labels against the module index/register, with no change to experiment scope. Older Arcade currency assignments are superseded only as specified in the economy authority; Arcade remains undecided. No active WU07 status pointer changes.

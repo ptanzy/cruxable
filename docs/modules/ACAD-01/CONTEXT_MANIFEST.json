@@ -23,7 +23,10 @@
     "docs/modules/ACAD-01/IMPLEMENTATION_REFERENCES.md",
     "docs/modules/ACAD-01/MODULE_STATE.md",
     "docs/master/FUTURE_VISUAL_AND_BRAND_DIRECTION.md",
-    "docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md"
+    "docs/master/FUTURE_CRUXABLE_INTELLIGENCE.md",
+    "docs/master/EDUCATIONAL_EXPANSION_MASTER_SPECIFICATION.md",
+    "docs/master/FUTURE_ARCADE_AND_ECONOMY.md",
+    "docs/master/STRATEGIC_DECISION_REGISTER.md"
   ],
   "upstreamModules": [
     "CORE-03",

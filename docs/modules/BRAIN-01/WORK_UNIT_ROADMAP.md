@@ -13,3 +13,7 @@
 | R08 | Module review and expansion | all game tests, device performance, optional additional games; related current specs, fixtures and tests | Applicable earlier slot(s) and actual interfaces |
 
 Before drafting the selected work request, inspect references relevant to its deliverable, actual registry and affected consumers. Require a future compatibility check and scope-appropriate build/reuse evaluation. Module acceptance: Fun independent puzzles, valid solutions, replay and accessibility, offline, rewards distinct from mastery.
+
+## Future construction mapping — 2026-12-15
+
+BG-01 Block World and BG-02 Shape Forge map provisionally to R08 expansion, with R04 spatial and R07 progression seams. See [Educational Expansion Master Specification](../../master/EDUCATIONAL_EXPANSION_MASTER_SPECIFICATION.md), §§8, 12. Preserve R01 M2 prototype and R02–R07 backlog and slot counts. Within this expansion set, Block World precedes Shape Forge and both follow G1-08. Feasibility, accessibility, qualified educational review and separate implementation authorization remain required; no new slots or changed estimates.

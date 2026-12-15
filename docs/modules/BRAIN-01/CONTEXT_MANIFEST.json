@@ -19,7 +19,10 @@
     "docs/modules/BRAIN-01/MODULE_PLAN.md",
     "docs/modules/BRAIN-01/WORK_UNIT_ROADMAP.md",
     "docs/modules/BRAIN-01/IMPLEMENTATION_REFERENCES.md",
-    "docs/modules/BRAIN-01/MODULE_STATE.md"
+    "docs/modules/BRAIN-01/MODULE_STATE.md",
+    "docs/master/EDUCATIONAL_EXPANSION_MASTER_SPECIFICATION.md",
+    "docs/master/FUTURE_ARCADE_AND_ECONOMY.md",
+    "docs/master/STRATEGIC_DECISION_REGISTER.md"
   ],
   "upstreamModules": [
     "CORE-03",

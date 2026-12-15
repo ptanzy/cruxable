@@ -14,3 +14,7 @@
 Before drafting the selected work request, inspect references relevant to its deliverable, actual registry and affected consumers. Require a future compatibility check and scope-appropriate build/reuse evaluation. Module acceptance: Quantity conservation, valid generators, multiple legitimate strategies, keyboard/touch, educator-reviewed scope and transfer.
 
 R04 WU05 consolidated planning: `docs/work_units/CRX-POC-WU05/WORK_REQUEST.md`. Preserve accepted R01–R03.
+
+## Future expansion mapping — 2026-12-15
+
+See the [Educational Expansion Master Specification](../../master/EDUCATIONAL_EXPANSION_MASTER_SPECIFICATION.md), §12. G1-01 foundations spans R01/R05 and accepted WU10; G1-02 and G1-03 extend the accepted numerical foundations within future R05 scope (R02–R04 remain historical accepted slices, not reopened); G1-04–07 map to R06; G1-08 is integrated Grade 1 review across R05/R06. R07 remains later-grade planning. These mappings are provisional, not extra slots or revised delivery estimates. Preserve M1/M2 gates and require separate work requests; no parallel lesson engine or live Intelligence integration.
