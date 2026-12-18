@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import ActivityHeader from '../activity-chrome/ActivityHeader';
 import type { PointerEvent as ReactPointerEvent, MouseEvent as ReactMouseEvent, DragEvent as ReactDragEvent } from 'react';
 import { total } from '@cruxable/learning-foundations/quantity';
 import type { Denomination, Quantity } from '@cruxable/learning-foundations/quantity';
@@ -12,7 +13,7 @@ import type { SessionAction } from './session';
 import { guides } from './art';
 import workshop from '../assets/artwork/workshop.webp';
 import './number-builder.css';
-import {PieceSlot} from '../activity-shared/PieceSlot';
+import {PieceSlot,PieceTray} from '../activity-shared/PieceSlot';
 import {useActivityFocus} from '../activity-shared/activity-focus';
 
 const denominations = [10, 5, 1] as const;
@@ -104,21 +105,21 @@ export default function NumberBuilder() {
     const handlers=(from:Origin,d:Denomination)=>({onPointerDown:(e:ReactPointerEvent<HTMLElement>)=>startPointer(e,from,d),onPointerMove:movePointer,onPointerUp:finishPointer,onPointerCancel:cancelPointer,onLostPointerCapture:cancelPointer,onDragStart:(e:ReactDragEvent)=>e.preventDefault()});
     const replay=()=>{cancelGesture();play.replay(createSession(randomSeed(),s.count));};
     return play.wrap(<div {...focus.events} data-action-pending={pending} className="workshop" style={{backgroundImage:`linear-gradient(180deg,rgba(17,30,65,.12),rgba(17,30,65,.25)),url(${workshop})`}}>
-        <div className="activity-top"><a className="back-link" href="#/math">← Mathematics</a><div className="challenge-progress" aria-label={`${s.completed} of ${s.count} challenges completed`}><span>Challenge {s.index+1} of {s.count}</span><progress max={s.count} value={s.completed} aria-label="Required challenges completed"/></div></div>
-        {s.phase==='finished'?<section className="finish-panel"><h2 ref={successHeading} tabIndex={-1}>Activity complete!</h2><p className="flavor">{s.flavor}</p><p>{s.message}</p><div className="celebration-duo"><img src={guides.boy.celebrating} width="700" height="840" alt=""/><img src={guides.girl.celebrating} width="700" height="840" alt=""/></div><p>All {s.count} required challenges completed.</p><div className="finish-actions"><button type="button" className="primary-button" aria-disabled={pending} onClick={replay}>Play again</button><a className="action-link" href="#/math">Back to mathematics</a></div></section>:<>
+        <div className="activity-top g1-original-top"><ActivityHeader mode="Play" title="Number Builder" progress={{value:s.completed,total:s.count,label:'Required challenges completed',description:`Challenge ${Math.min(s.index+1,s.count)} of ${s.count}`}}/></div>
+        {s.phase==='finished'?<section className="finish-panel"><h2 ref={successHeading} tabIndex={-1}>Activity complete!</h2><p className="flavor">{s.flavor}</p><p>{s.message}</p><div className="celebration-duo"><img src={guides.boy.celebrating} width="700" height="840" alt=""/><img src={guides.girl.celebrating} width="700" height="840" alt=""/></div><p>All {s.count} required challenges completed.</p><div className="finish-actions"><button type="button" className="primary-button" aria-disabled={pending} onClick={replay}>Play again</button><a className="action-link" href="#/math/play">Back to Play</a></div></section>:<>
             <section className="target-banner"><span className="target-number" aria-hidden="true">{o.target}</span><div><h2 ref={targetHeading} tabIndex={-1}>Make the Number {o.target}</h2><p>{s.alternate?'Try a different grouping. This is optional.':'Choose tens, fives and ones to make the number.'}</p></div></section>
             <div className="game-layout"><aside className="guide-panel"><div className="guide-speech" role="status" aria-live="polite" aria-atomic="true"><p className="flavor">{s.flavor}</p><p>{s.message}</p></div><img data-testid="activity-guide" data-guide={s.guide} src={guides[s.guide][s.pose]} width="700" height="840" draggable={false} alt=""/></aside>
-            <div className="game-board"><section ref={tray} className={`tray primary-tray${preview?.from==='supply'?preview.over?' drop-ready drop-over':' drop-ready':''}`} aria-label="My number">
-                <div className="tray-title"><h3>My number</h3><span className="total-chip" data-testid="my-total">Total <strong>{total(q)}</strong></span></div>
+            <div className="game-board"><section ref={tray} className={`tray primary-tray${preview?.from==='supply'?preview.over?' drop-ready drop-over':' drop-ready':''}`} aria-label="Place here">
+                <div className="tray-title"><h3>Place here</h3><span className="total-chip" data-testid="my-total">Total <strong>{total(q)}</strong></span></div>
                 <p className="tray-summary">{q.tens} tens, {q.fives} fives, {q.ones} ones</p>
                 <div className="piece-bed">{tokens.length?tokens.map((d,i)=><button type="button" className={active?'placed-piece':'placed-piece locked'} key={`${d}-${i}`} disabled={!active} aria-disabled={pending||!active} aria-label={`Return ${names[d]}`} {...handlers('tray',d)} onClick={e=>pieceClick(e,'tray',d)}><Token value={d}/></button>):<span className="empty-tray">Add pieces here</span>}</div>
                 <p className="equation" data-testid="left-equation">{tokens.length?`${tokens.join(' + ')} = ${total(q)}`:'0 = 0'}</p>
             </section></div></div>
             <div className="nb-feedback-region">
                 <section className={`tool-dock${active?'':' nb-inactive-dock'}`} inert={!active} aria-label="Number Builder tools">
-                    <section ref={supply} className={`supply-zone${preview?.from==='tray'?preview.over?' drop-ready drop-over':' drop-ready':''}`} aria-label="Choose pieces">
-                        <div className="supply-title"><h3>Choose pieces</h3><small>Drag pieces to make your number. Double-click or use the small controls instead.</small></div>
-                        <div className="crx-piece-tray">{denominations.map(d=><PieceSlot pending={pending||!active} key={d} name={`${names[d]} (${d}) piece`} remaining={Math.floor(available/d)} placed={count(q,d)} canAdd={available>=d} add={()=>add(d)} remove={()=>remove(d)} empty={<Token value={d}/>}><button type="button" className="supply-piece" {...handlers('supply',d)} aria-label={`Add ${names[d]}`} aria-disabled={pending||!active||available<d} onClick={e=>pieceClick(e,'supply',d)}><Token value={d}/></button></PieceSlot>)}</div>
+                    <section ref={supply} className={`supply-zone${preview?.from==='tray'?preview.over?' drop-ready drop-over':' drop-ready':''}`} aria-label="From here">
+                        <div className="supply-title"><h3>From here</h3><small>Drag pieces to make your number. Double-click, tap, or open More controls.</small></div>
+                        <PieceTray pending={pending} active={active}>{denominations.map(d=><PieceSlot pending={pending||!active} key={d} name={`${names[d]} (${d}) piece`} remaining={Math.floor(available/d)} placed={count(q,d)} canAdd={available>=d} add={()=>add(d)} remove={()=>remove(d)} empty={<Token value={d}/>}><button type="button" className="supply-piece" {...handlers('supply',d)} aria-label={`Add ${names[d]}`} aria-disabled={pending||!active||available<d} onClick={e=>pieceClick(e,'supply',d)}><Token value={d}/></button></PieceSlot>)}</PieceTray>
                     </section>
                     <div className="control-row"><button type="button" aria-disabled={pending||state.history.previous.length===0} onClick={()=>{if(state.history.previous.length)math({type:'undo'});}}>Undo</button><button type="button" aria-disabled={pending} onClick={()=>math({type:'reset-piles'})}>Reset</button><button type="button" aria-disabled={pending} onClick={()=>send({type:'hint'})}>Hint</button><button type="button" className="primary-button" aria-disabled={pending} onClick={()=>send({type:'check'})}>Check Number</button></div>
                     <button type="button" className={s.alternate?'':'nb-reserved-skip'} disabled={!s.alternate} aria-disabled={pending||!s.alternate} onClick={()=>send({type:'skip-alternate'})}>Skip optional practice</button>

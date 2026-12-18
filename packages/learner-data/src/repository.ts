@@ -1,3 +1,4 @@
+import {isSessionOnly} from './session-only';
 import type {AdultAccess, Identity} from '../../identity/src/index';
 import {googleDevelopmentProvider,isGoogleDevelopmentSubject} from '../../identity/src/index';
 import {checkCompletion,checkEvidence,checkProfile,checkSession,sameVersions,requireThat,validActivity,validId,maxBackupBytes,maxBackupRecords} from './contracts';
@@ -325,11 +326,13 @@ export class LearnerRepository {
     requireThat(validActivity(activity),'INVALID_ACTIVITY');return this.run(['device','relationships','slots','sessions'],'readonly',async tx=>{const g=await this.checkGrant(tx,access);const slot=await get<Slot>(tx,'slots',[g.learnerId,activity]);if(!slot)return undefined;const s=await get<Session>(tx,'sessions',slot.sessionId);requireThat(s&&s.learnerId===g.learnerId&&s.activity===activity&&s.status==='active','INVALID_SESSION');checkSession(s);return s;});
   }
   async start(access:LearnerAccess,activity:ActivityId,snapshot:Json,versions:ContentVersion,abandon?:{id:string;revision:number}):Promise<Session>{
-    const s:Session={id:crypto.randomUUID(),learnerId:access.learnerId,activity,revision:0,status:'active',snapshot:structuredClone(snapshot),versions:structuredClone(versions)};checkSession(s);
+    const s:Session={id:crypto.randomUUID(),learnerId:access.learnerId,activity,revision:0,status:'active',snapshot:structuredClone(snapshot),versions:structuredClone(versions)};checkSession(s);if(isSessionOnly(s.activity)) (await import('./session-only-codec')).validateOrdinaryStart(s);
     return this.run(['device','relationships','slots','sessions'],'readwrite',async tx=>{const g=await this.checkGrant(tx,access);requireThat(g.learnerId===s.learnerId,'ACCESS_DENIED');const key=[g.learnerId,activity];const slot=await get<Slot>(tx,'slots',key);if(slot){requireThat(slot.sessionId===abandon?.id,'RESUME_EXISTS');const old=await get<Session>(tx,'sessions',slot.sessionId);requireThat(old&&old.learnerId===g.learnerId&&old.activity===activity&&old.status==='active'&&old.revision===abandon?.revision,'STALE_SESSION');checkSession(old);await put(tx,'sessions',{...old,status:'abandoned',revision:old.revision+1});}else requireThat(abandon===undefined,'STALE_SESSION');await add(tx,'sessions',s);await put(tx,'slots',{learnerId:g.learnerId,activity,sessionId:s.id});return s;});
   }
   async commit(access:LearnerAccess,input:Change):Promise<number>{
     const change=structuredClone(input);const s=change.session;checkSession(s);
+    const ordinary=isSessionOnly(s.activity)?await import('./session-only-codec'):undefined;
+    ordinary?.validateOrdinaryProof(s,change.evidence?[change.evidence]:[],change.completions??[]);
     requireThat(validId(change.operationId)&&Number.isSafeInteger(change.expectedRevision)&&s.revision===change.expectedRevision+1&&s.status!=='abandoned','INVALID_CHANGE');
     if(change.evidence){checkEvidence(change.evidence,s);requireThat(change.evidence.ordinal===s.revision,'INVALID_EVIDENCE_ORDINAL');}
     requireThat((change.completions?.length??0)<=2,'INVALID_COMPLETION');
@@ -341,7 +344,7 @@ export class LearnerRepository {
       const retry=await get<Operation>(tx,'operations',change.operationId);if(retry){requireThat(retry.learnerId===g.learnerId&&retry.sessionId===s.id&&retry.digest===fingerprint,'OPERATION_CONFLICT');return retry.revision;}
       const slot=await get<Slot>(tx,'slots',[g.learnerId,s.activity]);const old=await get<Session>(tx,'sessions',s.id);
       requireThat(slot?.sessionId===s.id&&old?.learnerId===g.learnerId&&old.activity===s.activity&&old.status==='active'&&old.revision===change.expectedRevision,'STALE_SESSION');
-      checkSession(old);requireThat(sameVersions(old.versions,s.versions),'VERSION_MISMATCH');if(change.evidence)await add(tx,'evidence',change.evidence);
+      checkSession(old);requireThat(sameVersions(old.versions,s.versions),'VERSION_MISMATCH');ordinary?.validateOrdinaryTransition(old,s);if(change.evidence)await add(tx,'evidence',change.evidence);
       for(const c of change.completions??[])await add(tx,'completions',c);
       await put(tx,'sessions',s);if(s.status==='completed')await del(tx,'slots',[g.learnerId,s.activity]);
       await recordOperation(tx,{id:change.operationId,learnerId:g.learnerId,sessionId:s.id,digest:fingerprint,revision:s.revision});return s.revision;

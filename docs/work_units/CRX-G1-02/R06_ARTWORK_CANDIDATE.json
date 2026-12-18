@@ -1,0 +1,28 @@
+{
+  "status": "candidate",
+  "provenance": "Original generated artwork, user-selected image set 1; cropped into three route thumbnails; no third-party reference bytes. R07 re-encoded the selected Image Set 1 thumbnails at their existing dimensions to meet the unchanged individual and combined byte limits.",
+  "assets": [
+    {
+      "path": "apps/elementary/src/assets/artwork/treasure-map-thumbnail.webp",
+      "bytes": 12426,
+      "sha256": "a8f2fb596626db0d4ee91c1ed5b2bc2254aac1aa042678d372405e5f6d2e12b5",
+      "width": 360,
+      "height": 203
+    },
+    {
+      "path": "apps/elementary/src/assets/artwork/number-post-thumbnail.webp",
+      "bytes": 12412,
+      "sha256": "8d3eaf0be5c67d185816cf3073fc8518e42cbbdf70301c8f820db192fa773f4b",
+      "width": 359,
+      "height": 203
+    },
+    {
+      "path": "apps/elementary/src/assets/artwork/number-balancer-thumbnail.webp",
+      "bytes": 12454,
+      "sha256": "045593a3e4793ee49d79b8d32c01045faf53aa106d75300f3f87bb9431dc5afb",
+      "width": 360,
+      "height": 203
+    }
+  ],
+  "total_bytes": 37292
+}

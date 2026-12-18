@@ -2,8 +2,12 @@ import {assessmentDatabase} from './learner/assessment-development';
 import { Component, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { ActionLink, Panel } from '@cruxable/ui';
-import { resolveRoute } from './routes';
+import { resolveRoute, activityForRoute } from './routes';
 import { copy } from './strings';
+import {isExpandedSession,isQuestSession,isLessonSession,isToolSession} from '../../../packages/learner-data/src/session-only';
+import {questTitles} from './quest-catalog';
+import {expandedTitle} from './expanded-play-catalog';
+import {ordinaryCard} from './ordinary-catalog-data';
 import {LearnerContext} from './learner/context';
 import type {Registered} from './learner/context';
 import type {AccountAuthentication} from './learner/account-authentication';
@@ -18,6 +22,12 @@ const validateBackupSession: import('../../../packages/learner-data/src/backup')
   async (...args) => (await import('./learner/backup-validation')).validateBackupSession(...args);
 const HomeHub = lazy(() => import('./HomeHub'));
 const MathHub = lazy(() => import('./MathHub'));
+const LearnCatalog = lazy(() => import('./LearnCatalog'));
+const ExploreCatalog = lazy(() => import('./ExploreCatalog'));
+const PlayCatalog = lazy(() => import('./PlayCatalog'));
+const NumberQuests = lazy(() => import('./number-lab/NumberQuests'));
+const ExpandedPlay = lazy(() => import('./number-lab/ExpandedPlay'));
+const LearningActivity = lazy(() => import('./number-lab/LearningActivity'));
 const NumberBuilder = lazy(() => import('./number-builder/NumberBuilder'));
 const FactoryBuild = lazy(() => import('./factory-build/FactoryBuild'));
 const FactoryBreak = lazy(() => import('./factory-break/FactoryBreak'));
@@ -53,10 +63,10 @@ export function App({authentication}:{authentication:AccountAuthentication}) {
     const routeStart=useRef(performance.now());
     function dispose(scope:Registered|null){if(scope){scope.repository.lockLearner(scope.access);scope.repository.close();}}
     function activate(scope:Registered|null){const old=currentScope.current;currentScope.current=scope;if(old!==scope){fence.epoch++;fence.blocked=false;dispose(old);}setRegistered(scope);setScopeVersion(v=>v+1);rememberLearner(scope?.access.learnerId??null);if(scope)clearGuestChoice();}
-    function activityFor(h:string):ActivityId|null{const r=resolveRoute(h);return r==='home'||r==='math'||r==='unknown'?null:r;}
+    function activityFor(h:string):ActivityId|null{return activityForRoute(resolveRoute(h));}
     function choose(scope:Registered|null){if(fence.blocked){dispose(scope);setNavMessage('Resolve the pending save before changing learners.');return;}validation.current++;setChecking(false);const previous=currentScope.current?.access.learnerId??locked;const activity=activityFor(acceptedHash.current);launch.current=null;
         if(scope&&previous===scope.access.learnerId&&activity){launch.current={activity,learnerId:scope.access.learnerId,kind:'restore'};}
-        else if(activity){history.replaceState(null,'','#/math');acceptedHash.current='#/math';setHash('#/math');}
+        else if(activity){const catalog=isLessonSession(activity)?'#/math/learn':isToolSession(activity)?'#/math/explore':'#/math/play';history.replaceState(null,'',catalog);acceptedHash.current=catalog;setHash(catalog);}
         if(!scope)rememberGuestChoice();startupChooser.current=false;activate(scope);setLocked(null);setProfiles(null);setNavMessage('');}
     function openPanel(mode:'choose'|'manage'|'setup'){if(fence.blocked){setNavMessage('Resolve the pending save before switching or managing learners.');return;}panelOpener.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setProfiles(mode);setNavMessage('');}
     function lockLearner(){const scope=currentScope.current;if(!scope||!scope.protected||fence.blocked)return;const id=scope.access.learnerId;activate(null);rememberLearner(id,true);setLocked(id);}
@@ -84,7 +94,7 @@ export function App({authentication}:{authentication:AccountAuthentication}) {
     const panelOpen=useRef(false);panelOpen.current=!!profiles||restoring||checking||!!locked;
     const previousHash = useRef(hash);
     const route = resolveRoute(hash);
-    const title = route==='home'?copy.welcome:route==='math'?copy.mathTitle:route==='number-builder'?'Number Builder':route==='factory-build'?'The Factory: Build It Up':route==='factory-break'?'The Factory: Break It Down':route==='make-ten'?'Make Ten':route==='number-jump'?'Number Jump':route==='balance-it'?'Balance It':route==='number-explorer'?'Number Explorer':copy.unknown;
+    const title = route==='home'?copy.welcome:route==='math'?copy.mathTitle:route==='learn'?'Learn Math':route==='explore'?'Explore Math':route==='play'?'Play Math':isQuestSession(route)?questTitles[route]:isExpandedSession(route)?expandedTitle(route):isLessonSession(route)||isToolSession(route)?ordinaryCard(route)?.title??copy.unknown:route==='number-builder'?'Number Builder':route==='factory-build'?'The Factory: Build It Up':route==='factory-break'?'The Factory: Break It Down':route==='make-ten'?'Make Ten':route==='number-jump'?'Number Jump':route==='balance-it'?'Balance It':route==='number-explorer'?'Number Explorer':copy.unknown;
     useEffect(() => {
         const onChange = () => {if(fence.blocked||panelOpen.current){if(window.location.hash!==acceptedHash.current)history.replaceState(null,'',acceptedHash.current||'#/');setNavMessage('Close learner management or resolve the pending save before leaving.');return;}acceptedHash.current=window.location.hash;setHash(acceptedHash.current);if(launch.current&&activityFor(acceptedHash.current)!==launch.current.activity)launch.current=null;setProfiles(null);setNavMessage('');routeStart.current=performance.now();};
         const beforeUnload=(event:BeforeUnloadEvent)=>{if(fence.blocked){event.preventDefault();event.returnValue='';}};
@@ -120,7 +130,7 @@ export function App({authentication}:{authentication:AccountAuthentication}) {
     {navMessage&&<p role="alert">{navMessage}</p>}
     {restoring?<p role="status">Checking learner access…</p>:locked?<section className="wu06-panel locked-landing"><h2>Learner access is locked</h2><p>Unlock an available learner, choose another learner or continue as guest.</p><button onClick={()=>openPanel('choose')}>Choose learner</button> <button onClick={()=>openPanel('manage')}>Manage account</button> <button onClick={()=>choose(null)}>Play as guest</button></section>:null}
     <div hidden={restoring||!!locked}>
-    {!restoring&&!locked&&    <RouteBoundary key={`${route}:${scopeVersion}`}><Suspense fallback={<p role="status">Loading learning space…</p>}>{route==='home'?<HomeHub guest={!registered} onSetup={()=>openPanel('setup')}/>:route==='math'?<MathHub/>:route==='number-builder'?<NumberBuilder/>:route==='factory-build'?<FactoryBuild/>:route==='factory-break'?<FactoryBreak/>:route==='make-ten'?<MakeTen/>:route==='number-jump'?<NumberJump/>:route==='balance-it'?<BalanceIt/>:route==='number-explorer'?<NumberExplorer/>:<Panel><p>{copy.unknownBody}</p><ActionLink href="#/">{copy.back}</ActionLink></Panel>}</Suspense></RouteBoundary>}</div></main>
+    {!restoring&&!locked&&    <RouteBoundary key={`${route}:${scopeVersion}`}><Suspense fallback={<p role="status">Loading learning space…</p>}>{route==='home'?<HomeHub guest={!registered} onSetup={()=>openPanel('setup')}/>:route==='math'?<MathHub/>:route==='learn'?<LearnCatalog/>:route==='explore'?<ExploreCatalog/>:route==='play'?<PlayCatalog/>:isQuestSession(route)?<NumberQuests id={route}/>:isExpandedSession(route)?<ExpandedPlay id={route}/>:isLessonSession(route)||isToolSession(route)?<LearningActivity id={route}/>:route==='number-builder'?<NumberBuilder/>:route==='factory-build'?<FactoryBuild/>:route==='factory-break'?<FactoryBreak/>:route==='make-ten'?<MakeTen/>:route==='number-jump'?<NumberJump/>:route==='balance-it'?<BalanceIt/>:route==='number-explorer'?<NumberExplorer/>:<Panel><p>{copy.unknownBody}</p><ActionLink href="#/">{copy.back}</ActionLink></Panel>}</Suspense></RouteBoundary>}</div></main>
             {profiles&&<RouteBoundary key={profiles} fallback={<Panel><p role="alert">Learner access could not be opened.</p><button onClick={closePanel}>Close</button></Panel>}><Suspense fallback={<Panel><p role="status">Loading learner access…</p><button onClick={closePanel}>Cancel</button></Panel>}><ProfilePanel validateBackupSession={validateBackupSession} accountSession={accountSession} initialMode={profiles} initialLearner={locked} activeLearner={registered?.access.learnerId??null} onLockLearner={registered?.protected?lockLearner:undefined} notice={locked?navMessage:''} onSelect={choose} onGuest={()=>choose(null)} onClose={closePanel} onAccessChange={checkCurrentScope}/></Suspense></RouteBoundary>}
     <footer className="footer">{copy.brand} · {copy.tagline} · Synthetic practice, not yet approved for instructional release.</footer></LearnerContext.Provider>;
 }

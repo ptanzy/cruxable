@@ -1,0 +1,20 @@
+.g1-expanded .g1-target{overflow-wrap:anywhere}.g1-expanded .g1-quantity-row{padding:.25rem 0}.g1-expanded .g1-pan{align-self:start}.g1-expanded .g1-pieces{max-height:18rem;overflow:auto}.g1-expanded .g1-piece-10:not(.g1-control-piece){grid-template-columns:repeat(5,.85rem)}
+
+.g1-expanded-scale{display:block;width:min(100%,16rem);height:auto;margin:auto}
+/* Themed mathematical stations, with no added artwork or global motion. */
+.g1-expanded{--station:#e6eefb;--station-edge:#8aa8cc;--station-base:#c3d3e9}
+.g1-game-factory-build,.g1-game-factory-break{--station:#ebedea;--station-edge:#82918f;--station-base:#c5cfcc}
+.g1-game-make-ten{--station:#f8edcd;--station-edge:#bda16b;--station-base:#e0c48b}
+.g1-game-number-jump,.g1-game-number-explorer{--station:#e1f0e7;--station-edge:#7da591;--station-base:#bed7c8}
+.g1-supply-station,.g1-counter-station,.g1-path-supply{background:var(--station);border:2px solid var(--station-edge);border-bottom:6px solid var(--station-base);border-radius:.7rem;padding:.65rem;display:grid;gap:.4rem}
+.g1-supply-pieces{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}.g1-supply-pieces>div{display:grid;justify-items:center;gap:.25rem}
+.g1-expanded .g1-game-trays>.g1-pan{background:var(--station);border:2px solid var(--station-edge);border-bottom:6px solid var(--station-base)}
+.g1-expanded .g1-game-pieces{min-height:5rem;max-height:16rem;align-content:start;padding:.55rem}
+.g1-expanded .g1-game-pieces .g1-piece{flex:none}.g1-expanded .g1-piece-controls{background:#ffffffb0;border-radius:.5rem;padding:.25rem}.g1-expanded .g1-piece-controls summary{font-weight:650}
+.g1-counter-station{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}.g1-expanded button.g1-frame-supply{border-radius:50%;background:#ffe7ae;color:#73500d;border-color:#936b29;font-size:1.5rem}
+.g1-expanded .g1-path-supply{display:flex}.g1-order-path{padding:.6rem;background:var(--station);border-bottom:6px solid var(--station-base);border-radius:.7rem}.g1-order-path>span{flex:1;max-width:6rem}
+.g1-game-result{padding:.65rem .8rem;border:2px solid #bba26f;background:#fff3d8;border-radius:.6rem;color:#634820;display:grid;gap:.4rem}.g1-game-result.completed{background:#e2f2e8;border-color:#719b81;color:#285e42}.g1-game-outcome{justify-self:start;background:#fff;border:2px solid #719b81;border-radius:.5rem;padding:.5rem .8rem;animation:g1-order-ready .3s ease-out both}
+@keyframes g1-order-ready{from{transform:translateX(-.6rem);opacity:.4}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.g1-game-outcome{animation:none}}
+.g1-game-outcome{max-width:100%;min-width:0;display:grid;gap:.4rem;box-sizing:border-box}.g1-dispatch-track{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;padding:.5rem;max-width:100%;min-width:0;background:repeating-linear-gradient(90deg,#9caaa4 0 10px,#becac3 10px 16px);border-radius:.4rem;border-bottom:5px solid #798b81}.g1-dispatch-crate{display:grid;gap:.3rem;min-width:0;max-width:100%;padding:.5rem;background:#faf0d2;border:2px solid #a58b52;border-bottom-width:5px;border-radius:.3rem;text-align:center}.g1-dispatch-crate .g1-pieces{max-height:8rem;overflow:auto;background:#fff9e9;padding:.4rem}.g1-expanded .g1-drag-preview .g1-pieces{padding:.3rem;min-height:0;background:transparent}
+

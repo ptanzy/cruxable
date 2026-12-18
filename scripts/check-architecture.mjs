@@ -55,6 +55,23 @@ const fixtures = [
     { name: 'positive', files: { 'apps/elementary/src/a.js': "export const load=()=>import('./balance-it/a.js');", 'apps/elementary/src/balance-it/a.js': "import '../activity-shared/art.ts'; import '../adventure-shared/a.js';", 'apps/elementary/src/activity-shared/art.ts': 'export {};', 'apps/elementary/src/adventure-shared/a.js': 'export {};' } },
     { name: 'piece-slot-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './activity-shared/PieceSlot.tsx';", 'apps/elementary/src/activity-shared/PieceSlot.tsx': 'export {};' } },
     { name: 'positive', files: { 'apps/elementary/src/number-builder/a.js': "import '../activity-shared/PieceSlot.tsx';", 'apps/elementary/src/activity-shared/PieceSlot.tsx': 'export {};' } },
+    { name:'positive',files:{'apps/elementary/src/number-lab/ExpandedPlay.tsx':"import '../activity-shared/pointer.ts';",'apps/elementary/src/activity-shared/pointer.ts':'export {};'} },
+    { name:'positive',files:{'apps/elementary/src/number-lab/NumberQuests.tsx':"import '../activity-shared/pointer.ts';",'apps/elementary/src/activity-shared/pointer.ts':'export {};'} },
+    { name:'positive',files:{'apps/elementary/src/number-lab/NumberLabView.tsx':"import '../activity-shared/pointer.ts';",'apps/elementary/src/activity-shared/pointer.ts':'export {};'} },
+    { name:'positive',files:{'apps/elementary/src/number-lab/DigitTransferBoard.tsx':"import '../activity-shared/pointer.ts';",'apps/elementary/src/activity-shared/pointer.ts':'export {};'} },
+    { name:'g1-play-art-only',files:{'apps/elementary/src/number-lab/PlayChrome.tsx':"import '../activity-shared/Practice.tsx';",'apps/elementary/src/activity-shared/Practice.tsx':'export {};'} },
+    { name:'positive',files:{'apps/elementary/src/number-lab/LearnPieces.tsx':"import '../activity-shared/pointer.ts';",'apps/elementary/src/activity-shared/pointer.ts':'export {};'} },
+    { name:'positive',files:{'apps/elementary/src/number-lab/LearnCounters.tsx':"import '../activity-shared/pointer.ts';",'apps/elementary/src/activity-shared/pointer.ts':'export {};'} },
+    { name:'g1-pointer-only',files:{'apps/elementary/src/number-lab/LearnPieces.tsx':"import '../activity-shared/Practice.tsx';",'apps/elementary/src/activity-shared/Practice.tsx':'export {};'} },
+    { name:'g1-pointer-only',files:{'apps/elementary/src/number-lab/LearnCounters.tsx':"import '../activity-shared/Practice.tsx';",'apps/elementary/src/activity-shared/Practice.tsx':'export {};'} },
+    { name:'g1-pointer-only',files:{'apps/elementary/src/number-lab/DigitTransferBoard.tsx':"import '../activity-shared/Practice.tsx';",'apps/elementary/src/activity-shared/Practice.tsx':'export {};'} },
+    { name:'g1-pointer-only',files:{'apps/elementary/src/number-lab/NumberLabView.tsx':"import '../activity-shared/Practice.tsx';",'apps/elementary/src/activity-shared/Practice.tsx':'export {};'} },
+    { name:'g1-pointer-only',files:{'apps/elementary/src/number-lab/ExpandedPlay.tsx':"import '../activity-shared/Practice.tsx';",'apps/elementary/src/activity-shared/Practice.tsx':'export {};'} },
+    { name:'wu04-shared-lazy-boundary',files:{'apps/elementary/src/number-lab/Other.tsx':"import '../activity-shared/pointer.ts';",'apps/elementary/src/activity-shared/pointer.ts':'export {};'} },
+    { name: 'g1-number-lab-lazy-boundary', files: { 'apps/elementary/src/a.js': "import './number-lab/a.js';", 'apps/elementary/src/number-lab/a.js': 'export {};'} },
+    { name: 'g1-ordinary-codec-lazy', files: { 'packages/learner-data/src/a.ts': "import './session-only-codec.ts';", 'packages/learner-data/src/session-only-codec.ts': 'export {};'} },
+    { name: 'g1-ordinary-codec-lazy', files: { 'apps/elementary/src/a.ts': "import '../../../packages/learner-data/src/session-only-codec.ts';", 'packages/learner-data/src/session-only-codec.ts': 'export {};'} },
+    { name: 'positive', files: { 'packages/learner-data/src/a.ts': "export const load=()=>import('./session-only-codec.ts');", 'packages/learner-data/src/session-only-codec.ts': 'export {};'} },
     { name: 'no-tools-in-client', files: { 'apps/a/src/a.js': "import '../../../tools/context/a.js';", 'tools/context/a.js': 'export {};' } }
 ];
 for (const f of fixtures) {

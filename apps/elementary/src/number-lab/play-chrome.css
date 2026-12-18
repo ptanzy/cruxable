@@ -1,0 +1,20 @@
+/* Match original activity top/progress and action dock conventions without importing
+   evidence-producing WU04/05 components or their eager artwork closures. */
+.g1-play-top{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;padding:.4rem .75rem;background:#e7effb;border:1px solid #a4bbdc;border-radius:.65rem;min-width:0;color:#253f69;font-weight:700}
+.g1-play-top a{color:#253f69;font-weight:750}.g1-play-top span{flex:1;min-width:min(100%,12rem);text-align:center}.g1-workspace .g1-play-top progress{flex:1 1 8rem;max-width:15rem;min-width:0;height:.75rem;accent-color:#176a41}
+.g1-play-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.5rem;padding:.65rem;background:#eef3fb;border:1px solid #afc4e0;border-radius:.65rem}
+.g1-workspace .g1-play-actions .g1-primary,.g1-workspace button.g1-play-finish{background:#176a41;color:#fff;border-color:#105333;box-shadow:0 2px 0 #0d4a2d}
+.g1-play-completion{display:grid;gap:.75rem;justify-items:center;padding:1.5rem .65rem;background:#e2f2e8;border:2px solid #719b81;border-radius:.8rem;text-align:center;color:#285e42}
+@media(max-width:480px){.g1-play-top span{text-align:left}.g1-workspace .g1-play-top progress{flex-basis:100%;max-width:none}.g1-play-actions .g1-primary{flex:1 1 100%}}
+
+/* Original-style illustrated scene, guide rail and opaque mathematical board.
+   The guide becomes a compact strip before it could crowd the controls. */
+.g1-workspace.g1-play-scene{background-color:#d6e7f5;background-size:cover;background-position:center;border-color:#fff;box-shadow:0 5px 0 #acbedc;gap:.65rem;padding:clamp(.45rem,1.5vw,1rem)}
+.g1-play-scene .g1-play-top{background:#162c57;color:#fff;border-color:#162c57}.g1-play-scene .g1-play-top a{color:white}.g1-play-scene .g1-play-top progress{accent-color:#ffcf54}
+.g1-play-scene .g1-game-heading,.g1-play-board,.g1-guide-speech{background:#f6fbff;border:2px solid white;border-radius:1rem;padding:.75rem;box-shadow:0 3px 0 #8ca9c9;color:#142d4b;min-width:0}
+.g1-play-layout{display:grid;grid-template-columns:minmax(8rem,12rem) minmax(0,1fr);gap:.7rem;align-items:start;min-width:0}
+.g1-play-board{display:grid;gap:.7rem;align-content:start}.g1-play-guide{display:grid;gap:.35rem;min-width:0;align-content:start}.g1-guide-speech{color:#214a90;text-align:center;font-weight:800;font-size:.95rem}.g1-play-guide img{display:block;width:100%;height:clamp(11rem,24vw,20rem);object-fit:contain;object-position:center top;filter:drop-shadow(0 3px 4px #16315088);pointer-events:none}
+.g1-play-board .g1-play-actions{min-height:4rem;align-self:end}.g1-play-scene .g1-play-completion{min-width:0}
+@media(max-width:1100px){.g1-play-layout{grid-template-columns:minmax(0,1fr)}.g1-play-guide{display:flex;align-items:center;gap:.5rem;min-height:4.5rem;flex-direction:row-reverse;justify-content:flex-end}.g1-play-guide img{width:4.5rem;height:4.5rem;object-fit:contain;flex:none}.g1-guide-speech{padding:.5rem;flex:0 1 auto;text-align:left;overflow-wrap:anywhere}}
+@media(max-width:480px){.g1-play-board,.g1-play-scene .g1-game-heading{padding:.45rem}.g1-play-guide img{width:3.75rem;height:3.75rem}.g1-play-guide{min-height:3.75rem}.g1-guide-speech{font-size:.8rem}}
+.g1-guide-speech{min-height:3.5rem;display:grid;align-items:center}.g1-play-scene .g1-play-top a:focus-visible{outline-color:#ffcf54}

@@ -31,3 +31,7 @@ The [Educational Expansion Master Specification](../../master/EDUCATIONAL_EXPANS
 ## G1-01 R02 — approved parallel planning direction (2026-12-15)
 
 See [SD-12](../../master/STRATEGIC_DECISION_REGISTER.md#sd-12--parallel-g1-01-educational-development-2026-12-15) and [G1-01 planning](../../work_units/CRX-G1-01/README_FIRST.md). G1-01 is the next expansion package: six starter Learn topics, four starter Explore tools and dedicated Learn/Explore/Play catalogs preserving the seven games and existing artwork. Reuse current accepted runtime and configuration; WU10 preview/authoring, Intelligence and economy integration are deferred. Narrow standalone content and interaction models are permitted after fresh preflight and separate implementation approval. Retain M1/M2 qualification, privacy, accessible recovery and existing activity behavior. No new module slots, application or release authorization.
+
+## Batch 1 authorization (2026-12-15)
+
+[SD-13](../../master/STRATEGIC_DECISION_REGISTER.md#sd-13--batch-1-parallel-development-2026-12-15) adds standalone G1-02 timing authority and a single cumulative G1-01/G1-02 implementation delivery. See the [G1-02 work request](../../work_units/CRX-G1-02/WORK_REQUEST.md) and [acceptance matrix](../../work_units/CRX-G1-02/ACCEPTANCE_MATRIX.md). No new slots or change to M1/M2 or release qualification.

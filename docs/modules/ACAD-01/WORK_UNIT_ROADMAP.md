@@ -22,3 +22,7 @@ See the [Educational Expansion Master Specification](../../master/EDUCATIONAL_EX
 ## G1-01 R02 scheduling clarification (2026-12-15)
 
 [SD-12](../../master/STRATEGIC_DECISION_REGISTER.md#sd-12--parallel-g1-01-educational-development-2026-12-15) authorizes parallel standalone development timing for G1-01 only, subject to documentation acceptance, fresh context, preflight and separate implementation authorization. The R01/R05 mapping above is unchanged; “accepted WU10” is an integration/preview parity boundary, not a standalone prerequisite. Use the [G1-01 R02 work request](../../work_units/CRX-G1-01/WORK_REQUEST.md) and its [44-gate acceptance matrix](../../work_units/CRX-G1-01/ACCEPTANCE_MATRIX.md). Preserve M1 canonical ordering, M2 integrated qualification, existing slots and later package review. Do not create a competing authoring framework.
+
+## Batch 1 scheduling clarification (2026-12-15)
+
+[SD-13](../../master/STRATEGIC_DECISION_REGISTER.md#sd-13--batch-1-parallel-development-2026-12-15) extends the G1-01-only timing exception above to G1-02, following internal G1-01 review with all outstanding gates carried forward. The [G1-02 work request](../../work_units/CRX-G1-02/WORK_REQUEST.md) records approved scope, and [B01–B16](../../work_units/CRX-G1-02/ACCEPTANCE_MATRIX.md) supplements A01–A44. Single cumulative delivery; no acceptance claimed; R01–R07 slots and canonical M1/M2 remain intact.

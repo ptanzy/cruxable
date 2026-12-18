@@ -213,11 +213,11 @@ test('WU06 unified Account Center creates a protected learner that saves progres
   expect(await calls(page)).toEqual({connections:1,signIns:1,reauthentications:1,signOuts:0,disposals:0});
   await page.getByRole('button',{name:'Return to learning'}).click();
 
-  await page.getByRole('link',{name:'Mathematics',exact:true}).click();
+  await page.getByRole('link',{name:'Mathematics',exact:true}).click();await page.getByRole('link',{name:'Play',exact:true}).click();
   await page.getByRole('link',{name:'Play Now — Number Builder'}).click();
   const saved = page.getByRole('region',{name:'Save status'});
   await expect(saved).toContainText('Progress saved on this device.');
-  await page.getByRole('button',{name:'Add one (1) piece',exact:true}).click();
+  await page.getByRole('button',{name:'More controls',exact:true}).press('Enter');await page.getByRole('button',{name:'Add one (1) piece',exact:true}).click();
   await expect(page.getByTestId('my-total')).toHaveText('Total 1');
   await expect(saved).toContainText('Progress saved on this device.');
   await page.reload();

@@ -62,4 +62,50 @@ test('WU05 exact 22 source and emitted assets, seven activities, route-specific 
  write(root,src+'workshop.webp',Buffer.alloc(b.length));assert.notEqual(run(root,'check-budget.mjs').status,0);write(root,src+'workshop.webp',b);
  manifest[entries.balanceIt].assets=list(['factory-environment']);put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[entries.balanceIt].assets=list(['workshop']);put();assert.equal(run(root,'check-budget.mjs').status,0);
  delete manifest[entries.numberExplorer];put();assert.notEqual(run(root,'check-budget.mjs').status,0);
+ manifest[entries.numberExplorer]={file:'assets/numberExplorer.js',isDynamicEntry:true,assets:list(['number-explorer-environment']),imports:['_guides.js']};
+ // G1 catalog entries are mandatory and exact; previous WU05 fixture checks above remain intact.
+ const catalogEntries={learn:'src/LearnCatalog.tsx',explore:'src/ExploreCatalog.tsx',play:'src/PlayCatalog.tsx'};
+ for(const [name,id] of Object.entries(catalogEntries)){write(root,`apps/elementary/${id}`,'export {};');write(root,dist+`assets/${name}.js`,'export {};');manifest[id]={file:`assets/${name}.js`,isDynamicEntry:true,assets:name==='play'?list(routeArts.math.slice(2)):[]};}
+ manifest[entries.math].assets=list(routeArts.math.slice(0,2));put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[catalogEntries.learn].assets=list(['number-builder-thumbnail']);put();assert.notEqual(run(root,'check-budget.mjs').status,0);
+ manifest[catalogEntries.learn].assets=[];put();assert.equal(run(root,'check-budget.mjs').status,0);
+ const workspace='src/number-lab/LearningActivity.tsx';write(root,'apps/elementary/'+workspace,'export {};');put();assert.notEqual(run(root,'check-budget.mjs').status,0);
+ write(root,dist+'assets/learningActivity.js','export {};');manifest[workspace]={file:'assets/learningActivity.js',isDynamicEntry:true};put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[workspace].assets=list(['number-builder-thumbnail']);put();assert.notEqual(run(root,'check-budget.mjs').status,0);delete manifest[workspace].assets;
+ manifest['index.html'].imports=[workspace];put();assert.notEqual(run(root,'check-budget.mjs').status,0);delete manifest['index.html'].imports;put();assert.equal(run(root,'check-budget.mjs').status,0);
+ const expanded='src/number-lab/ExpandedPlay.tsx';write(root,'apps/elementary/'+expanded,'export {};');put();assert.notEqual(run(root,'check-budget.mjs').status,0);
+ const sceneEntries=Object.entries({workshop:'workshop',factory:'factory-environment',jump:'number-jump-environment',explorer:'number-explorer-environment'}).map(([name,asset])=>{const id=`src/number-lab/scene-art/${name}.ts`;write(root,'apps/elementary/'+id,'export {};');write(root,dist+`assets/scene-${name}.js`,'export {};');manifest[id]={file:`assets/scene-${name}.js`,isDynamicEntry:true,assets:list([asset])};return id;});
+ write(root,dist+'assets/expandedPlay.js','export {};');manifest[expanded]={file:'assets/expandedPlay.js',isDynamicEntry:true,imports:['_guides.js'],dynamicImports:sceneEntries};put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[expanded].assets=list(['factory-environment']);put();assert.notEqual(run(root,'check-budget.mjs').status,0);delete manifest[expanded].assets;put();assert.equal(run(root,'check-budget.mjs').status,0);
+ const scene=sceneEntries[0];manifest[scene].assets.push(art('number-jump-environment'));put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[scene].assets.pop();
+ manifest[expanded].dynamicImports=sceneEntries.slice(1);put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[expanded].dynamicImports=sceneEntries;put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[scene].isDynamicEntry=false;put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[scene].isDynamicEntry=true;put();assert.equal(run(root,'check-budget.mjs').status,0);
+ // R05 approved asset reuse must remain exact; previous fixtures above are unchanged.
+ write(root,'apps/elementary/src/CatalogVisual.tsx','export {};');
+ manifest[catalogEntries.learn].assets=list(['mathematics-hub','workshop']);manifest[catalogEntries.explore].assets=list(['mathematics-hub','workshop']);manifest[catalogEntries.play].assets=list([...routeArts.math.slice(2),'number-explorer-environment']);manifest[workspace].assets=list(['mathematics-hub','workshop','boy-presenting','girl-presenting']);put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[workspace].assets.push(art('girl-thinking'));put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[workspace].assets.pop();put();assert.equal(run(root,'check-budget.mjs').status,0);
+ // R05 dedicated assets replace interim reuse; historical 22-asset cases above still execute.
+ const env=['learn-classroom-environment','explore-discovery-environment'];
+ for(const n of env){write(root,dist+art(n),b);write(root,src+n+'.webp',b);}
+ const candidate='docs/work_units/CRX-G1-02/R05_ARTWORK_CANDIDATE.json';
+ write(root,candidate,JSON.stringify(inventory(env)));
+ manifest[catalogEntries.learn].assets=list([env[0]]);manifest[catalogEntries.explore].assets=list([env[1]]);manifest[catalogEntries.play].assets=list([...routeArts.math.slice(2),'mathematics-hub']);manifest[workspace].assets=list([...env,'boy-presenting','girl-presenting']);put();assert.equal(run(root,'check-budget.mjs').status,0);
+ // Both catalogs must reject the other mode's dedicated scene, even if it is approved artwork.
+ manifest[catalogEntries.learn].assets.push(art(env[1]));put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[catalogEntries.learn].assets.pop();put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[catalogEntries.explore].assets.push(art(env[0]));put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[catalogEntries.explore].assets.pop();put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[workspace].assets.push(art('workshop'));put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[workspace].assets.pop();put();assert.equal(run(root,'check-budget.mjs').status,0);
+ write(root,src+env[0]+'.webp',Buffer.alloc(b.length));assert.notEqual(run(root,'check-budget.mjs').status,0);write(root,src+env[0]+'.webp',b);
+ manifest[entries.home].assets.push(art(env[0]));put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[entries.home].assets.pop();put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest['index.html'].imports=[expanded];put();assert.notEqual(run(root,'check-budget.mjs').status,0);delete manifest['index.html'].imports;put();assert.equal(run(root,'check-budget.mjs').status,0);
+ const quest='src/number-lab/NumberQuests.tsx';write(root,'apps/elementary/'+quest,'export {};');put();assert.notEqual(run(root,'check-budget.mjs').status,0);
+ write(root,dist+'assets/numberQuests.js','export {};');manifest[quest]={file:'assets/numberQuests.js',isDynamicEntry:true,imports:['_guides.js'],dynamicImports:sceneEntries};put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[quest].assets=list(['number-builder-thumbnail']);put();assert.notEqual(run(root,'check-budget.mjs').status,0);delete manifest[quest].assets;
+ manifest['index.html'].imports=[quest];put();assert.notEqual(run(root,'check-budget.mjs').status,0);delete manifest['index.html'].imports;put();assert.equal(run(root,'check-budget.mjs').status,0);
+ const questThumbs=['treasure-map-thumbnail','number-post-thumbnail','number-balancer-thumbnail'];
+ for(const n of questThumbs){write(root,dist+art(n),b);write(root,src+n+'.webp',b);}
+ const questInventory='docs/work_units/CRX-G1-02/R06_ARTWORK_CANDIDATE.json';write(root,questInventory,JSON.stringify(inventory(questThumbs)));
+ manifest[catalogEntries.play].assets.push(...list(questThumbs));put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[catalogEntries.play].assets.pop();put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[catalogEntries.play].assets.push(art(questThumbs[2]));put();assert.equal(run(root,'check-budget.mjs').status,0);
+ manifest[catalogEntries.learn].assets.push(art(questThumbs[0]));put();assert.notEqual(run(root,'check-budget.mjs').status,0);manifest[catalogEntries.learn].assets.pop();put();assert.equal(run(root,'check-budget.mjs').status,0);
+ delete manifest[catalogEntries.explore];put();assert.notEqual(run(root,'check-budget.mjs').status,0);
 });

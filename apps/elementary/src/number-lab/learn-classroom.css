@@ -1,0 +1,101 @@
+.g1-workspace.g1-learn-classroom{background-color:#bfa078;background-size:cover;background-position:center;border-color:#fff;padding:clamp(.5rem,1.8vw,1.2rem);gap:.75rem;grid-template-columns:minmax(0,1fr);box-shadow:0 5px 0 #aabedc}
+.g1-classroom-scene{height:clamp(.75rem,3vw,2.5rem);pointer-events:none}
+.g1-classroom-layout{display:grid;grid-template-columns:minmax(7rem,12rem) minmax(0,1fr);gap:clamp(.7rem,2vw,1.5rem);align-items:center;max-width:78rem;width:100%;margin-inline:auto;min-width:0}
+.g1-lesson-compact .g1-classroom-layout{max-width:56rem}
+.g1-classroom-guide img{display:block;width:100%;max-height:22rem;object-fit:contain;filter:drop-shadow(0 4px 4px #132f4955);pointer-events:none}
+.g1-classroom-surface{display:grid;gap:.9rem;min-width:0;grid-template-columns:minmax(0,1fr);align-content:start;padding:clamp(.75rem,2.2vw,1.5rem);background:#fffdf8;border:2px solid #fff;border-radius:1rem;box-shadow:0 4px 0 #aabedc;color:#192d60}
+.g1-classroom-surface>h2{font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.25}
+.g1-classroom-surface>button,.g1-classroom-surface>form>button{justify-self:start;width:auto;max-width:100%}
+.g1-classroom-surface>button.g1-primary{justify-self:end;min-width:min(100%,8rem)}
+.g1-classroom-surface .g1-learn-counter-board{background:#eef4fc;padding:.55rem;min-height:0;max-width:100%;border:0}
+.g1-classroom-surface .g1-learn-counter-tray{min-height:6rem;border:1px solid #a8bdd9;background:#fff;gap:.45rem}
+.g1-classroom-surface .g1-counter-row{justify-content:center;align-items:center;gap:.6rem;min-height:3.25rem}
+.g1-classroom-surface .g1-counter-row button.g1-counter{width:48px;height:48px;padding:0;background:linear-gradient(150deg,#b9e6ff,#70b5eb 65%,#4686ca);color:#183f75;border:2px solid #32639f;box-shadow:0 3px 0 #224e86, inset 0 2px 2px #ffffff70;font-weight:900;flex:none}
+.g1-classroom-surface .g1-counter-row button.g1-counter.gold{background:linear-gradient(150deg,#fff0b7,#efc46b 65%,#d1a44e);color:#62400c;border-color:#a5782e;box-shadow:0 3px 0 #8f6220,inset 0 2px 2px #ffffff70}
+.g1-classroom-surface .g1-empty-tray{display:grid;place-items:center;width:100%;min-height:2.75rem;border:2px dashed #a5b7d1;border-radius:.6rem;color:#526680}
+.g1-classroom-surface .g1-number-entry{max-width:24rem}
+@media(max-width:900px){.g1-classroom-layout{grid-template-columns:minmax(0,1fr);gap:.4rem}.g1-classroom-guide{display:none}.g1-classroom-scene{height:1rem}}
+@media(max-width:480px){.g1-classroom-surface{gap:.65rem;padding:.65rem}.g1-classroom-scene{height:.25rem}.g1-classroom-surface .g1-counter-row{gap:.4rem}}
+@media(forced-colors:active){.g1-workspace.g1-learn-classroom{background:Canvas!important;border:1px solid CanvasText;box-shadow:none}.g1-classroom-scene,.g1-classroom-guide{display:none}.g1-classroom-surface{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}.g1-classroom-surface .g1-counter-row button.g1-counter{background:ButtonFace;color:ButtonText;box-shadow:none;border:2px solid ButtonText}}
+
+/* Dedicated illustrated teaching room. The scene stays behind the opaque workspace. */
+.g1-workspace.g1-learn-classroom{background-position:center top;background-repeat:no-repeat;background-color:#9d6e42}
+.g1-classroom-surface .g1-dots>span{background:radial-gradient(circle at 32% 23%,#b9e6ff,#70b5eb 65%,#4686ca);border-color:#32639f;box-shadow:0 2px 0 #224e86}
+.g1-classroom-surface .g1-dots.gold>span{background:radial-gradient(circle at 32% 23%,#fff0b7,#efc46b 65%,#d1a44e);border-color:#a5782e;box-shadow:0 2px 0 #8f6220}
+.g1-classroom-surface .g1-number-entry{justify-self:center;width:min(100%,24rem)}
+@media(forced-colors:active){.g1-classroom-surface .g1-dots>span,.g1-classroom-surface .g1-dots.gold>span{background:ButtonFace;border:2px solid ButtonText;box-shadow:none}}
+
+/* R05 task-sized teaching surfaces. Keep DOM and keyboard order unchanged;
+   allow small adjacent secondary/primary actions to share the same row. */
+.g1-lesson-compact .g1-classroom-layout{max-width:48rem}
+.g1-lesson-standard .g1-classroom-layout{max-width:64rem}
+.g1-lesson-wide .g1-classroom-layout{max-width:78rem}
+.g1-classroom-surface{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.g1-classroom-surface>*{grid-column:1/-1;min-width:0}
+.g1-classroom-surface>.g1-target,.g1-classroom-surface>p[role=status]{text-align:center}
+.g1-classroom-surface>.g1-lesson-secondary:has(+.g1-primary){grid-column:1;align-self:center}
+.g1-classroom-surface>.g1-lesson-secondary+.g1-primary{grid-column:2;align-self:center}
+.g1-classroom-surface>.g1-feedback:empty{min-height:0;display:block;margin-block:-.45rem;pointer-events:none}
+.g1-classroom-surface>button.g1-primary{min-width:min(100%,8rem);box-shadow:0 3px 0 #193a71}
+.g1-classroom-surface>button.g1-lesson-secondary{background:#f1f5fc}
+.g1-stage-cue{font-weight:700;color:#3b5b85}
+
+/* The same unit geometry in examples, actual draggable pieces and keypad
+   tasks. Add surface depth without changing the number of unit cells. */
+.g1-classroom-surface :is(.g1-pieces,.g1-dots,.g1-demo-split,.g1-demo-match,.g1-sequence,.g1-input-row,.g1-equation-model,.g1-equation-side){justify-content:center}
+.g1-classroom-surface>.g1-pieces,.g1-classroom-surface>.g1-cardinality{width:min(100%,34rem);justify-self:center;min-height:5rem;display:flex;align-items:center;justify-content:center}
+.g1-classroom-surface>.g1-dots{justify-self:center;max-width:100%}
+.g1-classroom-surface .g1-pieces{gap:.4rem;align-content:center}
+.g1-classroom-surface :is(.g1-ten,.g1-piece-10){box-shadow:0 3px 0 #214f83;border-color:#2c538c}
+.g1-classroom-surface :is(.g1-ten,.g1-piece-10) i{background:linear-gradient(145deg,#a6d7ff,#6da9e3);box-shadow:inset 0 1px 0 #ffffff80}
+.g1-classroom-surface .g1-one,.g1-classroom-surface .g1-piece-1 i{background:linear-gradient(145deg,#ffe6a0,#e5b54d);box-shadow:inset 0 1px 0 #fff8d2,0 2px 0 #876220}
+.g1-classroom-surface .g1-arithmetic-gold .g1-ten{border-color:#936b29;background:#936b29;box-shadow:0 3px 0 #80591d}
+.g1-classroom-surface .g1-arithmetic-gold .g1-ten i{background:linear-gradient(145deg,#ffe8a9,#d9ad55)}
+.g1-classroom-surface .g1-zero-pieces{font-weight:750;color:#536785}
+.g1-classroom-surface .g1-learn-tray .g1-pieces{min-height:4.5rem;align-content:center}
+.g1-classroom-surface button.g1-learn-piece{border-color:#a3b6d2;background:#f7faff;box-shadow:0 2px 0 #cad8ec}
+.g1-classroom-surface button.g1-learn-piece:not(:disabled):active{background:#dceafa}
+.g1-classroom-surface .g1-dots>span{width:1.85rem;height:1.85rem}
+.g1-classroom-surface .g1-cardinality.spread .g1-dots{max-width:15rem;gap:.9rem}
+.g1-classroom-surface .g1-counter-row button.g1-counter[aria-pressed=true]{border:3px solid #226448;color:#164d33;box-shadow:0 3px 0 #226448,inset 0 2px 2px #ffffff70}
+.g1-classroom-surface .g1-empty-tray{max-width:20rem;min-height:3rem}
+.g1-classroom-surface .g1-demo-split>button,.g1-classroom-surface .g1-demo-match button,.g1-classroom-surface .g1-demo-fixed-counter{border-radius:50%;width:44px;height:44px;min-width:44px;padding:0;background:radial-gradient(circle at 32% 23%,#b9e6ff,#70b5eb 65%,#4686ca);border:2px solid #32639f;color:#183f75;box-shadow:0 3px 0 #224e86}
+.g1-classroom-surface .g1-demo-fixed-counter.gold{background:radial-gradient(circle at 32% 23%,#fff0b7,#efc46b 65%,#d1a44e);color:#62400c;border-color:#a5782e;box-shadow:0 3px 0 #8f6220}
+.g1-classroom-surface :is(.g1-demo-split,.g1-demo-match) button[aria-pressed=true]{outline:2px solid #226448;outline-offset:1px;color:#164d33;background:#d6eedf}
+.g1-classroom-surface .g1-demo-match>div{gap:.55rem}
+.g1-classroom-surface .g1-arithmetic-pair,.g1-classroom-surface .g1-arithmetic-model{width:min(100%,54rem);justify-self:center;align-items:stretch}
+.g1-classroom-surface :is(.g1-arithmetic-pair,.g1-arithmetic-model)>div{display:grid;gap:.45rem;align-content:start;text-align:center;border:1px solid #b4c7e3}
+.g1-classroom-surface .g1-quantity-choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr))}
+.g1-classroom-surface .g1-quantity-choices button{text-align:center;align-content:start}
+.g1-classroom-surface .g1-quantity-choices button .g1-pieces{min-height:4rem;background:#fff;border:1px solid #c2d2e5}
+.g1-classroom-surface .g1-equation-term{align-items:center;justify-items:center;min-width:3rem;border:1px solid #b4c7e3}
+.g1-classroom-surface .g1-sequence>span{background:linear-gradient(#f6faff,#d9e8fa);box-shadow:0 2px 0 #9bb5d9;text-align:center;padding:.25rem .45rem}
+.g1-classroom-surface .g1-mini-frame{width:min(100%,22rem);justify-self:center;grid-template-columns:repeat(5,minmax(0,1fr));padding:.35rem;background:#b8c9e5;border-radius:.6rem}
+.g1-classroom-surface .g1-mini-frame>span.given{background:#dfedff;color:#254f85}
+.g1-classroom-surface .g1-mini-frame>button[aria-pressed=true],.g1-classroom-surface .g1-mini-frame>span.extra{background:#ffedb8;color:#73500d}
+.g1-classroom-surface .g1-walk{grid-template-columns:repeat(9,minmax(44px,1fr));max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;padding:.45rem .3rem .7rem;gap:3px}
+.g1-classroom-surface .g1-walk>span,.g1-classroom-surface .g1-walk>button{min-height:44px}
+.g1-classroom-surface .g1-walk>button.marker{box-shadow:0 3px 0 #193a71}
+.g1-classroom-surface .g1-number-entry{width:min(100%,18rem);gap:.6rem;padding:.65rem;border:1px solid #b4c7e3;border-radius:.85rem;background:#eef4fc}
+.g1-classroom-surface .g1-number-entry .g1-input{display:grid;justify-items:center;gap:.35rem;font-weight:700;text-align:center}
+.g1-classroom-surface .g1-digit-input{width:min(100%,8rem);text-align:center;font-size:1.55rem;background:#fff}
+.g1-classroom-surface .g1-digit-pad{width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.g1-classroom-surface .g1-digit-pad button{min-height:44px;padding:.3rem;font-size:1.15rem;background:#fff;box-shadow:0 2px 0 #b4c7e3}
+.g1-classroom-surface .g1-digit-pad button:nth-last-child(-n+2){font-size:.9rem;background:#e3ecf9}
+@media(max-width:380px){.g1-classroom-surface>.g1-lesson-secondary:has(+.g1-primary),.g1-classroom-surface>.g1-lesson-secondary+.g1-primary{grid-column:1/-1}.g1-classroom-surface .g1-mini-frame{padding:.2rem;gap:2px}}
+@media(forced-colors:active){.g1-classroom-surface :is(.g1-piece,.g1-ten,.g1-one,.g1-ten i,.g1-piece i,.g1-demo-split>button,.g1-demo-match button,.g1-demo-fixed-counter,.g1-sequence>span,.g1-digit-pad button,.g1-digit-input,.g1-number-entry,.g1-mini-frame,.g1-mini-frame>span.given,.g1-mini-frame>span.extra,.g1-mini-frame>button[aria-pressed=true],.g1-counter-row button.g1-counter[aria-pressed=true]){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}.g1-classroom-surface button.g1-primary{box-shadow:none}.g1-classroom-surface :is(.g1-stage-cue,.g1-zero-pieces){color:CanvasText}}
+
+/* Numeric production stays next to its model when the work surface itself
+   has room, not merely when the browser window is wide. */
+.g1-classroom-surface{container-type:inline-size}
+.g1-answer-layout,.g1-answer-model{display:grid;gap:.7rem;min-width:0;align-content:start}
+.g1-answer-layout{grid-template-columns:minmax(0,1fr);align-items:center}
+.g1-answer-model .g1-cardinality{min-height:6rem;display:flex;justify-content:center;align-items:center}
+.g1-answer-layout>.g1-number-entry{justify-self:center}
+@container (min-width:38rem){.g1-answer-layout{grid-template-columns:minmax(0,1fr) minmax(11rem,15rem);gap:clamp(.7rem,2vw,1.4rem)}.g1-answer-layout>.g1-number-entry{width:100%;align-self:center}}
+/* Filled frame cells show actual tactile counter silhouettes, not tiny glyphs.
+   Preserve the native cell buttons, accessible names and fixed/added shapes. */
+.g1-classroom-surface .g1-mini-frame>span.given,.g1-classroom-surface .g1-mini-frame>span.extra,.g1-classroom-surface .g1-interactive-frame>button[aria-pressed=true]{font-size:0;display:grid;place-items:center}
+.g1-classroom-surface .g1-mini-frame>span.given::after,.g1-classroom-surface .g1-mini-frame>span.extra::after,.g1-classroom-surface .g1-interactive-frame>button[aria-pressed=true]::after{content:"";display:block;width:min(62%,2.1rem);aspect-ratio:1;border:2px solid #32639f;border-radius:50%;background:radial-gradient(circle at 32% 23%,#b9e6ff,#70b5eb 65%,#4686ca);box-shadow:0 2px 0 #224e86}
+.g1-classroom-surface .g1-mini-frame>span.extra::after,.g1-classroom-surface .g1-interactive-frame>button[aria-pressed=true]::after{width:min(48%,1.7rem);border-radius:.2rem;transform:rotate(45deg);background:linear-gradient(135deg,#ffeab0,#e5b54d);border-color:#a5782e;box-shadow:1px 2px 0 #80591d}
+@media(forced-colors:active){.g1-classroom-surface .g1-mini-frame>span.given::after,.g1-classroom-surface .g1-mini-frame>span.extra::after,.g1-classroom-surface .g1-interactive-frame>button[aria-pressed=true]::after{background:CanvasText;border-color:CanvasText;box-shadow:none;forced-color-adjust:none}}

@@ -48,3 +48,33 @@ button{font:inherit;cursor:pointer;} button[aria-disabled=true]{cursor:default;}
 
 /* R05: pending actions retain geometry and focus. The session hook guards all mutations. */
 .wu06-save{min-block-size:3.5rem}.wu06-save p{min-block-size:1.5lh}.workshop[data-action-pending=true] button[aria-disabled=true],.w4-scene[data-action-pending=true] button[aria-disabled=true],.w5-scene[data-action-pending=true] button[aria-disabled=true]{cursor:wait;outline-offset:2px;box-shadow:none;color:#354965;background-color:#e1e9f5}.workshop[data-action-pending=true] button[aria-disabled=true]:focus-visible,.w4-scene[data-action-pending=true] button[aria-disabled=true]:focus-visible,.w5-scene[data-action-pending=true] button[aria-disabled=true]:focus-visible{outline:3px solid #315bb4}
+
+/* G1-01 subject landing and catalog navigation; existing artwork remains unchanged. */
+.math-mode-choices { display:grid; gap:.85rem; max-width:35rem; min-width:0; }
+.math-mode-card { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:76px; padding:clamp(.65rem,2vw,1.2rem); background:#fff; border:2px solid #bfd0ea; border-left:8px solid #315da7; border-radius:1rem; color:#192d65; text-decoration:none; box-shadow:0 4px 0 #a8c0e5; }
+.math-mode-card.mode-explore { border-left-color:#286c50; }.math-mode-card.mode-play { border-left-color:#70459a; }
+.math-mode-card:hover { background:#f0f5ff; text-decoration:underline; }.mode-card-copy { display:grid; gap:.25rem; min-width:0; overflow-wrap:anywhere; }.mode-card-copy strong { font-size:clamp(1.4rem,3vw,2rem); }.math-mode-card > span:last-child { font-size:1.8rem; }
+.math-mode-nav { position:sticky; top:0; z-index:3; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; background:#edf3ff; border:1px solid #b3c5e6; border-radius:.75rem; padding:.35rem; }
+.math-mode-nav a { justify-content:center; min-width:0; padding:.35rem; color:#192d65; background:#fff; text-align:center; overflow-wrap:anywhere; }.math-mode-nav a[aria-current=page],.math-mode-nav a:hover { background:#365493; color:#fff; }
+.math-catalog .destinations { margin-top:1rem; }
+.math-catalog .activity-card { scroll-margin-top:5rem; }
+@media(max-width:360px){.math-mode-nav{gap:.15rem;padding:.2rem;}.math-mode-nav a{padding:.2rem;}}
+
+.g1-catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}.g1-catalog-card{display:grid;gap:.65rem;align-content:start;background:#fff;color:#192d60;border:2px solid #b5c9e9;border-radius:1rem;padding:1rem;min-width:0;box-shadow:0 5px 0 #cad8ef}.g1-catalog-card h3,.g1-catalog-card p{margin:0}.g1-catalog-symbol{display:grid;place-items:center;min-height:4rem;border-radius:.6rem;background:#e1ebfb;color:#30569a;font-size:1.8rem;font-weight:800}.g1-catalog-card .activity-launch{margin-top:auto}
+
+.g1-unit-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.65rem 0}.g1-unit-nav button{min-height:44px;padding:.5rem .75rem;background:#fff;color:#192d60;border:2px solid #718bb9;border-radius:.65rem;font:inherit;font-weight:650}.g1-unit-nav button[aria-pressed=true]{background:#30569a;color:#fff}.g1-unit-nav button:focus-visible{outline:3px solid #1c518f;outline-offset:3px}
+
+.g1-expanded-link{display:inline-flex;margin-top:.65rem;min-height:44px;align-items:center;box-sizing:border-box;text-decoration:none}
+
+.g1-quest-catalog{display:grid;gap:1rem;margin-top:1.5rem;max-width:48rem}.g1-quest-card{background:#fff;border:2px solid #c2d3ec;border-radius:1rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1rem;padding:1rem;box-shadow:0 4px 0 #c4d4ef;align-items:center;min-width:0}.g1-quest-card-art{display:grid;place-items:center;aspect-ratio:16/9;background:#d9e7fa;border:2px solid #7694bd;border-radius:.7rem;font-size:clamp(2rem,7vw,4rem);color:#31558b}.g1-quest-card-art.treasure-map{background:#eaddb8;border-color:#ad945e;color:#7a561d}.g1-quest-card p{margin:.5rem 0 1rem}@media(max-width:600px){.g1-quest-card{grid-template-columns:minmax(0,1fr)}.g1-quest-card-art{max-width:24rem}}
+
+/* R05 catalog atmosphere: short scenes, not a second full-height hero. */
+.g1-catalog-banner{min-height:clamp(6rem,13vw,10rem);display:flex;align-items:center;padding:clamp(.65rem,2vw,1.4rem);background-size:cover;background-position:center 44%;border:2px solid white;border-radius:1rem;box-shadow:0 4px 0 #aabedc;margin:.7rem 0 1rem;color:#192d60}
+.g1-catalog-banner-copy{background:#fffdf8;border:2px solid #c2d4ee;box-shadow:0 3px 0 #aabedc;border-radius:.8rem;padding:.65rem 1rem;max-width:min(100%,24rem)}.g1-catalog-banner-copy strong{font-size:clamp(1.2rem,2.4vw,1.8rem)}.g1-catalog-banner-copy p{margin:.2rem 0 0}.g1-catalog-symbol{min-height:0;padding:0;overflow:hidden}.g1-catalog-symbol svg{width:100%;height:auto;max-height:7.5rem;display:block}.g1-catalog-card{grid-template-rows:auto auto auto 1fr}.g1-catalog-card .activity-launch{align-self:end}
+/* Only the new activity surfaces receive a compact but still visible save state. */
+.wu06-save:has(+ .g1-workspace){min-block-size:0;padding:.35rem .7rem;margin:.2rem 0 .55rem;font-size:.9rem}.wu06-save:has(+ .g1-workspace) p{min-block-size:0;margin:.15rem 0}
+@media(forced-colors:active){.g1-catalog-banner{background:Canvas!important;box-shadow:none;border:1px solid CanvasText}.g1-catalog-banner-copy{background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText}}
+
+.g1-catalog-banner.mode-learn,.g1-catalog-banner.mode-explore{background-position:center 18%}
+
+.g1-quest-card>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:.7rem}@media(max-width:600px){.g1-quest-card>img{max-width:24rem}}

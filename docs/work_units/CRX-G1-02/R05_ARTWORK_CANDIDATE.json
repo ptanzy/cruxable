@@ -1,0 +1,44 @@
+{
+  "work_unit": "CRX-G1-BATCH01",
+  "revision": 5,
+  "scope": "Two original environment candidates for owner review, not formal artwork acceptance",
+  "total_bytes": 319068,
+  "assets": [
+    {
+      "path": "Artwork_Input/learn-classroom-environment.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/learn-classroom-environment.webp",
+      "source": "Generated original R05 environment pair, 2026-12-17",
+      "source_sha256": "d6e85c277e09270cb3c4e445b47a2eb99490a3ee533abbe1eb1e7213337b2c26",
+      "crop": [
+        0,
+        0,
+        1672,
+        469
+      ],
+      "width": 1672,
+      "height": 469,
+      "encoding_quality": 89,
+      "bytes": 157226,
+      "sha256": "1d7ce23d8f5b3a3eccc331470d552f1f19c496071551c72ea72cd4db4ff32abe",
+      "status": "candidate artwork; owner visual acceptance and pinned browser decoder pending"
+    },
+    {
+      "path": "Artwork_Input/explore-discovery-environment.webp",
+      "repository_path": "apps/elementary/src/assets/artwork/explore-discovery-environment.webp",
+      "source": "Generated original R05 environment pair, 2026-12-17",
+      "source_sha256": "d6e85c277e09270cb3c4e445b47a2eb99490a3ee533abbe1eb1e7213337b2c26",
+      "crop": [
+        0,
+        474,
+        1672,
+        941
+      ],
+      "width": 1672,
+      "height": 467,
+      "encoding_quality": 81,
+      "bytes": 161842,
+      "sha256": "47ad3825d6c3aae7ec0873c6a4b8615b5c6bd1a6046ba506f77a14b2d4438fb7",
+      "status": "candidate artwork; owner visual acceptance and pinned browser decoder pending"
+    }
+  ]
+}

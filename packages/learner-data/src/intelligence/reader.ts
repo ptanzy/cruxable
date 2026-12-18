@@ -1,3 +1,4 @@
+import {isSessionOnly} from '../session-only';
 import {checkEvidence,checkSession,checkCompletion,requireThat,validId} from '../contracts';
 import type {Evidence,Session,Completion,IntelligenceProofValidator} from '../contracts';
 import {criterionMappings,mappingFor,versionMatches,mappings} from '../../../intelligence-contracts/src/catalog';
@@ -44,7 +45,7 @@ export async function collect(tx:IDBTransaction,q:IntelligenceQuery,authority:{g
  const selected:Evidence[]=[],sessions=new Map<string,Proof>(),scopeEvidence=new Set<string>(),scopeCompletions=new Set<string>();
  const window=(e:Evidence)=>(q.fromCreated===null||e.created>=q.fromCreated)&&(q.toCreated===null||e.created<=q.toCreated);
  try{
-  stop();const mappings=criterionMappings(q.criterionId),activitySet=new Set(mappings.map(m=>m.activity)),skills=new Set(mappings.map(m=>m.skill));
+  stop();const mappings=criterionMappings(q.criterionId),activitySet=new Set<string>(mappings.map(m=>m.activity)),skills=new Set(mappings.map(m=>m.skill));
   const skillCounts=new Map<string,number>();
   // Count-only global checks reveal no foreign record contents. Unindexed
   // attribution is ambiguous, so no complete slice is allowed in that case.
@@ -96,7 +97,9 @@ export async function collect(tx:IDBTransaction,q:IntelligenceQuery,authority:{g
   const snapshot:IntelligenceSnapshot={status:'available',learnerId:q.learnerId,criterionId:q.criterionId,asOf,generation:authority.generation,authorityEpoch:authority.epoch,coverage:{status:'complete-selected-slice',visited,omitted:0,unsupported:0,invalid:0,reasons:rows.length?['availability-unknown']:[]},observations:rows,groups:[...groups.values()]};
   // Reserve envelope headroom even though this local snapshot is never sent.
   if(new TextEncoder().encode(JSON.stringify(snapshot)).length+2048>q.maxBytes)return limited('byte-cap');
-  return {snapshot,proofs:[...sessions.values()].filter(p=>activitySet.has(p.session.activity)),fence};
+  // Ordinary session-only records have no rows to project, but must still
+  // participate in the semantic proof and complete inventory fence.
+  return {snapshot,proofs:[...sessions.values()].filter(p=>isSessionOnly(p.session.activity)||activitySet.has(p.session.activity)),fence};
  }catch(e){const code=e instanceof Error?e.message:'';const reason:Coverage['reasons'][number]=code==='AUTHORITY_CHANGE'?'authority-change':code==='DEADLINE'?'deadline':code==='SCAN_CAP'?'scan-cap':code==='ROW_CAP'?'row-cap':code==='BYTE_CAP'?'byte-cap':code==='INCOMPLETE_GROUP'?'incomplete-group':code==='UNSUPPORTED_VERSION'?'unsupported-version':'invalid-record';return limited(reason);}
 }
 /** Native count-only checks, independent of selected criterion. The full
@@ -122,7 +125,10 @@ export class ProofBudget{
 }
 export async function sessionProof(tx:IDBTransaction,session:Session,id:string,budget:ProofBudget,asOf:number):Promise<Proof>{
  budget.visit();checkSession(session);requireThat(session.learnerId===id,'INVALID_RECORD');budget.value(session);
- requireThat(mappings.some(m=>m.activity===session.activity&&versionMatches(session.versions,m)),'UNSUPPORTED_VERSION');
+ // New ordinary identities have no WU07 mapping. Their exact versions are
+ // checked by checkSession; full semantic proof is still mandatory. Existing
+ // mapped sessions keep the identical legacy mapping predicate.
+ requireThat(isSessionOnly(session.activity)||mappings.some(m=>m.activity===session.activity&&versionMatches(session.versions,m)),'UNSUPPORTED_VERSION');
  const events:Evidence[]=[],completions:Completion[]=[];
  const idx=tx.objectStore('evidence').index('session'),ci=tx.objectStore('completions').index('scope'),cr=IDBKeyRange.bound([session.id,''],[session.id,'\uffff']);
  budget.visit();budget.visit();const [n,c]=await Promise.all([metaRequest(idx.count(session.id)),metaRequest(ci.count(cr))]);requireThat(n+c+budget.visited<=scanLimit,'SCAN_CAP');

@@ -1,0 +1,31 @@
+.g1-activity-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6rem;min-width:0;color:#fff;background:transparent;border:0;padding:0}
+.g1-activity-header .g1-activity-back,.g1-activity-progress{background:#192f59;color:#fff;border:1px solid #a8bfdc;border-radius:.7rem;padding:.55rem .8rem;min-width:0}
+.g1-activity-header .g1-activity-back{display:grid;place-items:center;min-height:44px;font-weight:750;text-decoration:underline;justify-self:start;white-space:nowrap}
+.g1-activity-header .g1-activity-title{text-align:center;font-weight:800;font-size:clamp(1rem,2vw,1.45rem);overflow-wrap:anywhere;background:#192f59;border-radius:.65rem;padding:.6rem;line-height:1.2;color:#fff}
+.g1-activity-progress{display:flex;align-items:center;gap:.5rem;grid-column:3;font-size:.9rem;font-weight:700;flex-wrap:wrap;justify-content:flex-end}
+.g1-activity-header .g1-activity-progress progress{width:clamp(3rem,9vw,8rem);max-width:100%;height:.7rem;accent-color:#ffcf54}
+.g1-progress-dots{display:none}
+@media(max-width:720px){.g1-activity-header{background:#192f59;border:1px solid #a8bfdc;border-radius:.75rem;padding:.3rem;gap:.25rem;grid-template-columns:auto minmax(0,1fr) auto}.g1-activity-header .g1-activity-back,.g1-activity-progress,.g1-activity-header .g1-activity-title{border:0;background:transparent;padding:.3rem}.g1-activity-header .g1-activity-title{font-size:clamp(.9rem,3.7vw,1.15rem)}.g1-activity-progress{max-width:9rem;font-size:.75rem;gap:.2rem}.g1-activity-header .g1-activity-progress progress{width:100%;height:.45rem}.g1-header-learn .g1-activity-progress:has(.g1-progress-dots) progress{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.g1-header-learn .g1-progress-dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end}.g1-progress-dots i{width:.48rem;height:.48rem;border-radius:50%;background:#8ca3c3}.g1-progress-dots i.current{background:#ffcf54}.g1-progress-dots i.done{background:#a8e1b8}}
+@media(max-width:380px){.g1-activity-header{grid-template-columns:auto minmax(0,1fr)}.g1-activity-progress{grid-column:1/-1;justify-content:space-between;max-width:none}.g1-activity-header .g1-activity-progress progress{width:5rem}.g1-header-learn .g1-progress-dots{gap:4px}}
+@media(forced-colors:active){.g1-activity-header,.g1-activity-header .g1-activity-back,.g1-activity-progress,.g1-activity-header .g1-activity-title{background:Canvas;color:CanvasText;border:1px solid CanvasText}.g1-header-learn .g1-activity-progress:has(.g1-progress-dots) progress{position:static;width:5rem;height:.6rem;clip-path:none}.g1-progress-dots{display:none!important}}
+
+@media(min-width:721px){.g1-activity-header .g1-activity-back{grid-row:1;grid-column:1}.g1-activity-header .g1-activity-progress{grid-row:1;grid-column:3}.g1-activity-header .g1-activity-title{grid-row:2;grid-column:1/-1;text-align:left;font-size:clamp(1.25rem,2.7vw,2rem);padding:.85rem 1.1rem;background:#fffdf8;color:#192d60;border:2px solid #fff;box-shadow:0 3px 0 #aabedc;border-radius:.85rem}.g1-header-play .g1-activity-title{display:none}.g1-header-explore .g1-activity-title{padding:.65rem 1rem}}
+@media(max-width:720px){.g1-play-scene .g1-game-heading{padding:.4rem .7rem}.g1-play-scene .g1-game-heading h2{font-size:1rem}.g1-play-scene .g1-game-heading .eyebrow{display:none}}
+
+.g1-lesson-prompt{grid-column:1/-1;min-width:0;padding:.65rem 1rem;background:#fffdf8;color:#192d60;border:2px solid #fff;border-radius:.75rem;box-shadow:0 3px 0 #aabedc}.g1-lesson-prompt h2{font-size:clamp(1.15rem,2.7vw,1.65rem);line-height:1.25}.g1-lesson-prompt p{margin-top:.25rem;font-size:1rem}
+@media(min-width:721px){.g1-header-learn .g1-activity-title{border-radius:.85rem .85rem 0 0;border-bottom:0;box-shadow:none;padding-bottom:.25rem}.g1-lesson-prompt{grid-row:3;margin-top:-.6rem;border-radius:0 0 .85rem .85rem;border-top:0;padding-top:.35rem}}
+@media(max-width:720px){.g1-lesson-prompt{padding:.45rem .65rem;box-shadow:none}}
+@media(forced-colors:active){.g1-lesson-prompt{background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText}}
+
+@media(forced-colors:active){.g1-activity-header .g1-activity-title{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}}
+
+/* Original games retain their large task prompt below this header. */
+.activity-top.g1-original-top,.w4-top.g1-original-top,.w5-top.g1-original-top{display:block;background:none;padding:0;border:0;min-width:0}
+@media(max-width:720px){.g1-original-top .g1-activity-header .g1-activity-title{margin:0}.g1-original-top .g1-activity-back{min-height:44px}}
+
+.g1-explore-prompt{grid-column:1/-1;margin:0;padding:.65rem 1rem;background:#fffdf8;color:#192d60;border:2px solid #fff;border-radius:.75rem;font-size:1rem}
+@media(min-width:721px){.g1-header-explore .g1-activity-title{border-radius:.85rem .85rem 0 0;border-bottom:0;box-shadow:none;padding-bottom:.25rem}.g1-explore-prompt{grid-row:3;margin-top:-.6rem;border-radius:0 0 .85rem .85rem;border-top:0;padding-top:.35rem;box-shadow:0 3px 0 #aabedc}}
+@media(max-width:720px){.g1-explore-prompt{padding:.45rem .65rem}}
+@media(forced-colors:active){.g1-explore-prompt{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}}
+/* Match the single uninterrupted Learn prompt card despite workspace p defaults. */
+@media(min-width:721px){.g1-activity-header .g1-explore-prompt{margin-top:-.6rem}}

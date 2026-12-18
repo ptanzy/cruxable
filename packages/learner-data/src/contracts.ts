@@ -1,5 +1,9 @@
+import {isSessionOnly,isToolSession,ordinaryVersions} from './session-only';
+import type {SessionOnlyId} from './session-only';
 export const activities = ['number-builder','factory-build','factory-break','make-ten','number-jump','balance-it','number-explorer'] as const;
-export type ActivityId = typeof activities[number];
+export type LegacyActivityId = typeof activities[number];
+export type ActivityId = LegacyActivityId|SessionOnlyId;
+export const isLegacyActivity=(v:unknown):v is LegacyActivityId=>activities.some(a=>a===v);
 export type Json = null | boolean | number | string | Json[] | {[key:string]:Json};
 export type Profile = {id:string; alias:string; level:'grade-1'|'independent'; icon:'star'|'rocket'|'blocks'; created:number; updated:number};
 export type ContentVersion = {contentId:string; contentVersion:number; generatorVersion:number; adapterVersion:number; configVersion:number};
@@ -12,7 +16,7 @@ export const maxBackupBytes = 10*1024*1024;
 export const maxBackupRecords = 50000;
 export const validId = (v:unknown):v is string => typeof v==='string' && /^[a-zA-Z0-9_.:-]{1,100}$/.test(v);
 export const validAlias = (v:unknown):v is string => typeof v==='string' && v===v.trim() && [...v].length>=1 && [...v].length<=32 && !/[\p{Cc}\p{Cf}]/u.test(v);
-export const validActivity = (v:unknown):v is ActivityId => activities.some(a=>a===v);
+export const validActivity = (v:unknown):v is ActivityId => isLegacyActivity(v)||isSessionOnly(v);
 export function requireThat(ok:unknown, code:string): asserts ok { if (!ok) throw new Error(code); }
 export function boundedJson(value:unknown, maxBytes=maxSnapshot): asserts value is Json {
   let nodes=0;
@@ -47,15 +51,17 @@ export function sameVersions(a:ContentVersion,b:ContentVersion) {return a.conten
 export function checkSession(s:Session) {
   exact(s,['versions','id','learnerId','activity','revision','status','snapshot']);
   requireThat(validId(s.id)&&validId(s.learnerId)&&validActivity(s.activity)&&Number.isSafeInteger(s.revision)&&s.revision>=0&&['active','completed','abandoned'].includes(s.status),'INVALID_SESSION'); checkVersions(s.versions); boundedJson(s.snapshot);
+  if(isSessionOnly(s.activity)){requireThat(sameVersions(s.versions,ordinaryVersions(s.activity)),'UNSUPPORTED_VERSION');requireThat(!isToolSession(s.activity)||s.status!=='completed','INVALID_SESSION');}
 }
-const skills:Record<ActivityId,readonly string[]>={'number-builder':['math.number.compose'],'factory-build':['math.number.compose'],'factory-break':['math.number.decompose'],'make-ten':['math.number.make-ten'],'number-jump':['math.number.line'],'balance-it':['math.number.equality'],'number-explorer':['math.number.compare','math.number.order','math.number.sequence']};
+const skills:Record<LegacyActivityId,readonly string[]>={'number-builder':['math.number.compose'],'factory-build':['math.number.compose'],'factory-break':['math.number.decompose'],'make-ten':['math.number.make-ten'],'number-jump':['math.number.line'],'balance-it':['math.number.equality'],'number-explorer':['math.number.compare','math.number.order','math.number.sequence']};
 export function checkEvidence(e:Evidence,s:Session) {
   exact(e,['versions','id','learnerId','sessionId','activity','skill','challengeId','ordinal','outcome','assisted','observation','created']);
-  requireThat(validId(e.id)&&e.learnerId===s.learnerId&&e.sessionId===s.id&&e.activity===s.activity&&skills[s.activity].includes(e.skill)&&validId(e.challengeId)&&Number.isSafeInteger(e.ordinal)&&e.ordinal>=1&&['correct','incorrect','hint'].includes(e.outcome)&&typeof e.assisted==='boolean'&&Number.isSafeInteger(e.created),'INVALID_EVIDENCE'); checkVersions(e.versions); requireThat(sameVersions(e.versions,s.versions),'VERSION_MISMATCH'); boundedJson(e.observation,8192);
+  requireThat(validId(e.id)&&e.learnerId===s.learnerId&&e.sessionId===s.id&&e.activity===s.activity&&isLegacyActivity(s.activity)&&skills[s.activity].includes(e.skill)&&validId(e.challengeId)&&Number.isSafeInteger(e.ordinal)&&e.ordinal>=1&&['correct','incorrect','hint'].includes(e.outcome)&&typeof e.assisted==='boolean'&&Number.isSafeInteger(e.created),'INVALID_EVIDENCE'); checkVersions(e.versions); requireThat(sameVersions(e.versions,s.versions),'VERSION_MISMATCH'); boundedJson(e.observation,8192);
 }
 export function checkCompletion(c:Completion,s:Session) {
   exact(c,['id','learnerId','sessionId','challengeId','scope']);
   requireThat(validId(c.id)&&c.learnerId===s.learnerId&&c.sessionId===s.id&&validId(c.challengeId)&&['challenge','activity'].includes(c.scope),'INVALID_COMPLETION');
+  if(isSessionOnly(s.activity))requireThat(!isToolSession(s.activity)&&s.status==='completed'&&c.scope==='activity'&&c.challengeId==='activity','INVALID_COMPLETION');
 }
 export type {IntelligenceQuery,IntelligenceSnapshot} from './intelligence/types';
 

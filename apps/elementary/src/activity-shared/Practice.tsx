@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import ActivityHeader from '../activity-chrome/ActivityHeader';
 import type { ReactNode } from 'react';
 import type { Activity, Result } from '@cruxable/learning-foundations/runtime';
 import type { State, Action, Problem } from '@cruxable/learning-foundations/factory-build';
@@ -38,8 +39,8 @@ export default function Practice({create,render,background,activity}:{create:(se
     const props:BoardProps={outputs:view.outputs,state:s,problem:p,send,pointer,active,pending};
     const instruction=p.kind==='factory-build'?`Make a piece of ${p.target}!`:p.kind==='factory-break'?`Make a ${p.pair[0]} and a ${p.pair[1]}!`:'How many more to make 10?';
     return play.wrap(<div {...focus.events} data-action-pending={pending} className={`w4-scene ${background?'w4-factory':'w4-lab'}`} style={background?{backgroundImage:`url(${background})`}:undefined}>
-        <div className="w4-top"><a href="#/math">← Mathematics</a><span>Challenge {Math.min(s.index+1,s.config.count)} of {s.config.count} · {s.completed} complete</span><progress aria-label="Challenges completed" value={s.completed} max={s.config.count}/></div>
-        {s.phase==='finished'?<section className="w4-success"><h2 ref={result} tabIndex={-1}>LET’S GO! {s.message}</h2><img className="w4-celebrate" src={guides[guide].celebrating} alt=""/><div className="w4-actions"><button className="w4-primary" aria-disabled={pending} onClick={()=>play.replay(codec.fresh())}>Play again</button><a href="#/math">Choose another activity</a></div></section>:<>
+        <div className="w4-top g1-original-top"><ActivityHeader mode="Play" title={p.kind==='factory-build'?'Build It Up':p.kind==='factory-break'?'Break It Down':'Make Ten'} progress={{value:s.completed,total:s.config.count,label:'Challenges completed',description:`Challenge ${Math.min(s.index+1,s.config.count)} of ${s.config.count} · ${s.completed} complete`}}/></div>
+        {s.phase==='finished'?<section className="w4-success"><h2 ref={result} tabIndex={-1}>LET’S GO! {s.message}</h2><img className="w4-celebrate" src={guides[guide].celebrating} alt=""/><div className="w4-actions"><button className="w4-primary" aria-disabled={pending} onClick={()=>play.replay(codec.fresh())}>Play again</button><a href="#/math/play">Choose another activity</a></div></section>:<>
         <header className="w4-order"><div><h2 ref={heading} tabIndex={-1}>{instruction}</h2><p>{p.kind==='factory-build'?'Put smaller pieces together.':p.kind==='factory-break'?'Choose where to separate the piece.':'Add counters to make exactly 10.'}</p></div>{p.kind==='factory-build'?<Piece value={p.target}/>:p.kind==='factory-break'?<span className="w4-order-pieces"><Piece value={p.pair[0]}/><Piece value={p.pair[1]}/></span>:<strong className="w4-target">10</strong>}</header>
         <div className="w4-layout"><aside className="w4-guide" data-guide={guide} data-testid="w4-guide"><div className="w4-speech"><strong>{s.phase==='success'?'SKILL MAXXING!':s.index===0&&!s.history.length&&!s.observation.checks?'LET’S GET INTO IT!':'KEEP ON COOKING!'}</strong><p>{s.message}</p></div><img src={guides[guide][pose]} alt=""/></aside>
         <section className="w4-play" aria-label="Playing area">{render(props)}

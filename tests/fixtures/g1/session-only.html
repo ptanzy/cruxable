@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>G1 synthetic ordinary session laboratory</title><main id="result">running</main><script type="module">
+import '../../../packages/learner-data/src/intelligence/reader.ts';
+import '../../../packages/learner-data/src/intelligence/certification.ts';
+import {exerciseOrdinarySessions} from './session-only.ts';
+try { document.querySelector('#result').textContent=JSON.stringify(await exerciseOrdinarySessions()); } catch(e) {document.querySelector('#result').textContent='FAIL '+String(e);}
+</script></html>

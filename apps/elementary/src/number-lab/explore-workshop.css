@@ -1,0 +1,46 @@
+/* Discovery workspace: no decoration over interactive objects. */
+.g1-workspace.g1-explore-workshop {
+ background:linear-gradient(180deg,#e5efed 0 10rem,#e6d7bd 10rem 100%);
+ border-color:#b7c9c3; padding:clamp(.45rem,1.5vw,1rem); gap:.55rem;
+ grid-template-columns:minmax(0,1fr);
+}
+.g1-explore-shelf{height:clamp(.75rem,3vw,2.5rem);pointer-events:none;}
+.g1-explore-bench {display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0;padding:clamp(.55rem,2vw,1.2rem);border:1px solid #b9c9c4;border-radius:.7rem;background:#fff;box-shadow:0 3px 0 #c6b394;}
+.g1-explore-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;min-width:0;padding:.55rem;background:#f8f5ee;border:1px solid #b9ad96;border-radius:.65rem;}
+.g1-explore-workshop .g1-pan {background:#edf3f0;border:1px solid #c0d0c8;}
+.g1-explore-workshop .g1-pan .g1-pieces {min-height:5.5rem;align-content:start;}
+.g1-explore-supply {display:grid;gap:.35rem;min-width:0;padding:.55rem;background:#edf3f0;border:1px solid #c0d0c8;border-radius:.65rem;}
+.g1-explore-workshop .g1-rack-row,.g1-explore-workshop .g1-line-scroll {background:#f6f8f7;border:1px solid #c0d0c8;border-radius:.65rem;}
+.g1-explore-workshop .g1-discovery {background:#fff;border-color:#baccc4;}
+.g1-explore-workshop .g1-discovery summary {font-weight:650;color:#294b78;}
+.g1-explore-workshop .g1-feedback:empty {min-height:0;}
+@media(max-width:480px){.g1-explore-shelf {height:2rem;}.g1-explore-bench {gap:.6rem;}}
+@media(forced-colors:active){.g1-explore-shelf {display:none;}.g1-explore-bench,.g1-explore-actions,.g1-explore-supply,.g1-explore-workshop .g1-pan {background:Canvas;border:1px solid CanvasText;box-shadow:none;}}
+.g1-explore-supply-label {font-weight:650;}
+/* Counter supply uses the same shape/color as the actual frame pieces. */
+.g1-explore-workshop .g1-explore-counter-choice {display:grid;place-items:center;padding:.25rem .55rem;font-size:1.65rem;line-height:1;}
+.g1-explore-workshop .g1-explore-counter-choice.color-1 {color:#30569a;background:#e0ecff;}
+.g1-explore-workshop .g1-explore-counter-choice.color-2 {color:#73500d;background:#ffe7ae;border-color:#936b29;}
+.g1-explore-workshop .g1-explore-counter-choice[aria-pressed=true] {outline:3px solid #234d85;outline-offset:2px;}
+.g1-explore-workshop .g1-frame button:not(.color-0)>span {font-size:clamp(1.2rem,3vw,2rem);line-height:1;}
+@media(forced-colors:active){.g1-explore-workshop .g1-explore-counter-choice[aria-pressed=true]{outline-color:Highlight;}}
+
+/* R05: reuse the approved workshop illustration; the bench stays opaque. */
+.g1-workspace.g1-explore-workshop{background-color:#bfa078;background-size:cover;background-position:center;border-color:#fff;box-shadow:0 5px 0 #aabedc}.g1-explore-workshop .g1-explore-shelf{height:clamp(.75rem,3vw,2.5rem);background:none;border:0;padding:0}.g1-explore-bench,.g1-explore-actions{width:min(100%,68rem);box-sizing:border-box;margin-inline:auto;background:#fffdf8;border:2px solid #fff;border-radius:1rem;box-shadow:0 3px 0 #aabedc}@media(forced-colors:active){.g1-workspace.g1-explore-workshop{background:Canvas!important;box-shadow:none}.g1-explore-bench,.g1-explore-actions{background:Canvas;border:1px solid CanvasText;box-shadow:none}}
+
+/* Match the Learn teaching surface and the original Play scene chrome. */
+.g1-workspace.g1-explore-workshop{--g1-tool-width:64rem;background-color:#192f59;background-position:center top;background-repeat:no-repeat;gap:.75rem;padding:clamp(.5rem,1.8vw,1.2rem)}
+.g1-explore-workshop[data-tool="number-frames"],.g1-explore-workshop[data-tool="number-rack"],.g1-explore-workshop[data-tool="number-balancer"]{--g1-tool-width:54rem}
+.g1-explore-workshop[data-tool="number-chart"]{--g1-tool-width:54rem}
+.g1-explore-workshop .g1-explore-bench,.g1-explore-workshop .g1-explore-actions{width:min(100%,var(--g1-tool-width));padding:clamp(.65rem,2vw,1.2rem)}
+.g1-explore-workshop .g1-explore-shelf{height:clamp(1rem,5vw,4rem)}
+.g1-explore-workshop .g1-explore-counter-choice.color-1{background:linear-gradient(150deg,#e0f2ff,#b0d5f7);box-shadow:0 2px 0 #32639f}
+.g1-explore-workshop .g1-explore-counter-choice.color-2{background:linear-gradient(150deg,#fff6cd,#efca77);box-shadow:0 2px 0 #96702b}
+.g1-explore-workshop .g1-explore-actions>.g1-input-row{justify-content:space-between}
+@media(max-width:720px){.g1-explore-workshop .g1-explore-shelf{height:.65rem}}
+@media(forced-colors:active){.g1-explore-workshop .g1-explore-counter-choice.color-1,.g1-explore-workshop .g1-explore-counter-choice.color-2{background:ButtonFace;color:ButtonText;box-shadow:none}}
+/* Counter shape and color remain redundant cues. Draw the same tangible object
+   on supply, placed cells and preview without changing its interactive hit box. */
+.g1-explore-workshop .g1-frame button:not(.color-0)>span,.g1-explore-workshop .g1-explore-counter-choice>span{display:inline-block;vertical-align:middle;width:clamp(1.1rem,2.8vw,1.8rem);height:clamp(1.1rem,2.8vw,1.8rem);font-size:0;border:1px solid #32639f;border-radius:50%;background:radial-gradient(circle at 30% 24%,#bbebff,#70b5eb 65%,#4686ca);box-shadow:0 2px 0 #224e86}
+.g1-explore-workshop .g1-frame button.color-2>span,.g1-explore-workshop .g1-explore-counter-choice.color-2>span{width:clamp(.85rem,2.1vw,1.4rem);height:clamp(.85rem,2.1vw,1.4rem);transform:rotate(45deg);border-radius:3px;border-color:#9f7027;background:linear-gradient(120deg,#fff0b7,#efc46b 65%,#d1a44e);box-shadow:2px 2px 0 #8f6220}
+@media(forced-colors:active){.g1-explore-workshop .g1-frame button:not(.color-0)>span,.g1-explore-workshop .g1-explore-counter-choice>span{background:ButtonFace;border:2px solid ButtonText;box-shadow:none}}
